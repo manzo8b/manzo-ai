@@ -66,6 +66,13 @@ def inspect(site: Path) -> None:
               "Home/Academy must share the approved course card CSS: " + locale)
 
         original = ACADEMY_CARD.findall(academy)
+        unified = 'data-ma-unified-catalog="v1"' in academy
+        if unified:
+            from academy_catalog import inventory
+            check(len(original) == len(inventory(locale)), "Unified inventory incomplete: " + locale)
+            selected = {int(re.search(r'data-ma-featured-order="(\d+)"', card).group(1)): card
+                        for card in original if 'data-ma-featured-order=' in card}
+            original = [selected[number] for number in range(1, 7)]
         featured = HOME_CARD.findall(home)
         check(len(original) == len(featured) == 6,
               "Exactly six native Academy cards expected: " + locale)
@@ -97,10 +104,9 @@ def inspect(site: Path) -> None:
         positions = [academy.find(value) for value in (
             'data-ma-pathways="v1"',
             'data-ma-journeys="v1"',
-            'data-atl-feature="2026-11"',
-        )]
+        ) + (() if unified else ('data-atl-feature="2026-11"',))]
         check(-1 not in positions and positions == sorted(positions) and
-              len(set(positions)) == 3,
+              len(set(positions)) == len(positions),
               "Academy catalog/paths/specialist order changed: " + locale)
 
     print("PASS Sprint 2 visual contract: 3 Home + 3 Academy, "

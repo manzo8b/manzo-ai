@@ -182,6 +182,19 @@ jobs:
           python3 theme/home-showcase-browser-smoke.py
           python3 theme/sprint1-home-browser-smoke.py
           python3 theme/academy-journeys-browser-smoke.py
+      - name: Verify the final unified Academy and all beginner transitions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s theme/tests -p 'test_academy_catalog.py' -v
+          node product/learning-experience/catalog.test.cjs
+          python3 theme/publish-home-magic-v2.py --site _site
+          python3 theme/publish-academy-catalog.py --site _site
+          python3 theme/publish-academy-catalog.py --site _site --verify-only
+          python3 theme/publish-home-magic-v2.py --site _site --verify-only
+          python3 theme/check-approved-visual-contracts.py --site _site
+          python3 theme/site-integrity-audit.py --site _site
+          python3 theme/academy-catalog-browser-smoke.py
       - name: Upload screenshot evidence for the design review
         if: always()
         uses: actions/upload-artifact@v4

@@ -23,6 +23,8 @@ from pathlib import Path
 import re
 import hashlib
 import shutil
+from urllib.parse import urlsplit
+from academy_catalog import foundational_route, FEATURED
 
 ROOT=Path(__file__).resolve().parent
 BASE="/manzo-ai/"
@@ -205,6 +207,7 @@ def e(s):return escape(str(s),quote=True)
 def strip(s):return unescape(re.sub(r'<[^>]+>','',s)).strip()
 def link(loc,sub):return BASE+loc+'/'+sub.strip('/')+'/'
 def file_for(site,href):
+ href=urlsplit(href).path
  if not href.startswith(BASE) or not href.endswith('/'):
   raise RuntimeError("Invalid local route "+href)
  page=site/href[len(BASE):]/"index.html"
@@ -220,6 +223,10 @@ def academy_card_markup(site,loc):
  """
  academy=file_for(site,academy_path(loc)).read_text(encoding="utf-8")
  cards=CARD.findall(academy)
+ if 'data-ma-unified-catalog="v1"' in academy:
+  by_order={int(re.search(r'data-ma-featured-order="(\d+)"',card).group(1)):card
+            for card in cards if 'data-ma-featured-order=' in card}
+  cards=[by_order[i] for i in range(1,len(FEATURED)+1)]
  if len(cards)!=6:raise RuntimeError(f"{loc}: expected six Academy components; got {len(cards)}")
  seen=set()
  for index,raw in enumerate(cards,1):
@@ -411,7 +418,7 @@ def render(loc,cards,brain,academy_cards):
  '<h1 id="ma-v2-heading">'+e(d["h1"])+'</h1>'
  '<p class="ma-v2-lead">'+e(d["lead"])+'</p>'
  '<div class="ma-v2-actions">'
- '<a class="ma-v2-primary" href="'+e(cards[2][0])+'">'+e(d["primary"])+' <span aria-hidden="true">↗</span></a>'
+ '<a class="ma-v2-primary" href="'+e(foundational_route(loc))+'">'+e(d["primary"])+' <span aria-hidden="true">↗</span></a>'
  '<a class="ma-v2-secondary" href="'+e(brain)+'">'+e(d["secondary"])+' <span aria-hidden="true">↗</span></a>'
  '</div></div>'+magic_box(loc)+'</section>'
  )
@@ -554,7 +561,7 @@ def publish(site,verify=False):
    for file in (CSS.name,JS.name):
     if file not in html:raise RuntimeError("Asset not linked "+locale+" "+file)
    ai=file_for(site,academy_path(locale)).read_text(encoding="utf-8")
-   if ai.count('data-ma-v2-academy="preview"')!=1 or ai.count('class="ma-v2-extra-link"')!=7:
+   if 'data-ma-unified-catalog="v1"' not in ai and (ai.count('data-ma-v2-academy="preview"')!=1 or ai.count('class="ma-v2-extra-link"')!=7):
     raise RuntimeError("Seven added courses not discoverable in Academy "+locale)
    for target in re.findall(r'<a\b[^>]*href=["\']([^"\']+)["\']',html,re.I):
     if target.startswith(BASE):

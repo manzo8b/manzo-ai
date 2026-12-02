@@ -33,7 +33,7 @@ def test(page,lang,route,width):
   assert panels.nth(i).is_visible()
   assert sum(panel.is_visible() for panel in panels.all())==1
   links=panels.nth(i).locator("ol a.ma-journey-step-title")
-  assert links.count()==3
+  assert links.count()==(5 if i==0 else 3)
   for link in links.all():
    url=link.get_attribute("href")
    assert url and url.startswith(f"/manzo-ai/{lang}/")

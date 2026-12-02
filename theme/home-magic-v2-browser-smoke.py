@@ -2,6 +2,7 @@
 """Trilingual MANZO Home staging checks, without publishing to production."""
 from __future__ import annotations
 from pathlib import Path
+from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
 BASE="http://127.0.0.1:8765/manzo-ai"
@@ -120,7 +121,7 @@ def test_page(page,loc,width):
  links=page.locator('[data-ma-v2-section] a[href^="/manzo-ai/"]')
  assert links.count()>=14,(loc,"too few working links")
  for link in links.all():
-  assert link.get_attribute("href").endswith('/'),(loc,"malformed local route")
+  assert urlsplit(link.get_attribute("href")).path.endswith('/'),(loc,"malformed local route")
  assert page.locator('meta[name="description"]').get_attribute("content")
  if width==768:
   copy=page.locator(".ma-v2-hero-copy").bounding_box()
@@ -157,11 +158,17 @@ def test_page(page,loc,width):
  page.screenshot(path=str(OUT/f"home-v2-{loc}-{width}.png"),full_page=True)
  academy=page.goto(BASE+"/"+loc+"/"+COURSE[loc]+"/",wait_until="domcontentloaded")
  assert academy and academy.status==200
- assert page.locator('[data-ma-v2-academy="preview"] .ma-v2-extra-link').count()==7
- assert page.locator('[data-ma-course-card="1"]').count()==6
+ unified=page.locator('[data-ma-unified-catalog="v1"]').count()==1
+ if unified:
+  assert page.locator('[data-ma-resource-id]').count()==19
+  selected=[page.locator(f'[data-ma-featured-order="{i}"]') for i in range(1,7)]
+ else:
+  assert page.locator('[data-ma-v2-academy="preview"] .ma-v2-extra-link').count()==7
+  assert page.locator('[data-ma-course-card="1"]').count()==6
+  selected=page.locator('[data-ma-course-card="1"]').all()
  if width==1440:
   academy_cards=[(c.locator("h3").inner_text(),c.locator("a.ma-course-link").get_attribute("href"))
-    for c in page.locator('[data-ma-course-card="1"]').all()]
+    for c in selected]
   assert academy_cards==home_cards,(loc,"Home and Academy no longer share the same six titles and routes")
 
 def main():

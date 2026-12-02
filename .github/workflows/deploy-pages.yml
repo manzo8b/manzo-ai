@@ -126,6 +126,10 @@ on:
       - theme/tests/test_home_conversational_js.cjs
       - theme/tests/test_home_legacy_cleanup.cjs
       - theme/publish-academy-journeys.py
+      - theme/academy_catalog.py
+      - theme/publish-academy-catalog.py
+      - theme/academy-catalog-browser-smoke.py
+      - theme/tests/test_academy_catalog.py
       - theme/academy-journeys.css
       - theme/academy-journeys.js
       - theme/fix-learning-anchors.py
@@ -767,6 +771,18 @@ jobs:
           # explained assessments in IT/EN/ES, checked against rendered course guides.
           python3 -m py_compile theme/check-academy-pedagogy.py
           python3 theme/check-academy-pedagogy.py --site _site
+      - name: Publish the unified Academy and beginner entry point
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s theme/tests -p 'test_academy_catalog.py' -v
+          node product/learning-experience/catalog.test.cjs
+          python3 theme/publish-academy-catalog.py --site _site
+          python3 theme/publish-academy-catalog.py --site _site --verify-only
+          python3 theme/publish-home-magic-v2.py --site _site --verify-only
+          python3 theme/check-approved-visual-contracts.py --site _site
+          python3 theme/publish-title-cleanup.py --site _site --verify-only
+          python3 theme/site-integrity-audit.py --site _site
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact

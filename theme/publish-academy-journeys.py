@@ -13,6 +13,7 @@ from pathlib import Path
 import re
 import shutil
 import hashlib
+from academy_catalog import INTRO, OUTCOMES, outcome_for
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = ("academy-journeys.css", "academy-journeys.js")
@@ -27,7 +28,7 @@ COPY = {
   "subtitle":"Scegli un obiettivo e segui una sequenza ragionata di lezioni già disponibili. Nessuna iscrizione e nessun avanzamento fittizio",
   "tabs":["Capire l’AI","Verificare le risposte","AI e sviluppo"],
   "goals":[
-    ("Fondamenta pratiche","Per capire come funziona un modello, scrivere un buon prompt e organizzare il lavoro"),
+    ("Fondamenta pratiche","Cinque lezioni senza prerequisiti: IA, modelli, prompt, verifica e primo workflow"),
     ("Risposte affidabili","Per separare una risposta plausibile da una verificata e applicare la catena delle prove"),
     ("Coding con controllo","Per preparare richieste chiare, verificare gli output e valutare il rischio nel codice AI"),
   ],
@@ -44,7 +45,7 @@ COPY = {
   "subtitle":"Choose an outcome and follow an evidence-based sequence of lessons already available. No enrollment or fictional progress",
   "tabs":["Understand AI","Verify answers","AI and coding"],
   "goals":[
-    ("Practical foundations","Learn how models work, write useful prompts and organize your workflow"),
+    ("Practical foundations","Five lessons with no prerequisites: AI, models, prompts, verification and your first workflow"),
     ("Trustworthy answers","Distinguish plausible claims from verified evidence and apply a verification workflow"),
     ("Responsible coding","Write clear requests, validate outputs and evaluate risks in AI-generated software"),
   ],
@@ -61,7 +62,7 @@ COPY = {
   "subtitle":"Elige un objetivo y sigue una secuencia razonada de clases ya publicadas. Sin inscripción ni progreso ficticio",
   "tabs":["Comprender la IA","Verificar respuestas","IA y desarrollo"],
   "goals":[
-    ("Fundamentos prácticos","Aprende cómo funcionan los modelos, cómo escribir prompts y organizar el trabajo"),
+    ("Fundamentos prácticos","Cinco lecciones sin requisitos previos: IA, modelos, prompts, verificación y tu primer flujo de trabajo"),
     ("Respuestas fiables","Distingue afirmaciones plausibles de pruebas verificadas y aprende un método de contraste"),
     ("Código bajo control","Plantea instrucciones claras, comprueba resultados y evalúa riesgos en el software generado"),
   ],
@@ -114,6 +115,7 @@ def lesson_continuity(lang,index,sequence,cards,position):
          f'<span class="ma-journey-follow-kicker">{e(d["route"])} · {e(d["step"])} '
          f'{position+1} {e(d["of"])} {len(sequence)}</span>'
          f'<h2>{e(heading)}</h2>'
+         f'<p class="ma-journey-current-outcome">{e(outcome_for(lang,cards[sequence[position]][0]))}</p>'
          f'<p>{e(d["next"]+": "+next_title) if next_title else e(d["last"])}</p>'
          '<div class="ma-journey-follow-links">'
          f'<a class="ma-journey-follow-back" href="{e(academy)}">{e(d["back"])}</a>'
@@ -155,8 +157,9 @@ def add_lesson_continuity(site,lang,cards,links,verify_only=False):
   page.write_text(doc,encoding="utf-8")
 
 # Three deliberately curated educational sequences. Indices refer exclusively to
-# the existing six Academy cards, whose destinations are verified at build time.
-SEQUENCES = ((2,3,5), (2,4,0), (3,4,1))
+# the six featured cards plus M01 at index 6. The foundations route fulfils
+# each next lesson's prerequisite instead of starting at M02.
+SEQUENCES = ((6,2,3,4,5), (2,4,0), (3,4,1))
 CARD = re.compile(
  r'<article\b(?=[^>]*\bdata-ma-course-card=["\']1["\'])[^>]*>.*?</article\s*>',
  re.I | re.S)
@@ -174,6 +177,10 @@ def card_info(site,lang):
  if not p.exists():raise RuntimeError("Missing Academy page: "+str(p))
  doc=p.read_text(encoding="utf-8")
  cards=CARD.findall(doc)
+ if 'data-ma-unified-catalog="v1"' in doc:
+  featured={int(re.search(r'data-ma-featured-order="(\d+)"',card).group(1)):card
+            for card in cards if 'data-ma-featured-order=' in card}
+  cards=[featured[index] for index in range(1,7)]
  if len(cards)!=6:raise RuntimeError(f"Expected 6 Academy cards, got {len(cards)}: {lang}")
  result=[]
  for markup in cards:
@@ -192,6 +199,11 @@ def card_info(site,lang):
  expected=["verify","coding","fundamentals","prompt","verify","workflow"]
  if [item[2] for item in result]!=expected:raise RuntimeError("Academy taxonomy changed")
  if len({r[0] for r in result})!=6:raise RuntimeError("Duplicate Academy URLs")
+ intro=site/INTRO[lang]/"index.html"
+ if not intro.is_file():raise RuntimeError("M01 foundation lesson missing: "+lang)
+ heading=re.search(r'<h1\b[^>]*>(.*?)</h1>',intro.read_text(encoding="utf-8"),re.I|re.S)
+ if not heading:raise RuntimeError("M01 has no title: "+lang)
+ result.append((BASE+INTRO[lang]+"/",unescape(re.sub(r'<[^>]+>',"",heading.group(1))).strip(),"fundamentals"))
  return result
 
 def catalog_end(doc):
@@ -225,6 +237,7 @@ def render(lang,cards):
     f'<span class="ma-journey-step-caption">{e(d["start"] if i==0 else d["step"])}</span>'
     f'<a href="{e(route_url(href,n))}" class="ma-journey-step-title">{e(label)}'
     '<span aria-hidden="true">↗</span></a>'
+    f'<p class="ma-journey-step-outcome">{e(outcome_for(lang,href))}</p>'
     '</div></li>'
    )
   first=cards[route[0]][0]
@@ -281,8 +294,9 @@ def apply(site,verify_only=False):
    catalog=SECTION_OPEN.search(doc)
    journey=re.search(r'<section\b(?=[^>]*\bdata-ma-journeys=["\']v1["\'])',doc,re.I)
    feature=FEATURE.search(doc)
-   if not (main and catalog and journey and feature and
-           main.end()<=catalog.start()<journey.start()<feature.start()):
+   unified='data-ma-unified-catalog="v1"' in doc
+   if not (main and catalog and journey and main.end()<=catalog.start()<journey.start() and
+           (unified or feature and journey.start()<feature.start())):
     raise RuntimeError("Academy catalog must precede guided paths and specialist feature "+lang)
    for journey,route in enumerate(SEQUENCES):
     for index in route:
