@@ -63,6 +63,7 @@ on:
       - theme/reliability-course.css
       - theme/reliability-course.js
       - theme/publish-prompt-skill-course.py
+      - theme/publish-skill-workshop.py
       - theme/prompt_skill_visuals.py
       - tools/ai-teaching-image-studio/**
       - tools/ai-teaching-voice-studio/**
@@ -506,6 +507,9 @@ jobs:
           python3 -m py_compile theme/prompt_skill_i18n.py theme/publish-prompt-skill-translations.py theme/publish-prompt-skill-translated-home.py
           python3 theme/publish-prompt-skill-translations.py --site _site --verify-only
           node --check theme/prompt-skill-translated.js
+          node --check editorial/learning/prompt-vs-skill/skill-workshop/skill-workshop.js
+          node editorial/learning/prompt-vs-skill/skill-workshop/tests.cjs
+          python3 theme/publish-skill-workshop.py --site _site --verify-only
           python3 -m py_compile theme/publish-reliability-course.py
           python3 theme/publish-reliability-course.py --site _site --verify-only
           python3 -m py_compile theme/publish-centroni-city-course.py
