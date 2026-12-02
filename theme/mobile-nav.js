@@ -5,6 +5,7 @@
   // responsive mastheads and language switchers. Avoid duplicate navigation.
   if (
     document.querySelector('[data-acr-dossier]') ||
+    document.body.hasAttribute('data-skill-workshop') ||
     document.documentElement.hasAttribute('data-product-preview') ||
     document.documentElement.hasAttribute('data-learning-console') ||
     document.documentElement.hasAttribute('data-manzo-about')

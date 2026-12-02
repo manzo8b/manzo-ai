@@ -110,6 +110,8 @@ def publish(site: Path, base: str) -> int:
         import subprocess, sys
         subprocess.run([sys.executable, str(Path(__file__).with_name("publish-prompt-skill-course.py")), "--site", str(site)], check=True)
         subprocess.run([sys.executable, str(Path(__file__).with_name("publish-prompt-skill-translations.py")), "--site", str(site)], check=True)
+        # Practical extension: all three course languages, kits and parent links.
+        subprocess.run([sys.executable, str(Path(__file__).with_name("publish-skill-workshop.py")), "--site", str(site)], check=True)
         subprocess.run([sys.executable, str(Path(__file__).with_name("publish-reliability-course.py")), "--site", str(site)], check=True)
         subprocess.run([sys.executable, str(Path(__file__).with_name("publish-centroni-city-course.py")), "--site", str(site)], check=True)
         # Full translated native pages and activities for both older standalone courses.
