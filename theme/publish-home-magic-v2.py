@@ -24,7 +24,7 @@ import re
 import hashlib
 import shutil
 from urllib.parse import urlsplit
-from academy_catalog import foundational_route, FEATURED
+from academy_catalog import foundational_route, FEATURED, inventory
 
 ROOT=Path(__file__).resolve().parent
 BASE="/manzo-ai/"
@@ -38,20 +38,21 @@ PROF={"it":"it/formazione/costruire-in-sicurezza","en":"en/learning/build-safely
 TEACHING_IT="it/formazione/ia-per-la-didattica/inizia"
 PAGES={
  "it":{
-  "title":"Chiedi meglio. Controlla sempre. Decidi tu | MANZO AI",
+  "title":"Impara a usare l’IA, un passo alla volta | MANZO AI",
   "desc":"Impara a usare l’IA con metodo: formula domande migliori, verifica le risposte e decidi in autonomia con i percorsi pratici di MANZO AI.",
-  "eyebrow":"MANZO AI / IMPARA A PENSARE, NON SOLO A CHIEDERE",
-  "h1":"Chiedi meglio. Controlla sempre. Decidi tu",
-  "lead":"Il percorso per usare l’IA con metodo: dalla domanda giusta alla prova che la risposta regge.",
+  "eyebrow":"MANZO AI / ACADEMY APERTA",
+  "h1":"Impara a usare l’IA, un passo alla volta",
+  "lead":"Lezioni per capire, esercizi per provare, progetti per applicare. Parti dalle basi o scegli un compito concreto da affrontare con metodo.",
   "primary":"Inizia dalle basi",
-  "secondary":"Prova una sfida di pensiero critico",
+  "secondary":"Esplora il catalogo",
   "magic_alt":"La scatola sembra una magia. Aprirla significa vedere il metodo: domanda, verifica e decisione.",
   "magic_note":"La magia incuriosisce. Il metodo ti rende autonomo.",
   "pause":"Metti in pausa l’animazione","play":"Riprendi l’animazione",
   "pause_short":"Pausa","play_short":"Riprendi","lab_label":"Conoscenza e prompt",
   "magic_steps":["LA DOMANDA","IL METODO","LA PROVA"],
-  "featured":"Percorsi in evidenza",
-  "featured_lead":"Sei ingressi, un obiettivo: passare dalla risposta plausibile a una scelta consapevole.",
+  "featured":"Comincia da ciò che vuoi fare",
+  "featured_lead":"Tre punti di partenza. Ogni percorso indica che cosa imparerai e ti porta a un’attività concreta.",
+  "selection":"Esplora una selezione di corsi",
   "academy":"Esplora tutta l’Academy",
   "kind":["Corso","Modulo","Lezione","Lezione","Lezione","Lezione"],
   "codes":["AI / 01","DEV / 02","AI / 03","LAB / 04","QA / 05","OPS / 06"],
@@ -86,20 +87,21 @@ PAGES={
   "note":"Risorse formative aperte · Senza attestati inventati",
  },
  "en":{
-  "title":"Ask better. Check everything. Decide for yourself | MANZO AI",
+  "title":"Learn to use AI, one step at a time | MANZO AI",
   "desc":"Learn to use AI with a clear method: ask better questions, verify evidence and make informed decisions through MANZO AI learning paths.",
-  "eyebrow":"MANZO AI / LEARN TO THINK, NOT JUST TO PROMPT",
-  "h1":"Ask better. Check everything. Decide for yourself",
-  "lead":"A practical path to using AI with a method: from the right question to evidence that supports the answer.",
+  "eyebrow":"MANZO AI / OPEN ACADEMY",
+  "h1":"Learn to use AI, one step at a time",
+  "lead":"Lessons to understand, exercises to practise and projects to apply your learning. Start with the basics or choose a concrete task to work through.",
   "primary":"Start with the basics",
-  "secondary":"Try a critical-thinking challenge",
+  "secondary":"Explore the catalogue",
   "magic_alt":"The box looks like magic. Opening it reveals a method: question, verification and decision.",
   "magic_note":"Magic sparks curiosity. Method builds independence.",
   "pause":"Pause the animation","play":"Resume the animation",
   "pause_short":"Pause","play_short":"Resume","lab_label":"Knowledge & Prompt Lab",
   "magic_steps":["THE QUESTION","THE METHOD","THE EVIDENCE"],
-  "featured":"Featured learning paths",
-  "featured_lead":"Six entry points, one goal: move beyond plausible answers towards informed decisions.",
+  "featured":"Start with what you want to do",
+  "featured_lead":"Three starting points. Each path explains what you will learn and leads to a practical activity.",
+  "selection":"Explore a selection of courses",
   "academy":"Explore the full Academy",
   "kind":["Course","Module","Lesson","Lesson","Lesson","Lesson"],
   "codes":["AI / 01","DEV / 02","AI / 03","LAB / 04","QA / 05","OPS / 06"],
@@ -134,20 +136,21 @@ PAGES={
   "note":"Open learning resources · No unearned certificates",
  },
  "es":{
-  "title":"Pregunta mejor. Comprueba siempre. Decide tú | MANZO AI",
+  "title":"Aprende a usar la IA, paso a paso | MANZO AI",
   "desc":"Aprende a usar la IA con método: formula mejores preguntas, comprueba las respuestas y decide con criterio mediante los itinerarios de MANZO AI.",
-  "eyebrow":"MANZO AI / APRENDE A PENSAR, NO SOLO A PREGUNTAR",
-  "h1":"Pregunta mejor. Comprueba siempre. Decide tú",
-  "lead":"Un recorrido para usar la IA con método: de la pregunta adecuada a las pruebas que respaldan la respuesta.",
+  "eyebrow":"MANZO AI / ACADEMIA ABIERTA",
+  "h1":"Aprende a usar la IA, paso a paso",
+  "lead":"Lecciones para comprender, ejercicios para probar y proyectos para aplicar. Empieza por los fundamentos o elige una tarea concreta que resolver con método.",
   "primary":"Empieza por lo básico",
-  "secondary":"Prueba un reto de pensamiento crítico",
+  "secondary":"Explora el catálogo",
   "magic_alt":"La caja parece magia. Al abrirse muestra un método: pregunta, comprobación y decisión.",
   "magic_note":"La magia despierta curiosidad. El método te da autonomía.",
   "pause":"Pausar la animación","play":"Reanudar la animación",
   "pause_short":"Pausar","play_short":"Reanudar","lab_label":"Conocimiento y prompts",
   "magic_steps":["LA PREGUNTA","EL MÉTODO","LA PRUEBA"],
-  "featured":"Itinerarios destacados",
-  "featured_lead":"Seis puertas de entrada, un objetivo: pasar de respuestas plausibles a decisiones informadas.",
+  "featured":"Empieza por lo que quieres hacer",
+  "featured_lead":"Tres puntos de partida. Cada recorrido explica qué aprenderás y te lleva a una actividad práctica.",
+  "selection":"Explora una selección de cursos",
   "academy":"Explora toda la Academia",
   "kind":["Curso","Módulo","Lección","Lección","Lección","Lección"],
   "codes":["AI / 01","DEV / 02","AI / 03","LAB / 04","QA / 05","OPS / 06"],
@@ -404,6 +407,12 @@ def magic_box(loc):
          'data-pause-short="'+e(d['pause_short'])+'" data-play-short="'+e(d['play_short'])+'">'
          +e(d['pause_short'])+'</button></figure>')
 
+HOME_GOALS={
+ "it":[("Parto da zero","Capire l’IA e costruire le basi","Cinque lezioni in ordine: IA, modelli, prompt, verifica e workflow","Inizia da M01"),("Voglio applicarla","Leggere e verificare documenti","Confronta tre documenti, trova gli errori e prepara una sintesi con le prove","Apri il nuovo corso"),("Voglio un metodo riutilizzabile","Passare dai prompt alle skill","Distingui richieste, template e procedure; poi costruisci il tuo SKILL.md","Esplora Prompt vs Skill")],
+ "en":[("I am starting out","Understand AI and build foundations","Five lessons in order: AI, models, prompts, verification and workflows","Start with M01"),("I want to apply it","Read and verify documents","Compare three documents, find errors and prepare an evidence-based summary","Open the new course"),("I want a reusable method","Move from prompts to skills","Distinguish requests, templates and procedures; then build your own SKILL.md","Explore Prompt vs Skill")],
+ "es":[("Empiezo desde cero","Comprender la IA y construir las bases","Cinco lecciones en orden: IA, modelos, prompts, verificación y flujos de trabajo","Empieza por M01"),("Quiero aplicarla","Leer y verificar documentos","Compara tres documentos, encuentra errores y prepara una síntesis con pruebas","Abre el nuevo curso"),("Quiero un método reutilizable","Pasar de prompts a skills","Distingue peticiones, plantillas y procedimientos; después construye tu SKILL.md","Explora Prompt vs Skill")],
+}
+
 def render(loc,cards,brain,academy_cards):
  d=PAGES[loc]
  # Editorial invariant: no terminal full stop in any heading.
@@ -413,13 +422,13 @@ def render(loc,cards,brain,academy_cards):
  if d["title"].split("|",1)[0].rstrip().endswith("."):
   raise RuntimeError("Terminal dot forbidden in Home SEO title "+loc)
  hero=(
- '<section data-ma-v2-section="hero" class="ma-v2-hero" aria-labelledby="ma-v2-heading">'
+ '<section data-ma-v2-section="hero" class="ma-v2-hero ma-v4-hero" aria-labelledby="ma-v2-heading">'
  '<div class="ma-v2-hero-copy"><p class="ma-v2-kicker">'+e(d["eyebrow"])+'</p>'
  '<h1 id="ma-v2-heading">'+e(d["h1"])+'</h1>'
  '<p class="ma-v2-lead">'+e(d["lead"])+'</p>'
  '<div class="ma-v2-actions">'
  '<a class="ma-v2-primary" href="'+e(foundational_route(loc))+'">'+e(d["primary"])+' <span aria-hidden="true">↗</span></a>'
- '<a class="ma-v2-secondary" href="'+e(brain)+'">'+e(d["secondary"])+' <span aria-hidden="true">↗</span></a>'
+ '<a class="ma-v2-secondary" href="'+e(academy_path(loc))+'">'+e(d["secondary"])+' <span aria-hidden="true">↗</span></a>'
  '</div></div>'+magic_box(loc)+'</section>'
  )
  # Transfer the native Academy HTML verbatim; add only a stable test marker
@@ -430,11 +439,15 @@ def render(loc,cards,brain,academy_cards):
    raise RuntimeError("Academy source card is not an article")
   cards_html.append(re.sub(r'<article\b',
       '<article data-ma-v2-card="'+str(i)+'"',source,count=1,flags=re.I))
+ resources={row['id']:BASE+row['route']+'/' for row in inventory(loc)}
+ destinations=[foundational_route(loc),resources['document-literacy'],resources['prompt-skill']]
+ routes=''.join('<li><div><span>'+e(label)+'</span><h3>'+e(title)+'</h3><p>'+e(body)+'</p></div><a href="'+e(target)+'" data-ma-home-goal="'+str(i)+'">'+e(action)+'</a></li>' for i,((label,title,body,action),target) in enumerate(zip(HOME_GOALS[loc],destinations),1))
  featured=(
  '<section data-ma-v2-section="courses" class="ma-v2-courses" aria-labelledby="ma-v2-courses-title">'
  '<div class="ma-v2-section-head"><span class="ma-v2-section-id">01 / ACADEMY</span>'
  '<h2 id="ma-v2-courses-title">'+e(d["featured"])+'</h2><p>'+e(d["featured_lead"])+'</p></div>'
- '<div class="ma-course-grid ma-v2-native-grid">'+''.join(cards_html)+'</div>'
+ '<ol class="ma-v4-routes">'+routes+'</ol>'
+ '<details class="ma-v4-selection"><summary>'+e(d['selection'])+'</summary><div class="ma-course-grid ma-v2-native-grid">'+''.join(cards_html)+'</div></details>'
  '<a class="ma-v2-academy-link" href="'+e(academy_path(loc))+'">'+e(d["academy"])+' <span aria-hidden="true">↗</span></a></section>'
  )
  teacher=link('it',TEACHING_IT.split('it/',1)[1])

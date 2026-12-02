@@ -67,7 +67,7 @@ def main():
             assert no_js.locator('[data-ma-resource-id]:visible').count() == len(rows)
             no_js.close()
         browser.close()
-    print('PASS final Academy: 19 resources × 3 locales, filters, empty/reset, mobile, no-JS and five beginner transitions')
+    print('PASS final Academy: complete inventory × 3 locales, filters, empty/reset, mobile, no-JS and five beginner transitions')
 
 if __name__ == '__main__':
     main()

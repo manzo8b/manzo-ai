@@ -7,16 +7,11 @@ from playwright.sync_api import sync_playwright
 
 BASE="http://127.0.0.1:8765/manzo-ai"
 OUT=Path("home-magic-v2-qa")
-TITLE={
- "it":"Chiedi meglio. Controlla sempre. Decidi tu",
- "en":"Ask better. Check everything. Decide for yourself",
- "es":"Pregunta mejor. Comprueba siempre. Decide tú"
-}
-LEAD={
- "it":"Il percorso per usare l’IA con metodo: dalla domanda giusta alla prova che la risposta regge.",
- "en":"A practical path to using AI with a method: from the right question to evidence that supports the answer.",
- "es":"Un recorrido para usar la IA con método: de la pregunta adecuada a las pruebas que respaldan la respuesta."
-}
+import importlib.util
+_spec=importlib.util.spec_from_file_location("home_copy",Path(__file__).with_name("publish-home-magic-v2.py"))
+_home=importlib.util.module_from_spec(_spec);_spec.loader.exec_module(_home)
+TITLE={loc:d["h1"] for loc,d in _home.PAGES.items()}
+LEAD={loc:d["lead"] for loc,d in _home.PAGES.items()}
 LABEL={
  "it":"Conoscenza e prompt",
  "en":"Knowledge & Prompt Lab",
@@ -92,6 +87,9 @@ def test_page(page,loc,width):
      for(const animation of el.getAnimations({subtree:false}))animation.play();
  }""")
 
+ # The selection is intentionally collapsed; the three guided entries stay visible.
+ assert page.locator('[data-ma-home-goal]').count()==3
+ page.locator('.ma-v4-selection > summary').click()
  # Exact Academy components — not a similar Home-specific card template.
  native=page.locator(".ma-v2-courses .ma-course-card")
  assert native.count()==6,(loc,"six native Academy cards expected")
@@ -160,7 +158,8 @@ def test_page(page,loc,width):
  assert academy and academy.status==200
  unified=page.locator('[data-ma-unified-catalog="v1"]').count()==1
  if unified:
-  assert page.locator('[data-ma-resource-id]').count()==19
+  from academy_catalog import inventory
+  assert page.locator('[data-ma-resource-id]').count()==len(inventory(loc))
   selected=[page.locator(f'[data-ma-featured-order="{i}"]') for i in range(1,7)]
  else:
   assert page.locator('[data-ma-v2-academy="preview"] .ma-v2-extra-link').count()==7

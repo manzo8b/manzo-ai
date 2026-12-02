@@ -6,6 +6,7 @@
   if (
     document.querySelector('[data-acr-dossier]') ||
     document.body.hasAttribute('data-skill-workshop') ||
+    document.body.hasAttribute('data-document-course') ||
     document.documentElement.hasAttribute('data-product-preview') ||
     document.documentElement.hasAttribute('data-learning-console') ||
     document.documentElement.hasAttribute('data-manzo-about')

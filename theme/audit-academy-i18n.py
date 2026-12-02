@@ -15,6 +15,11 @@ ROOT=Path(__file__).resolve().parent.parent
 ED=ROOT/"editorial/learning"
 LOCALES=("it","en","es")
 CATALOGUE={
+ "document-literacy":{
+   "display":"Read, Understand and Verify Documents with AI",
+   "files":{locale:[f"document-literacy/{locale}.json"] for locale in LOCALES},
+   "minimum_bytes":10000,
+ },
  "hallucinations":{
    "display":"AI Hallucinations",
    "files":{"it":["hallucinations/it.json","hallucinations/coding-it.json"],
@@ -106,7 +111,7 @@ def run(output:Path|None,fail_on_missing:bool):
     courses=evaluate()
     complete=sum(item["source_complete"] for item in courses.values())
     total=len(courses)
-    summary={"audit_date":"2026-11-20","policy":"theme/ACADEMY_I18N_STANDARD.md",
+    summary={"audit_date":date.today().isoformat(),"policy":"theme/ACADEMY_I18N_STANDARD.md",
              "source_complete_courses":complete,"total_indexed_courses":total,
              "full_site_certified":False,
              "note":"This covers indexed Academy source sets only; a sitewide content-language and QA audit is still required.",

@@ -128,6 +128,10 @@ on:
       - theme/publish-academy-journeys.py
       - theme/academy_catalog.py
       - theme/publish-academy-catalog.py
+      - editorial/learning/document-literacy/**
+      - theme/publish-document-course.py
+      - theme/document-course-browser-smoke.py
+      - theme/tests/test_document_course.py
       - theme/academy-catalog-browser-smoke.py
       - theme/tests/test_academy_catalog.py
       - theme/academy-journeys.css
@@ -779,6 +783,9 @@ jobs:
           node product/learning-experience/catalog.test.cjs
           python3 theme/publish-academy-catalog.py --site _site
           python3 theme/publish-academy-catalog.py --site _site --verify-only
+          python3 theme/publish-document-course.py --site _site --verify-only
+          python3 -m unittest discover -s theme/tests -p 'test_document_course.py' -v
+          node editorial/learning/document-literacy/course.test.cjs
           python3 theme/publish-home-magic-v2.py --site _site --verify-only
           python3 theme/check-approved-visual-contracts.py --site _site
           python3 theme/publish-title-cleanup.py --site _site --verify-only

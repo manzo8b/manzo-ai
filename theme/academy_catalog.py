@@ -34,6 +34,10 @@ def extra(key, kind, level, topic, routes, titles, outcomes, prerequisite="promp
                 titles=titles, outcomes=outcomes, prerequisite=prerequisite)
 
 EXTRAS = [
+ extra("document-literacy", "course", "intermediate", "verify",
+       tr("it/formazione/leggere-verificare-documenti-ia", "en/learning/read-verify-documents-ai", "es/formacion/leer-verificar-documentos-ia"),
+       tr("Leggere, capire e verificare documenti con l’IA", "Read, understand and verify documents with AI", "Leer, comprender y verificar documentos con IA"),
+       tr("Preparare una sintesi con riscontri, versioni e informazioni mancanti", "Prepare a summary with evidence, version checks and missing information", "Preparar una síntesis con pruebas, versiones e información ausente"), "checking"),
  extra("intro", "lesson", "base", "fundamentals", INTRO,
        tr("Che cos’è davvero l’intelligenza artificiale", "What artificial intelligence really is", "Qué es realmente la inteligencia artificial"), OUTCOMES["intro"], None),
  extra("society", "lesson", "base", "fundamentals",

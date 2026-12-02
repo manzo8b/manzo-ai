@@ -524,3 +524,22 @@ body[data-ma-surface="landing"]:has(.ma-v2-hero) .rail nav .nav-link[aria-curren
 @media(prefers-reduced-motion:reduce){
   #content .ma-v2-courses .ma-course-card{transition:none}
 }
+
+/* Academy direction approved 2 Dec 2026. The Scatola SVG and its animation
+ * selectors/keyframes are preserved; these rules concern the page frame. */
+#content .ma-v2-hero.ma-v4-hero{border:0;box-shadow:none;background:#fff;border-radius:0;padding-inline:clamp(8px,2vw,24px);gap:35px}
+#content .ma-v4-hero:before{display:none}
+#content .ma-v4-hero .ma-v2-kicker{background:none;border:0;padding:0;font-size:.875rem!important;letter-spacing:.08em!important}
+#content .ma-v4-hero h1{max-width:16ch;font-size:clamp(2.5rem,4.2vw,4.3rem)!important;line-height:1.12!important}
+.ma-v4-routes{list-style:none;padding:0;margin:30px 0 34px;border-top:1px solid #cbdce8}
+.ma-v4-routes li{display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center;padding:26px 0;border-bottom:1px solid #cbdce8}
+.ma-v4-routes li>div>span{display:block;color:#326c83;font-size:.875rem;font-weight:650;margin-bottom:8px}
+#content .ma-v4-routes h3{font-size:clamp(1.3rem,2.1vw,1.8rem);line-height:1.25;margin:0 0 10px;color:#183d59;letter-spacing:-.03em}
+.ma-v4-routes p{max-width:59ch;color:#4b6578;font-size:1rem;line-height:1.65;margin:0}
+.ma-v4-routes a{display:inline-flex;align-items:center;min-height:46px;padding:11px 16px;border:1px solid #b1c8d8;border-radius:8px;color:#19577d;text-decoration:none;font-size:.9375rem;font-weight:650;max-width:230px}
+.ma-v4-routes a:hover{background:#edf5fb}
+.ma-v4-selection{border:1px solid #d5e0e9;border-radius:12px;padding:20px;margin-block:30px}
+.ma-v4-selection>summary{cursor:pointer;color:#285d7f;font-size:1rem;font-weight:650;min-height:30px}
+.ma-v4-selection[open]>.ma-course-grid{margin-top:24px}
+.ma-v4-selection>summary:focus-visible,.ma-v4-routes a:focus-visible{outline:3px solid #df823c;outline-offset:4px}
+@media(max-width:650px){.ma-v4-routes li{grid-template-columns:1fr;gap:17px;padding-block:24px}.ma-v4-routes a{justify-self:start;max-width:none}.ma-v4-selection{padding:16px}.ma-v4-routes li>div>p{font-size:1rem}#content .ma-v2-hero.ma-v4-hero{padding-inline:6px;gap:20px}}
