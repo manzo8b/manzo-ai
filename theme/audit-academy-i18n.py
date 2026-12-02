@@ -15,6 +15,11 @@ ROOT=Path(__file__).resolve().parent.parent
 ED=ROOT/"editorial/learning"
 LOCALES=("it","en","es")
 CATALOGUE={
+ "document-literacy":{
+   "display":"Read, Understand and Verify Documents with AI",
+   "files":{locale:[f"document-literacy/{locale}.json"] for locale in LOCALES},
+   "minimum_bytes":10000,
+ },
  "hallucinations":{
    "display":"AI Hallucinations",
    "files":{"it":["hallucinations/it.json","hallucinations/coding-it.json"],

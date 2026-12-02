@@ -195,6 +195,8 @@ jobs:
           python3 theme/check-approved-visual-contracts.py --site _site
           python3 theme/site-integrity-audit.py --site _site
           python3 theme/academy-catalog-browser-smoke.py
+          python3 theme/home-magic-v2-browser-smoke.py
+          python3 theme/document-course-browser-smoke.py
       - name: Upload screenshot evidence for the design review
         if: always()
         uses: actions/upload-artifact@v4

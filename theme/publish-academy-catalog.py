@@ -136,7 +136,7 @@ def verify(site):
     for name in ("catalog.js", "catalog.css"):
         if (site / "assets/learning-experience" / name).read_bytes() != (SOURCE / name).read_bytes():
             raise RuntimeError("Unified Academy asset drift: " + name)
-    print("PASS unified Academy: 19 unique resources × 3 locales, one search, published routes, M01 entry, shared featured cards")
+    print(f"PASS unified Academy: {len(inventory('it'))} unique resources × 3 locales, one search, published routes, M01 entry, shared featured cards")
 
 def publish(site):
     translations = json.loads((SOURCE / "catalog-ui.json").read_text(encoding="utf-8"))
