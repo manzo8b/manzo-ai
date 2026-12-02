@@ -2,6 +2,7 @@
 """Trilingual MANZO Home staging checks, without publishing to production."""
 from __future__ import annotations
 from pathlib import Path
+from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
 BASE="http://127.0.0.1:8765/manzo-ai"
@@ -120,7 +121,7 @@ def test_page(page,loc,width):
  links=page.locator('[data-ma-v2-section] a[href^="/manzo-ai/"]')
  assert links.count()>=14,(loc,"too few working links")
  for link in links.all():
-  assert link.get_attribute("href").endswith('/'),(loc,"malformed local route")
+  assert urlsplit(link.get_attribute("href")).path.endswith('/'),(loc,"malformed local route")
  assert page.locator('meta[name="description"]').get_attribute("content")
  if width==768:
   copy=page.locator(".ma-v2-hero-copy").bounding_box()

@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+"""Final Academy assembly: one inventory, one search and one set of native cards.
+
+Run after all legacy course/Home publishers. Keep their source content intact,
+replace only the catalogue main, and synchronise the Home's six featured cards.
+"""
+from __future__ import annotations
+import argparse
+import hashlib
+from html import escape
+from html.parser import HTMLParser
+import importlib.util
+import json
+from pathlib import Path
+import re
+import shutil
+
+from academy_catalog import BASE, ROOT, LOCALES, HUBS, FEATURED, FOUNDATIONS, inventory, foundational_route
+
+SOURCE = ROOT / "product/learning-experience"
+MARKER = 'data-ma-unified-catalog="v1"'
+CARD = re.compile(r'<article\b(?=[^>]*\bdata-ma-course-card=["\']1["\'])[^>]*>.*?</article\s*>', re.I | re.S)
+
+def module(name, filename):
+    spec = importlib.util.spec_from_file_location(name, ROOT / "theme" / filename)
+    loaded = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(loaded)
+    return loaded
+
+CARD_RENDERER = module("academy_card_renderer", "publish-learning-experience.py").course_card
+
+def e(value):
+    return escape(str(value), quote=True)
+
+def section(doc, attribute):
+    start = re.search(r'<section\b(?=[^>]*' + re.escape(attribute) + r')[^>]*>', doc)
+    if not start:
+        raise RuntimeError("Required Academy section missing: " + attribute)
+    depth = 1
+    for token in re.finditer(r'</?section\b[^>]*>', doc[start.end():], re.I):
+        depth += -1 if token.group().startswith("</") else 1
+        if depth == 0:
+            return doc[start.start():start.end() + token.end()]
+    raise RuntimeError("Unbalanced Academy section")
+
+def render_card(row, rows, t):
+    previous = next((r for r in rows if r["id"] == row["prerequisite"]), None)
+    required = previous["title"].rstrip(". ?") if previous else t["noPrerequisite"]
+    level = t["levels"][row["level"]]
+    facts = [level]
+    if row["language"] != row["route"].split("/")[0]:
+        raise RuntimeError("Incorrect edition language: " + row["id"])
+    if row["id"] == "teaching":
+        facts.append(t["italianOnly"])
+    elif row.get("facts"):
+        facts.append(row["facts"][0])
+    item = dict(row, kind=t["formats"][row["kind_key"]], facts=facts,
+                description=t["outcome"] + " " + row["outcome"][0].lower() + row["outcome"][1:], pathHint=required)
+    labels = dict(featured=level, orientationLabel=t["prerequisite"], open={"it": "Apri il percorso", "en": "Open learning path", "es": "Abrir el itinerario"}[t["locale"]])
+    markup = CARD_RENDERER(item, labels, 2)
+    # One type badge; the shared renderer's second badge repeats it for non-featured cards.
+    markup = re.sub(r'<span class="ma-course-series">.*?</span>', "", markup)
+    attributes = f' data-ma-resource-id="{e(row["id"])}" data-ma-level="{e(row["level"])}" data-ma-format="{e(row["kind_key"])}"'
+    if row["id"] in FEATURED:
+        attributes += f' data-ma-featured-order="{FEATURED.index(row["id"]) + 1}"'
+    # Search includes the task, prerequisite, level and resource type in this language.
+    search = " ".join((row["title"], row["description"], row["outcome"], required, level, item["kind"], row["id"]))
+    markup = re.sub(r'data-ma-search="[^"]*"', 'data-ma-search="' + e(search) + '"', markup)
+    return markup.replace("<article", "<article" + attributes, 1)
+
+def render(locale, rows, t, journeys):
+    options = lambda values: '<option value="all">' + e(t["all"]) + '</option>' + "".join(f'<option value="{e(key)}">{e(label)}</option>' for key, label in values.items())
+    selectors = "".join(f'<label class="ma-catalog-select-label" for="ma-select-{key}">{e(t[key])}<select id="ma-select-{key}" data-ma-select="{key}">{options(t[plural])}</select></label>' for key, plural in (("topic", "topics"), ("level", "levels"), ("format", "formats")))
+    cards = "".join(render_card(row, rows, t) for row in rows)
+    return f'''<section class="ma-pathways ma-academy-catalog" data-ma-pathways="v1" {MARKER} data-ma-academy-locale="{locale}" aria-labelledby="ma-catalog-title">
+<header class="ma-catalog-hero"><p class="ma-catalog-kicker">MANZO AI / ACADEMY</p><h1 id="ma-catalog-title">{e(t["title"])}</h1><p class="ma-catalog-lead">{e(t["lead"])}</p></header>
+<div class="ma-catalog-body"><aside class="ma-catalog-first" aria-labelledby="ma-catalog-first-title"><div><p>{e(t["first"])}</p><h2 id="ma-catalog-first-title">{e(t["beginner"])}</h2><p>{e(t["beginnerLead"])}</p><small>{e(t["noPrerequisite"])}</small></div><div class="ma-catalog-first-actions"><a class="ma-journey-start" href="{e(foundational_route(locale))}">{e(t["begin"])}</a><a href="#ma-journey-title-{locale}">{e(t["seePlan"])}</a></div></aside>
+<div class="ma-catalog-heading"><h2>{e(t["catalog"])}</h2><p class="ma-catalog-count" role="status" aria-live="polite" aria-atomic="true"><strong data-ma-count>{len(rows)}</strong> {e(t["count"])}</p></div>
+<fieldset class="ma-unified-controls" disabled><legend class="ma-visually-hidden">{e(t["search"])}</legend><label class="ma-unified-search" for="ma-course-search">{e(t["search"])}<input id="ma-course-search" type="search" placeholder="{e(t["placeholder"])}" autocomplete="off"></label>{selectors}<button type="button" data-ma-clear>{e(t["reset"])}</button></fieldset>
+<noscript><p>{e(t["noJs"])}</p></noscript><div class="ma-catalog-empty" data-ma-empty hidden><h3>{e(t["empty"])}</h3><p>{e(t["emptyHint"])}</p></div>
+<div class="ma-course-grid" data-ma-course-grid>{cards}</div><p class="ma-catalog-disclaimer">{e(t["disclosure"])}</p></div></section>{journeys}'''
+
+def featured_cards(doc):
+    return {int(re.search(r'data-ma-featured-order="(\d+)"', card).group(1)): card for card in CARD.findall(doc) if "data-ma-featured-order=" in card}
+
+def synchronise_home(site, locale, cards):
+    page = site / locale / "index.html"
+    doc = page.read_text(encoding="utf-8")
+    def replace(match):
+        old = match.group()
+        order = re.search(r'data-ma-v2-card="(\d+)"', old)
+        if order:
+            number = int(order.group(1))
+            return cards[number].replace("<article", f'<article data-ma-v2-card="{number}"', 1)
+        return old
+    if 'data-ma-home-v2="preview"' in doc:
+        doc = CARD.sub(replace, doc)
+    page.write_text(doc, encoding="utf-8")
+
+class Inspect(HTMLParser):
+    def __init__(self):
+        super().__init__(); self.ids = []; self.resources = []; self.h1 = 0
+    def handle_starttag(self, tag, attrs):
+        data = dict(attrs)
+        if "id" in data: self.ids.append(data["id"])
+        if "data-ma-resource-id" in data: self.resources.append(data["data-ma-resource-id"])
+        if tag == "h1": self.h1 += 1
+
+def verify(site):
+    for locale in LOCALES:
+        rows = inventory(locale)
+        doc = (site / HUBS[locale] / "index.html").read_text(encoding="utf-8")
+        parsed = Inspect(); parsed.feed(doc)
+        if doc.count(MARKER) != 1 or parsed.resources != [row["id"] for row in rows]:
+            raise RuntimeError("Incomplete or duplicated public inventory: " + locale)
+        if parsed.h1 != 1 or len(parsed.ids) != len(set(parsed.ids)):
+            raise RuntimeError("Invalid Academy document structure: " + locale)
+        for row in rows:
+            if not (site / row["route"] / "index.html").is_file():
+                raise RuntimeError("Unpublished Academy resource: " + row["route"])
+        if f'<strong data-ma-count>{len(rows)}</strong>' not in doc or doc.count('id="ma-course-search"') != 1:
+            raise RuntimeError("Incorrect public count/search: " + locale)
+        for removed in ('data-ma-v2-academy="preview"', 'class="ps-academy-discovery"', 'data-atl-feature="2026-11"'):
+            if removed in doc: raise RuntimeError("Fragmented legacy catalogue survived: " + locale)
+        if foundational_route(locale) not in doc:
+            raise RuntimeError("M01 entry missing: " + locale)
+        feature = featured_cards(doc)
+        if len(feature) != len(FEATURED): raise RuntimeError("Home featured selection lost")
+        home = (site / locale / "index.html").read_text(encoding="utf-8")
+        if 'data-ma-home-v2="preview"' in home:
+            for index, card in feature.items():
+                if card.replace("<article", f'<article data-ma-v2-card="{index}"', 1) not in home:
+                    raise RuntimeError("Home/Academy component drift")
+            if e(foundational_route(locale)) not in home:
+                raise RuntimeError("Home still starts after M01")
+    for name in ("catalog.js", "catalog.css"):
+        if (site / "assets/learning-experience" / name).read_bytes() != (SOURCE / name).read_bytes():
+            raise RuntimeError("Unified Academy asset drift: " + name)
+    print("PASS unified Academy: 19 unique resources × 3 locales, one search, published routes, M01 entry, shared featured cards")
+
+def publish(site):
+    translations = json.loads((SOURCE / "catalog-ui.json").read_text(encoding="utf-8"))
+    revision = hashlib.sha256(b"".join((SOURCE / name).read_bytes() for name in ("catalog.js", "catalog.css"))).hexdigest()[:12]
+    assets = site / "assets/learning-experience"; assets.mkdir(parents=True, exist_ok=True)
+    for name in ("catalog.js", "catalog.css"):
+        shutil.copyfile(SOURCE / name, assets / name)
+    for locale in LOCALES:
+        path = site / HUBS[locale] / "index.html"
+        doc = path.read_text(encoding="utf-8")
+        journeys = section(doc, 'data-ma-journeys="v1"')
+        t = dict(translations[locale], locale=locale)
+        match = re.search(r'(<main\b[^>]*>).*?(</main\s*>)', doc, re.I | re.S)
+        if not match: raise RuntimeError("Academy main missing")
+        doc = doc[:match.start()] + match.group(1) + render(locale, inventory(locale), t, journeys) + match.group(2) + doc[match.end():]
+        doc = re.sub(r'<(?:link|script)\b[^>]*data-ma-unified-assets=["\'][^"\']+["\'][^>]*(?:></script>|>)', "", doc)
+        links = f'<link data-ma-unified-assets="css" rel="stylesheet" href="{BASE}assets/learning-experience/catalog.css?v={revision}"><script data-ma-unified-assets="js" src="{BASE}assets/learning-experience/catalog.js?v={revision}" defer></script>'
+        doc = doc.replace("</head>", links + "</head>", 1)
+        doc = re.sub(r'<title\b[^>]*>.*?</title>', '<title>' + e(t["title"] + " | MANZO AI") + '</title>', doc, count=1, flags=re.I | re.S)
+        for attribute, key, value in (("name", "description", t["lead"]),
+                                      ("property", "og:title", t["title"] + " | MANZO AI"),
+                                      ("property", "og:description", t["lead"]),
+                                      ("name", "twitter:title", t["title"] + " | MANZO AI"),
+                                      ("name", "twitter:description", t["lead"])):
+            pattern = r'<meta\b(?=[^>]*' + attribute + r'=["\']' + re.escape(key) + r'["\'])[^>]*>'
+            doc = re.sub(pattern, f'<meta {attribute}="{key}" content="{e(value)}">', doc, flags=re.I)
+        # All existing lesson/course URLs and the Academy canonical identity remain stable.
+        path.write_text(doc, encoding="utf-8")
+        synchronise_home(site, locale, featured_cards(doc))
+    verify(site)
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(); parser.add_argument("--site", type=Path, required=True); parser.add_argument("--verify-only", action="store_true")
+    args = parser.parse_args(); verify(args.site) if args.verify_only else publish(args.site)

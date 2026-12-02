@@ -1,0 +1,43 @@
+/* Final Academy layout; the existing shared component still draws every card. */
+[data-ma-unified-catalog="v1"]{margin-top:0}
+[data-ma-unified-catalog="v1"] .ma-catalog-hero{padding:clamp(25px,4vw,48px);min-height:0;border-radius:20px}
+body[data-ma-surface] [data-ma-unified-catalog] .ma-catalog-hero h1{font-size:clamp(2rem,4vw,3.8rem);line-height:1.08;letter-spacing:-.045em;max-width:21ch;color:#fff;margin:12px 0 16px}
+[data-ma-unified-catalog] .ma-catalog-lead{max-width:65ch;font-size:1.06rem}
+[data-ma-unified-catalog] .ma-catalog-body{padding-top:27px}
+.ma-catalog-first{display:grid;grid-template-columns:1fr auto;align-items:center;gap:26px;padding:27px;background:#edf5ff;border:1px solid #c8dbee;border-radius:15px;margin-bottom:38px}
+.ma-catalog-first>div>p:first-child{color:#2455a3;font-size:.875rem;font-weight:720;margin:0 0 8px}
+body[data-ma-surface] .ma-catalog-first h2{font-size:clamp(1.35rem,2.1vw,1.8rem);line-height:1.2;margin:0 0 10px}
+.ma-catalog-first p{font-size:1rem;margin:0 0 10px;max-width:64ch;color:#455e78}
+.ma-catalog-first small{font-size:.875rem;color:#315b78;font-weight:620}
+.ma-catalog-first-actions{display:grid;gap:15px;justify-items:start;max-width:220px;font-size:.9375rem;font-weight:650}
+.ma-catalog-first-actions .ma-journey-start{margin:0;white-space:nowrap;min-height:48px}
+[data-ma-unified-catalog] .ma-catalog-heading{align-items:center;margin-bottom:20px}
+body[data-ma-surface] [data-ma-unified-catalog] .ma-catalog-heading h2{font-size:clamp(1.6rem,2.7vw,2.4rem);line-height:1.2;margin:0}
+[data-ma-unified-catalog] .ma-catalog-count{font-size:.9375rem;white-space:nowrap;margin:0}
+.ma-unified-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:16px;margin:0 0 27px;padding:0;border:0;min-width:0}
+.ma-unified-controls label{font-size:.875rem;font-weight:650;color:#28445f;display:grid;gap:7px;min-width:0}
+.ma-unified-search{grid-column:1/-1}
+body[data-ma-surface] .ma-unified-controls :is(input,select){display:block;width:100%;min-height:48px;border:1px solid #afc3d6;border-radius:9px;padding:11px 13px;background:#fff;color:#183852;font:400 1rem/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;box-sizing:border-box}
+.ma-unified-controls input[type=search]{appearance:none}
+body[data-ma-surface] .ma-unified-controls select{appearance:none;padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23445e78' stroke-width='1.8'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:16px;background-position:right 12px center}
+.ma-unified-controls button{grid-column:1/-1;justify-self:start;min-height:40px;padding:7px 12px;background:#fff;border:1px solid #b4c8dd;border-radius:7px;color:#2459a4;font-size:.9375rem;font-weight:650;cursor:pointer}
+.ma-unified-controls :is(input,select,button):focus-visible,.ma-catalog-first a:focus-visible{outline:3px solid #e07729;outline-offset:3px}
+[data-ma-unified-catalog] .ma-catalog-empty{margin:0 0 26px;padding:25px;border:1px dashed #9bb9d7;border-radius:12px;background:#f4f8ff;text-align:left}
+body[data-ma-surface] [data-ma-unified-catalog] .ma-catalog-empty h3{font-size:1.15rem;margin:0 0 10px}
+[data-ma-unified-catalog] .ma-catalog-empty p{margin:0;color:#465e77;font-size:1rem}
+[data-ma-unified-catalog] .ma-course-grid>[hidden]{display:none!important}
+[data-ma-unified-catalog] .ma-course-facts{flex-wrap:wrap}
+[data-ma-unified-catalog] .ma-course-facts span{white-space:normal}
+.ma-journey-step-body .ma-journey-step-outcome{font-size:.9375rem;color:#4b6580;line-height:1.55;margin:9px 0 0}
+.ma-journey-current-outcome{font-weight:620}
+@media(max-width:700px){
+ .ma-catalog-first{grid-template-columns:1fr;padding:22px;gap:16px;margin-bottom:30px}
+ .ma-catalog-first-actions{max-width:none;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+ [data-ma-unified-catalog] .ma-catalog-heading{display:block}
+ [data-ma-unified-catalog] .ma-catalog-count{margin-top:12px}
+ .ma-unified-controls{grid-template-columns:1fr 1fr;gap:13px}
+ .ma-catalog-select-label[for=ma-select-topic]{grid-column:1/-1}
+ [data-ma-unified-catalog] .ma-catalog-body{padding-inline:0}
+ [data-ma-unified-catalog] .ma-catalog-hero{border-radius:14px}
+}
+@media(prefers-reduced-motion:reduce){.ma-unified-controls *, .ma-catalog-first *{transition:none!important;scroll-behavior:auto!important}}

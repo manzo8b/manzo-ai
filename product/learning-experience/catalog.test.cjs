@@ -1,0 +1,14 @@
+"use strict";
+const assert = require("node:assert/strict");
+const {matches} = require("./catalog.js");
+const skill = {text:"Prompt vs Skill Costruire SKILL.md",topic:"prompt",level:"base",format:"course"};
+assert(matches(skill, {query:"SKILL prompt"}));
+assert(matches(skill, {query:"  skill  ",topic:"prompt",level:"base",format:"course"}));
+assert(!matches(skill, {query:"skill",level:"advanced"}));
+assert(!matches(skill, {query:"skill",format:"lab"}));
+assert(!matches(skill, {query:"skill",topic:"teaching"}));
+assert(!matches(skill, {query:"skill missing"}));
+assert(matches({text:"Didáctica e IA",topic:"teaching"}, {query:"didactica"}));
+assert(matches(skill, {query:"",topic:"all",level:"all",format:"all"}));
+assert(!matches(skill, {query:'<script>alert(1)</script>'}));
+console.log("PASS catalogue: accents, word order, combined filters, reset and literal input");
