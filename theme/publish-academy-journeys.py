@@ -177,6 +177,10 @@ def card_info(site,lang):
  if not p.exists():raise RuntimeError("Missing Academy page: "+str(p))
  doc=p.read_text(encoding="utf-8")
  cards=CARD.findall(doc)
+ if 'data-ma-unified-catalog="v1"' in doc:
+  featured={int(re.search(r'data-ma-featured-order="(\d+)"',card).group(1)):card
+            for card in cards if 'data-ma-featured-order=' in card}
+  cards=[featured[index] for index in range(1,7)]
  if len(cards)!=6:raise RuntimeError(f"Expected 6 Academy cards, got {len(cards)}: {lang}")
  result=[]
  for markup in cards:
@@ -290,8 +294,9 @@ def apply(site,verify_only=False):
    catalog=SECTION_OPEN.search(doc)
    journey=re.search(r'<section\b(?=[^>]*\bdata-ma-journeys=["\']v1["\'])',doc,re.I)
    feature=FEATURE.search(doc)
-   if not (main and catalog and journey and feature and
-           main.end()<=catalog.start()<journey.start()<feature.start()):
+   unified='data-ma-unified-catalog="v1"' in doc
+   if not (main and catalog and journey and main.end()<=catalog.start()<journey.start() and
+           (unified or feature and journey.start()<feature.start())):
     raise RuntimeError("Academy catalog must precede guided paths and specialist feature "+lang)
    for journey,route in enumerate(SEQUENCES):
     for index in route:

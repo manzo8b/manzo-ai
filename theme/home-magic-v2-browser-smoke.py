@@ -158,11 +158,17 @@ def test_page(page,loc,width):
  page.screenshot(path=str(OUT/f"home-v2-{loc}-{width}.png"),full_page=True)
  academy=page.goto(BASE+"/"+loc+"/"+COURSE[loc]+"/",wait_until="domcontentloaded")
  assert academy and academy.status==200
- assert page.locator('[data-ma-v2-academy="preview"] .ma-v2-extra-link').count()==7
- assert page.locator('[data-ma-course-card="1"]').count()==6
+ unified=page.locator('[data-ma-unified-catalog="v1"]').count()==1
+ if unified:
+  assert page.locator('[data-ma-resource-id]').count()==19
+  selected=[page.locator(f'[data-ma-featured-order="{i}"]') for i in range(1,7)]
+ else:
+  assert page.locator('[data-ma-v2-academy="preview"] .ma-v2-extra-link').count()==7
+  assert page.locator('[data-ma-course-card="1"]').count()==6
+  selected=page.locator('[data-ma-course-card="1"]').all()
  if width==1440:
   academy_cards=[(c.locator("h3").inner_text(),c.locator("a.ma-course-link").get_attribute("href"))
-    for c in page.locator('[data-ma-course-card="1"]').all()]
+    for c in selected]
   assert academy_cards==home_cards,(loc,"Home and Academy no longer share the same six titles and routes")
 
 def main():
