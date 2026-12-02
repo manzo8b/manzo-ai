@@ -19,10 +19,11 @@ class DocumentCourseTests(unittest.TestCase):
    self.assertTrue(all(c['feedback'] and c['reference'] for c in t['claims']))
  def test_box_artwork_is_unchanged(self):
   import ast,hashlib
-  source=ROOT/'theme/publish-home-magic-v2.py'
-  node=next(n for n in ast.parse(source.read_text()).body if isinstance(n,ast.FunctionDef) and n.name=='magic_box')
-  actual=hashlib.sha256(ast.dump(node,include_attributes=False).encode()).hexdigest()
+  source=(ROOT/'theme/publish-home-magic-v2.py').read_text(encoding='utf-8')
+  node=next(n for n in ast.parse(source).body if isinstance(n,ast.FunctionDef) and n.name=='magic_box')
+  # Hash source text: ast.dump formatting and fields vary across Python versions.
+  actual=hashlib.sha256(ast.get_source_segment(source,node).encode()).hexdigest()
   # Hash of the Scatola artwork function from the published 7587ce6 release.
-  self.assertEqual(actual,"91c7361078ea885e31522286e1233c258f99ae5d7b11983c22a0aa404cdd5b38")
+  self.assertEqual(actual,"9cae5e456826b75da8936e0cd9b1422f81e231351befe972bc7c84b7efb12aa9")
 
 if __name__=='__main__':unittest.main()
