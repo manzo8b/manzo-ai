@@ -70,7 +70,7 @@ def render_card(row, rows, t):
 
 def render(locale, rows, t, journeys):
     options = lambda values: '<option value="all">' + e(t["all"]) + '</option>' + "".join(f'<option value="{e(key)}">{e(label)}</option>' for key, label in values.items())
-    selectors = "".join(f'<label class="ma-catalog-select-label" for="ma-select-{key}">{e(t[key])}<select id="ma-select-{key}" data-ma-select="{key}">{options(t[plural])}</select></label>' for key, plural in (("topic", "topics"), ("level", "levels"), ("format", "formats")))
+    selectors = "".join(f'<label class="ma-catalog-select-label" for="ma-select-{key}">{e(t[key])}<select id="ma-select-{key}" aria-label="{e(t[key])}" data-ma-select="{key}">{options(t[plural])}</select></label>' for key, plural in (("topic", "topics"), ("level", "levels"), ("format", "formats")))
     cards = "".join(render_card(row, rows, t) for row in rows)
     return f'''<section class="ma-pathways ma-academy-catalog" data-ma-pathways="v1" {MARKER} data-ma-academy-locale="{locale}" aria-labelledby="ma-catalog-title">
 <header class="ma-catalog-hero"><p class="ma-catalog-kicker">MANZO AI / ACADEMY</p><h1 id="ma-catalog-title">{e(t["title"])}</h1><p class="ma-catalog-lead">{e(t["lead"])}</p></header>
