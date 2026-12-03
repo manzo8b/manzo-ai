@@ -15,6 +15,11 @@ ROOT=Path(__file__).resolve().parent.parent
 ED=ROOT/"editorial/learning"
 LOCALES=("it","en","es")
 CATALOGUE={
+ "project-context":{
+   "display":"Context and Memory: Carry an AI Project Forward",
+   "files":{locale:[f"project-context/{locale}.json"] for locale in LOCALES},
+   "minimum_bytes":10000,
+ },
  "document-literacy":{
    "display":"Read, Understand and Verify Documents with AI",
    "files":{locale:[f"document-literacy/{locale}.json"] for locale in LOCALES},

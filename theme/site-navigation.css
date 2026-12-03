@@ -1,0 +1,12 @@
+/* Generated using AppDeploy UI skill */
+/* MANZO AI: shared navigation hierarchy, preserving the approved glass treatment. */
+#rail nav[data-ma-site-nav]{padding-block:8px}
+#rail nav[data-ma-site-nav] .nav-group{margin-top:20px}
+#rail nav[data-ma-site-nav] .nav-title{font-size:.75rem;line-height:1.5;letter-spacing:.07em;margin-bottom:8px}
+#rail nav[data-ma-site-nav] .nav-link{min-height:44px;font-size:.9rem;line-height:1.45;gap:11px}
+#rail nav[data-ma-site-nav] .nav-link>span{min-width:0}
+#rail nav[data-ma-site-nav] .nav-link>svg{flex:0 0 19px;width:19px;height:19px}
+#rail nav[data-ma-site-nav] .nav-link[aria-current="location"]{background:#e5f2fa;color:#12546f;border-color:#a6ccdf;font-weight:650}
+#rail nav[data-ma-site-nav] .nav-link:focus-visible{outline:3px solid #d67421;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){#rail nav[data-ma-site-nav] .nav-link{transition:none!important}}
+@media(prefers-contrast:more){#rail nav[data-ma-site-nav] .nav-link[aria-current]{background:#e5f4ff;color:#06394e;border:1px solid #34617e}}

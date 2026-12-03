@@ -1,0 +1,241 @@
+{
+  "title": "Contexto y memoria: dar continuidad a un proyecto con IA",
+  "lead": "Conserva objetivos, decisiones y pruebas cuando el trabajo pasa por varias conversaciones. Construye una ficha que permita retomar el proyecto sin inventar su historia.",
+  "audience": "Para quienes estudian o trabajan en proyectos que duran más de una conversación",
+  "outcome": "Sabrás entregar un dosier de proyecto, separar decisiones y propuestas y preparar una continuación verificable.",
+  "caseTitle": "Nora debe retomar una guía que quedó a medias",
+  "fiction": "Caso completamente simulado. Las personas, el proyecto, los documentos y las fechas son ficticios.",
+  "caseLead": "Nora prepara una guía introductoria para adultos. La conversación se ha alargado y un nuevo asistente propone cambios nunca aprobados. Reconstruye el estado del proyecto antes de continuar.",
+  "caseCards": [
+    [
+      "B1 · Encargo aprobado",
+      "Guía de dos páginas en italiano para adultos que se acercan por primera vez a la IA. Resultado: explicar cómo verificar una respuesta y proponer un ejercicio. Sin datos personales reales. Nora revisará el documento final."
+    ],
+    [
+      "D1 · Decisión aprobada",
+      "Nora aprobó tres pasos: aislar una afirmación, buscar pruebas y declarar lo que sigue siendo incierto. La introducción está escrita. Faltan el ejercicio y la revisión final."
+    ],
+    [
+      "P1 · Propuesta del asistente",
+      "El asistente sugiere ocho páginas en inglés y afirma «la prueba con cinco lectores ya se ha superado». Nora no ha aprobado el cambio y no existe un informe de la prueba. La propuesta no modifica B1 ni D1."
+    ]
+  ],
+  "units": [
+    [
+      "El contexto disponible y la memoria son distintos",
+      "Distinguir la información de la conversación del estado del proyecto que debes conservar",
+      [
+        "El contexto es el material que un sistema puede utilizar al responder: instrucciones, mensajes y documentos realmente disponibles. Las funciones llamadas memoria dependen del producto y de su configuración. No son un archivo universal que garantice recuperar cada acuerdo o documento.",
+        "Para Nora, «continúa donde lo dejamos» no es suficiente. Un nuevo asistente quizá no tenga B1 y D1 o no sepa qué versión está aprobada. El punto de partida también debe resultar comprensible para una persona que no participó en la conversación.",
+        "El estudio Lost in the Middle, publicado en 2024, mostró que la posición de la información podía afectar a su recuperación en los modelos y tareas estudiados. No demuestra el mismo límite en todos los sistemas actuales. Aquí motiva una comprobación práctica: no confiar solo en la cantidad de mensajes."
+      ],
+      "Enumera la información que Nora debe aportar antes de pedir que se continúe.",
+      "Incluye el encargo aprobado, la estructura acordada, el trabajo realizado y las tareas abiertas. La promesa del asistente de recordar no sustituye estos registros."
+    ],
+    [
+      "Construye un dosier breve y rastreable",
+      "Seleccionar los materiales necesarios y conservar sus referencias de versión",
+      [
+        "Un dosier útil conserva el núcleo del proyecto: objetivo, destinatarios, resultado requerido, restricciones y referencias. No es una transcripción completa. Cada elemento debe ayudar a tomar una decisión o realizar una actividad posterior.",
+        "Nora asigna identificadores sencillos: B1 al encargo y D1 a la decisión aprobada. Conserva los originales y utiliza la ficha como índice operativo. Si un archivo no está adjunto o accesible en la nueva conversación, lo indica en vez de suponer que el asistente puede leerlo.",
+        "Seleccionar contexto también exige revisar los datos. El ejercicio utiliza solo materiales ficticios. En tus proyectos, elimina la información innecesaria y comprueba si puedes compartir los documentos en la herramienta elegida. Un resumen puede ser tan reservado como su original."
+      ],
+      "Elige tres elementos para el principio de la ficha y un material que deba seguir vinculado.",
+      "Objetivo, destinatarios y resultado orientan la continuación. B1 debe seguir localizable; la ficha no debe convertirse en la única copia del encargo."
+    ],
+    [
+      "Registra decisiones, propuestas y responsabilidades",
+      "Evitar que una propuesta o una respuesta segura se convierta en un acuerdo ficticio",
+      [
+        "Una decisión es algo más que una frase en un resumen. Registra qué se decidió, quién lo aprobó, su fundamento y qué versión sustituye. Separa las propuestas para que otra conversación no las interprete como restricciones aprobadas.",
+        "D1 confirma los tres pasos de la guía. P1 propone ocho páginas en inglés. Sigue siendo una propuesta y contradice B1, que exige dos páginas en italiano. Un mensaje más reciente no obtiene por ello autoridad para cambiar el encargo.",
+        "Las actividades declaradas terminadas también necesitan pruebas. «La prueba con cinco lectores ya se ha superado» no aporta informe, observaciones ni un resultado comprobable. El dosier debe mantenerla pendiente o sin documentar, sin atribuir resultados a personas nunca implicadas."
+      ],
+      "Clasifica el cambio de idioma y la prueba declarada en P1.",
+      "El cambio de idioma es una propuesta no aprobada. La prueba declarada carece de respaldo en el dosier y no debe marcarse como terminada."
+    ],
+    [
+      "Prepara un punto de control antes de cambiar de conversación",
+      "Describir el estado sin confundir avances e intenciones",
+      [
+        "Un punto de control es una fotografía operativa: versión, trabajo terminado con pruebas, tareas abiertas, siguiente acción y criterios de revisión. Actualízalo cuando cambie el proyecto, no solo al terminar una conversación.",
+        "Según D1, la introducción de Nora está escrita. Eso no significa que la guía esté terminada ni revisada. La ficha distingue «introducción escrita», «ejercicio por preparar» y «revisión final pendiente». Así resulta posible elegir un siguiente paso proporcionado.",
+        "Conserva también los límites: archivos no disponibles, dudas y aprobaciones pendientes. Un punto de control breve pero falso es peor que una ficha que reconoce una laguna. Pide al asistente que señale conflictos y materiales ausentes antes de producir trabajo nuevo."
+      ],
+      "Define la siguiente acción de Nora y una prueba de que se ha completado.",
+      "Redactar un ejercicio coherente con los tres pasos. La prueba será un borrador con instrucciones y criterios de revisión, no un simple mensaje de «hecho»."
+    ],
+    [
+      "Entrega la ficha y comprueba la comprensión",
+      "Escribir una instrucción que preserve restricciones y condiciones de parada",
+      [
+        "La ficha funciona junto a una instrucción: «Lee el dosier, devuelve el objetivo y las restricciones, señala lagunas y propone la siguiente acción». Pedir la ejecución inmediata elimina la oportunidad de corregir primero una interpretación equivocada.",
+        "Nora comprueba que la nueva respuesta mantenga italiano, dos páginas y la estructura aprobada. Si recupera la propuesta de ocho páginas, la continuación todavía no funciona. Corrige la ficha o la instrucción y repite la prueba, registrando el defecto observado.",
+        "Define también cuándo detenerse: no inventar aprobaciones, no declarar pruebas nunca realizadas y pedir aclaraciones ante decisiones incompatibles. Un nuevo asistente puede ordenar el trabajo; Nora conserva la responsabilidad de aceptar el siguiente paso."
+      ],
+      "Escribe una frase que exija una comprobación antes de ejecutar.",
+      "Pide que el asistente devuelva objetivo, restricciones, estado y lagunas antes de continuar. Si falta un material esencial, debe indicarlo y no inventarlo."
+    ],
+    [
+      "Pon a prueba el relevo del proyecto",
+      "Evaluar la continuación con una variación y actualizar solo lo que ha cambiado",
+      [
+        "Una ficha completa no demuestra por sí sola que el proyecto se retomará correctamente. Entrégala a otra persona o a una nueva conversación y comprueba si reconstruye las restricciones sin explicaciones adicionales.",
+        "Aplica una variación controlada: imagina que Nora aprueba tres páginas y mantiene el italiano. Actualiza la versión, la decisión y el resultado previsto. No cambies destinatarios, estado de la prueba sin documentar ni responsabilidad de revisión. El dosier debe mostrar el origen del cambio.",
+        "En la actividad final, exporta la ficha, vuelve a cargarla y léela sin asistente. Comprueba que separe decisiones de propuestas, pruebas de declaraciones y trabajo pendiente de terminado. La rúbrica apoya tu razonamiento; el control de campos solo detecta texto en las secciones."
+      ],
+      "Aplica la variante de tres páginas e indica dos elementos que no cambian.",
+      "Actualiza el número de páginas y la versión con la referencia a la aprobación. Se mantienen italiano, destinatarios y la prueba sin documentar. No se inventa ningún resultado."
+    ]
+  ],
+  "fields": [
+    [
+      "Objetivo",
+      "¿Qué problema debe resolver el proyecto?"
+    ],
+    [
+      "Destinatarios",
+      "¿Para quién es y qué preparación tiene?"
+    ],
+    [
+      "Resultado a entregar",
+      "Formato, idioma y extensión acordados."
+    ],
+    [
+      "Restricciones",
+      "Datos permitidos, límites y condiciones."
+    ],
+    [
+      "Decisiones aprobadas",
+      "Decisión, responsable y referencia; separa las propuestas."
+    ],
+    [
+      "Materiales y pruebas",
+      "Identificadores, versiones y disponibilidad real de archivos."
+    ],
+    [
+      "Trabajo terminado",
+      "Qué existe y dónde se puede comprobar."
+    ],
+    [
+      "Tareas abiertas",
+      "Qué falta por hacer o verificar."
+    ],
+    [
+      "Siguiente acción",
+      "Una acción concreta y proporcionada."
+    ],
+    [
+      "Criterios de revisión",
+      "Cómo reconocer el resultado y cuándo detenerse."
+    ],
+    [
+      "Versión del punto de control",
+      "Una fecha o identificador coherente."
+    ],
+    [
+      "Preguntas abiertas",
+      "Aprobaciones, conflictos o información ausente."
+    ]
+  ],
+  "example": {
+    "goal": "Ayudar a adultos principiantes a verificar una respuesta de IA.",
+    "audience": "Adultos que se acercan a la IA por primera vez.",
+    "deliverable": "Guía de dos páginas en italiano con un ejercicio.",
+    "constraints": "Sin datos personales reales; revisión final de Nora.",
+    "decisions": "Nora aprobó tres pasos en D1. Ocho páginas en inglés siguen siendo una propuesta P1 no aprobada.",
+    "evidence": "B1: encargo aprobado. D1: decisión aprobada. P1: propuesta no aprobada. Materiales incluidos en el caso de la página.",
+    "done": "Introducción escrita según D1; la guía completa aún no está revisada.",
+    "pending": "Preparar el ejercicio y realizar la revisión final. La prueba con cinco lectores no está documentada.",
+    "next": "Redactar un ejercicio con instrucciones y criterios de revisión.",
+    "checks": "Mantener dos páginas, italiano y tres pasos; detenerse si faltan materiales o aprobaciones esenciales. No declarar pruebas sin respaldo.",
+    "version": "Punto de control 1 · caso simulado.",
+    "openQuestions": "Confirmar el ejercicio con Nora; decidir si se realizará una prueba con lectores y cómo."
+  },
+  "rubric": [
+    [
+      "Claridad",
+      "Otra persona puede reconstruir objetivo, destinatarios y resultado."
+    ],
+    [
+      "Fidelidad",
+      "Las decisiones aprobadas permanecen separadas de las propuestas."
+    ],
+    [
+      "Trazabilidad",
+      "Cada actividad declarada terminada tiene una prueba disponible."
+    ],
+    [
+      "Continuación",
+      "La siguiente acción y sus criterios de revisión son realizables."
+    ]
+  ],
+  "ui": {
+    "eyebrow": "MANZO AI / CONTEXTO Y MEMORIA",
+    "skip": "Ir al contenido",
+    "academy": "Academia",
+    "languages": "Idiomas del curso",
+    "start": "Empezar el curso",
+    "openLab": "Construir la ficha",
+    "path": "Lecciones",
+    "case": "Caso guiado",
+    "lab": "Ficha de continuación",
+    "readings": "Seis lecciones para conservar el hilo del proyecto",
+    "goal": "Sabrás",
+    "try": "Prueba tú",
+    "feedback": "Compara el razonamiento",
+    "next": "Siguiente lección",
+    "caseHeading": "Reconstruye el estado antes de continuar",
+    "builderTitle": "Prepara el relevo de tu proyecto",
+    "builderLead": "Utiliza el caso simulado o un proyecto sin datos reservados. Lee el ejemplo comentado después de escribir tu propia versión.",
+    "privacy": "La página no envía la ficha a servicios de IA ni la guarda automáticamente. Descarga el JSON para cargarla en otra visita; el Markdown es el documento legible para entregar.",
+    "check": "Comprobar secciones completadas",
+    "incomplete": "Secciones con texto",
+    "complete": "Todas las secciones contienen texto. Revísalas con la rúbrica: este control no evalúa corrección, pruebas ni competencia.",
+    "limit": "El texto no demuestra que una decisión esté aprobada o una tarea terminada. La revisión sigue siendo personal o del tutor.",
+    "example": "Abrir el ejemplo comentado del caso",
+    "exampleNote": "Compara la lógica con tu ficha; puede haber distintas formulaciones. El ejemplo no se inserta automáticamente en tus campos.",
+    "exportMd": "Descargar ficha Markdown",
+    "exportJson": "Guardar proyecto JSON",
+    "importJson": "Cargar proyecto JSON",
+    "imported": "Proyecto cargado. Comprueba versión y preguntas abiertas antes de continuar.",
+    "importError": "Archivo no válido o demasiado grande. Utiliza JSON exportado por este curso, de hasta 100 KB. Tu ficha no ha cambiado.",
+    "exported": "Descarga iniciada. Conserva el archivo para retomar el trabajo.",
+    "status": "Estado de la ficha",
+    "rubricTitle": "Revisa la calidad del relevo",
+    "rubricLead": "Encuentra una prueba para cada criterio en tu ficha. Sin puntuación automática ni certificado.",
+    "promptTitle": "Instrucción para la nueva conversación",
+    "prompt": "Lee la ficha del proyecto y los materiales que te proporcione. Antes de ejecutar la siguiente acción, devuelve objetivo, restricciones, decisiones aprobadas, estado y lagunas. Separa propuestas y acuerdos. No inventes archivos, aprobaciones ni pruebas. Si falta un material esencial o hay un conflicto, detente y pide una aclaración. Continúa solo después de mi revisión del resumen.",
+    "copy": "Copiar la instrucción",
+    "copied": "Instrucción copiada. Añade tu ficha y los materiales necesarios.",
+    "copyFailed": "Copia el texto de la instrucción directamente de la página.",
+    "sources": "Fuentes y método",
+    "sourcesLead": "Caso y método didáctico originales de MANZO AI. El estudio citado analiza modelos y tareas de 2024; no mide el rendimiento de todos los productos actuales. Referencias consultadas el 3 de diciembre de 2026.",
+    "paper": "Liu y colaboradores · Lost in the Middle (TACL, 2024)",
+    "unesco": "UNESCO · Competencias de IA para estudiantes",
+    "footer": "Formación abierta · Método, pruebas y responsabilidad humana",
+    "noJs": "Sin JavaScript puedes leer lecciones, caso y ejemplo comentado. Para editar, guardar y cargar el proyecto se necesita JavaScript.",
+    "groups": [
+      "Define el proyecto",
+      "Conserva decisiones y pruebas",
+      "Prepara la continuación"
+    ],
+    "fieldLimit": "Máximo 1.500 caracteres por sección.",
+    "undo": "Deshacer carga",
+    "undone": "Carga deshecha. Ficha anterior restaurada."
+  },
+  "fieldIds": [
+    "goal",
+    "audience",
+    "deliverable",
+    "constraints",
+    "decisions",
+    "evidence",
+    "done",
+    "pending",
+    "next",
+    "checks",
+    "version",
+    "openQuestions"
+  ]
+}

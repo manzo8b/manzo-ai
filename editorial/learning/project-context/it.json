@@ -1,0 +1,241 @@
+{
+  "title": "Contesto e memoria: portare avanti un progetto con l’IA",
+  "lead": "Conserva obiettivi, decisioni e prove quando il lavoro attraversa più conversazioni. Costruisci una scheda che permetta a te e a un assistente di ripartire senza inventare il passato.",
+  "audience": "Per chi studia o lavora su progetti che durano più di una conversazione",
+  "outcome": "Alla fine saprai consegnare un dossier di progetto, distinguere decisioni e proposte e preparare una ripresa verificabile.",
+  "caseTitle": "Nora deve riprendere una guida lasciata a metà",
+  "fiction": "Caso interamente simulato. Persone, progetto, documenti e date sono inventati per l’esercizio.",
+  "caseLead": "Nora prepara una guida introduttiva per adulti. La conversazione è diventata lunga e un nuovo assistente propone modifiche mai approvate. Prima di continuare devi ricostruire lo stato del lavoro.",
+  "caseCards": [
+    [
+      "B1 · Brief approvato",
+      "Guida in italiano, di due pagine, per adulti al primo incontro con l’IA. Risultato: spiegare come verificare una risposta e proporre un esercizio. Nessun dato personale reale. Il documento finale sarà revisionato da Nora."
+    ],
+    [
+      "D1 · Decisione approvata",
+      "Nora ha approvato una struttura in tre passaggi: isolare l’affermazione, cercare un riscontro, dichiarare ciò che resta incerto. Il testo introduttivo è scritto. Esercizio e revisione finale sono ancora da completare."
+    ],
+    [
+      "P1 · Proposta dell’assistente",
+      "L’assistente suggerisce otto pagine in inglese e dichiara «test con cinque lettori già superato». Nora non ha approvato il cambio e non esiste un verbale del test. La proposta non modifica B1 o D1."
+    ]
+  ],
+  "units": [
+    [
+      "Contesto disponibile e memoria non sono la stessa cosa",
+      "Distinguere ciò che viene fornito nella conversazione da ciò che va conservato nel progetto",
+      [
+        "Il contesto è il materiale che un sistema può usare mentre produce una risposta: la consegna, i messaggi e i documenti effettivamente resi disponibili. Le funzioni chiamate memoria dipendono dal prodotto e dalle sue impostazioni. Non sono un archivio universale che garantisce di recuperare ogni accordo o file.",
+        "Nel caso di Nora non basta scrivere «continua da dove eravamo». Un nuovo assistente potrebbe non avere B1 e D1, oppure non sapere quale versione sia stata approvata. Il punto di ripartenza deve essere leggibile anche da una persona che non ha partecipato alla conversazione.",
+        "Lo studio Lost in the Middle, pubblicato nel 2024, ha mostrato su modelli e compiti esaminati che la posizione delle informazioni può influire sul recupero nel contesto lungo. Non dimostra lo stesso limite per ogni sistema attuale: giustifica qui un controllo pratico, cioè non affidarsi alla sola quantità di messaggi."
+      ],
+      "Scrivi quali informazioni Nora deve fornire prima di chiedere di continuare.",
+      "Servono il brief approvato, la decisione sulla struttura, il lavoro già svolto e ciò che resta aperto. Una promessa dell’assistente di ricordare non sostituisce questi elementi."
+    ],
+    [
+      "Costruisci un dossier essenziale e rintracciabile",
+      "Scegliere i materiali necessari e mantenere il collegamento alle versioni",
+      [
+        "Un dossier utile conserva il nucleo del progetto: obiettivo, destinatario, risultato richiesto, vincoli e riferimenti ai materiali. Non è una trascrizione integrale. Ogni elemento deve aiutare una decisione o un’attività successiva.",
+        "Nora assegna identificatori semplici ai materiali: B1 per il brief e D1 per la decisione approvata. Conserva gli originali e usa la scheda come indice operativo. Se un file non è allegato o accessibile nella nuova conversazione, lo dichiara invece di far finta che l’assistente possa leggerlo.",
+        "La selezione del contesto include una revisione dei dati. Per l’esercizio usiamo soltanto materiali inventati. Nei tuoi progetti elimina ciò che non serve al compito e verifica se puoi condividere i documenti nello strumento scelto: un riassunto può contenere informazioni riservate quanto l’originale."
+      ],
+      "Scegli tre informazioni da mettere all’inizio della scheda e un materiale che deve restare collegato.",
+      "Obiettivo, destinatario e risultato previsto orientano la ripresa. B1 deve restare rintracciabile; la scheda non deve trasformarsi nell’unica copia del documento."
+    ],
+    [
+      "Registra decisioni, proposte e responsabilità",
+      "Impedire che una proposta o una risposta sicura diventi un accordo fittizio",
+      [
+        "Una decisione non è soltanto una frase nel riepilogo. Registra che cosa è stato deciso, da chi, su quale base e quale versione sostituisce. Tieni separate le proposte, così la prossima conversazione non le interpreterà come vincoli approvati.",
+        "D1 conferma i tre passaggi della guida. P1 propone otto pagine in inglese: è una proposta e contrasta con B1, che richiede due pagine in italiano. La data più recente di un messaggio non gli attribuisce il potere di cambiare il brief.",
+        "Anche le attività dichiarate concluse richiedono riscontri. La frase «test con cinque lettori già superato» non contiene un verbale, osservazioni o un elaborato verificabile. Nel dossier il test resta da svolgere o da documentare, senza attribuire risultati a persone mai coinvolte."
+      ],
+      "Classifica il cambio di lingua e il test dichiarato in P1.",
+      "Il cambio di lingua è una proposta non approvata. Il test è una dichiarazione priva di prova nel dossier: non va registrato come completato."
+    ],
+    [
+      "Prepara un checkpoint prima di cambiare conversazione",
+      "Descrivere lo stato del lavoro senza confondere avanzamento e intenzioni",
+      [
+        "Un checkpoint è una fotografia operativa: versione, lavoro completato con le relative prove, attività aperte, prossimo passo e criterio di verifica. Va aggiornato quando cambia lo stato del progetto, non soltanto quando finisce una conversazione.",
+        "Per Nora il testo introduttivo è scritto secondo D1. Questo non significa che la guida sia finita o revisionata. La scheda distingue «introduzione scritta», «esercizio da preparare» e «revisione finale da svolgere». Questa distinzione permette di scegliere un prossimo passo proporzionato.",
+        "Un checkpoint conserva anche i limiti: file non disponibili, dubbi e approvazioni mancanti. Una versione breve ma falsa è peggiore di una scheda che ammette una lacuna. Chiedi all’assistente di segnalare conflitti e materiali mancanti prima di produrre nuovo lavoro."
+      ],
+      "Definisci il prossimo passo di Nora e una prova del suo completamento.",
+      "Preparare un esercizio coerente con i tre passaggi è un passo concreto. La prova sarà una bozza dell’esercizio con consegna e criteri di revisione, non il solo messaggio «fatto»."
+    ],
+    [
+      "Consegna la ripresa e verifica che sia stata capita",
+      "Scrivere una consegna iniziale che preservi vincoli e condizioni di arresto",
+      [
+        "La scheda di ripresa funziona insieme a una consegna: «Leggi il dossier, riepiloga obiettivo e vincoli, segnala ciò che manca, poi proponi il prossimo passo». Non chiedere subito di eseguire tutto, perché perderesti l’occasione di correggere un’interpretazione sbagliata.",
+        "Nora verifica che la nuova risposta mantenga italiano, due pagine e struttura approvata. Se il sistema riprende la proposta di otto pagine, la ripresa non è ancora riuscita. Occorre correggere la scheda o la consegna e riprovare, conservando il difetto osservato.",
+        "Definisci anche un punto di arresto: non inventare approvazioni, non dichiarare test mai eseguiti e chiedere chiarimenti quando due decisioni sono incompatibili. Il nuovo assistente può aiutare a riordinare il lavoro; Nora conserva la responsabilità di accettare il passaggio successivo."
+      ],
+      "Scrivi una frase che imponga un controllo prima dell’esecuzione.",
+      "Una consegna adeguata chiede di restituire obiettivo, vincoli, stato e lacune prima di procedere. Se manca un materiale essenziale, il sistema deve segnalarlo e non inventarlo."
+    ],
+    [
+      "Metti alla prova il passaggio di consegne",
+      "Valutare la ripresa con una variazione e aggiornare soltanto ciò che è cambiato",
+      [
+        "Una scheda completa non dimostra da sola che un progetto ripartirà correttamente. Fai una prova: consegna il dossier a una persona o a una nuova conversazione e verifica se ricostruisce i vincoli senza spiegazioni aggiuntive.",
+        "Poi applica una variazione controllata: immagina che Nora approvi tre pagine mantenendo la lingua italiana. Aggiorna versione, decisione e risultato previsto; non cambiare destinatario, stato del test o responsabilità della revisione. Il dossier deve rendere visibile l’origine della modifica.",
+        "Nella prova finale esporta la scheda, ricaricala e rileggila senza assistente. Controlla se distingue decisioni da proposte, prove da dichiarazioni e attività aperte da attività concluse. La rubrica valuta il tuo ragionamento; il controllo dei campi della pagina verifica soltanto che tu abbia compilato le sezioni."
+      ],
+      "Applica la variante delle tre pagine e descrivi due elementi che restano invariati.",
+      "Cambiano il numero di pagine e la versione del dossier con il riferimento alla nuova approvazione. Restano italiano, destinatari e test non documentato; nessun esito viene inventato."
+    ]
+  ],
+  "fields": [
+    [
+      "Obiettivo",
+      "Quale problema deve risolvere il progetto?"
+    ],
+    [
+      "Destinatari",
+      "Per chi è pensato e quale preparazione ha?"
+    ],
+    [
+      "Risultato da consegnare",
+      "Formato, lingua e dimensioni concordate."
+    ],
+    [
+      "Vincoli",
+      "Dati ammessi, limiti e condizioni da rispettare."
+    ],
+    [
+      "Decisioni approvate",
+      "Decisione, responsabile e riferimento; separa le proposte."
+    ],
+    [
+      "Materiali e prove",
+      "Identificatori, versioni e disponibilità effettiva dei file."
+    ],
+    [
+      "Lavoro completato",
+      "Che cosa esiste e dove si può controllare."
+    ],
+    [
+      "Attività aperte",
+      "Che cosa resta da fare o da verificare."
+    ],
+    [
+      "Prossimo passo",
+      "Una sola azione concreta e proporzionata."
+    ],
+    [
+      "Criteri di verifica",
+      "Come riconoscere il risultato e quando fermarsi."
+    ],
+    [
+      "Versione del checkpoint",
+      "Una data o un identificatore coerente."
+    ],
+    [
+      "Domande aperte",
+      "Approvazioni, conflitti o informazioni mancanti."
+    ]
+  ],
+  "example": {
+    "goal": "Aiutare adulti al primo incontro con l’IA a verificare una risposta.",
+    "audience": "Adulti principianti.",
+    "deliverable": "Guida di due pagine, in italiano, con un esercizio.",
+    "constraints": "Nessun dato personale reale; revisione finale di Nora.",
+    "decisions": "Nora ha approvato i tre passaggi in D1. Otto pagine in inglese restano una proposta P1 non approvata.",
+    "evidence": "B1: brief approvato. D1: decisione approvata. P1: proposta non approvata. Materiali inclusi nel caso della pagina.",
+    "done": "Testo introduttivo scritto secondo D1; la guida completa non è ancora revisionata.",
+    "pending": "Preparare l’esercizio e svolgere la revisione finale. Il test con cinque lettori non è documentato.",
+    "next": "Scrivere una bozza dell’esercizio con consegna e criteri di revisione.",
+    "checks": "Mantenere due pagine, italiano e tre passaggi; fermarsi se mancano materiali o approvazioni. Non dichiarare test senza prova.",
+    "version": "Checkpoint 1 · caso simulato.",
+    "openQuestions": "Confermare l’esercizio con Nora; stabilire se e come svolgere un test con lettori."
+  },
+  "rubric": [
+    [
+      "Chiarezza",
+      "Un’altra persona ricostruisce obiettivo, destinatari e risultato."
+    ],
+    [
+      "Fedeltà",
+      "Le decisioni approvate restano distinte dalle proposte."
+    ],
+    [
+      "Tracciabilità",
+      "Ogni completamento dichiarato ha un riscontro disponibile."
+    ],
+    [
+      "Ripresa",
+      "Il prossimo passo e il criterio di verifica sono eseguibili."
+    ]
+  ],
+  "ui": {
+    "eyebrow": "MANZO AI / CONTESTO E MEMORIA",
+    "skip": "Vai al contenuto",
+    "academy": "Academy",
+    "languages": "Lingue del corso",
+    "start": "Inizia il percorso",
+    "openLab": "Costruisci la scheda",
+    "path": "Lezioni",
+    "case": "Caso guidato",
+    "lab": "Scheda di ripresa",
+    "readings": "Sei lezioni per conservare il filo del progetto",
+    "goal": "Saprai",
+    "try": "Prova tu",
+    "feedback": "Confronta il ragionamento",
+    "next": "Lezione successiva",
+    "caseHeading": "Ricostruisci lo stato prima di continuare",
+    "builderTitle": "Prepara il tuo passaggio di consegne",
+    "builderLead": "Compila la scheda usando il caso simulato o un progetto privo di dati riservati. Confronta il modello commentato dopo aver scritto la tua versione.",
+    "privacy": "La pagina non invia la scheda a servizi IA e non la salva automaticamente. Scarica il JSON per ricaricarla in una visita successiva; il Markdown è il documento leggibile da consegnare.",
+    "check": "Controlla le sezioni compilate",
+    "incomplete": "Sezioni compilate",
+    "complete": "Tutte le sezioni contengono testo. Rileggi con la rubrica: questo controllo non valuta correttezza, prove o competenza.",
+    "limit": "La presenza di testo non dimostra che una decisione sia approvata o che un’attività sia conclusa. La revisione resta personale o del tutor.",
+    "example": "Apri il modello commentato del caso",
+    "exampleNote": "Confronta la logica con la tua scheda; sono possibili formulazioni diverse. Il modello non viene inserito automaticamente nei tuoi campi.",
+    "exportMd": "Scarica la scheda Markdown",
+    "exportJson": "Salva il progetto JSON",
+    "importJson": "Ricarica un progetto JSON",
+    "imported": "Progetto ricaricato. Controlla la versione e le domande aperte prima di continuare.",
+    "importError": "File non valido o troppo grande. Usa un progetto JSON esportato da questo corso, entro 100 KB. La scheda attuale è rimasta intatta.",
+    "exported": "Download avviato. Conserva il file per riprendere il lavoro.",
+    "status": "Stato della scheda",
+    "rubricTitle": "Rivedi la qualità della ripresa",
+    "rubricLead": "Per ogni criterio individua un’evidenza nella tua scheda. Nessun punteggio automatico o certificato.",
+    "promptTitle": "Consegna per la nuova conversazione",
+    "prompt": "Leggi la scheda di progetto e i materiali che ti fornisco. Prima di eseguire il prossimo passo, restituisci obiettivo, vincoli, decisioni approvate, stato del lavoro e lacune. Distingui le proposte dagli accordi. Non inventare file, approvazioni o test. Se manca un materiale essenziale o trovi un conflitto, fermati e chiedi un chiarimento. Procedi soltanto dopo la mia revisione del riepilogo.",
+    "copy": "Copia la consegna",
+    "copied": "Consegna copiata. Aggiungi la tua scheda e i materiali necessari.",
+    "copyFailed": "Copia il testo della consegna direttamente dalla pagina.",
+    "sources": "Fonti e metodo",
+    "sourcesLead": "Caso e metodo didattico originali MANZO AI. Lo studio citato riguarda modelli e compiti del 2024; non è una misura delle prestazioni di tutti i prodotti attuali. Riferimenti consultati il 3 dicembre 2026.",
+    "paper": "Liu e colleghi · Lost in the Middle (TACL, 2024)",
+    "unesco": "UNESCO · Competenze IA per studenti",
+    "footer": "Formazione aperta · Metodo, prove e responsabilità umana",
+    "noJs": "Con JavaScript disattivato puoi leggere lezioni, caso e modello commentato. Per usare i campi e salvare o ricaricare il progetto occorre JavaScript.",
+    "groups": [
+      "Definisci il progetto",
+      "Conserva decisioni e prove",
+      "Prepara la ripresa"
+    ],
+    "fieldLimit": "Massimo 1.500 caratteri per sezione.",
+    "undo": "Annulla caricamento",
+    "undone": "Caricamento annullato. Scheda precedente ripristinata."
+  },
+  "fieldIds": [
+    "goal",
+    "audience",
+    "deliverable",
+    "constraints",
+    "decisions",
+    "evidence",
+    "done",
+    "pending",
+    "next",
+    "checks",
+    "version",
+    "openQuestions"
+  ]
+}
