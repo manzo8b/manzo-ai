@@ -56,7 +56,9 @@ def main():
     page.close()
    for credit in (False,True):
     page=browser.new_page(java_script_enabled=False);page.goto(BASE+route+('/'+course.SLUGS[lang] if credit else '')+'/')
-    assert page.locator('noscript').is_visible();assert page.locator('#cr-fields' if credit else '#nc-fields').is_disabled();page.close()
+    assert page.locator('noscript').is_visible()
+    expect(page.locator('#cr-fields' if credit else '#nc-fields')).to_have_attribute('disabled','')
+    expect(page.locator('#cr-compare' if credit else '#nc-check')).to_be_disabled();page.close()
   browser.close()
  print('PASS data/usage IT/EN/ES desktop/mobile: lessons, chart, arithmetic, direction/reset/zero guards, quality, actual exports and no-JS')
 if __name__=='__main__':main()
