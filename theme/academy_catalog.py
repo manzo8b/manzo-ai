@@ -34,6 +34,10 @@ def extra(key, kind, level, topic, routes, titles, outcomes, prerequisite="promp
                 titles=titles, outcomes=outcomes, prerequisite=prerequisite)
 
 EXTRAS = [
+ extra("project-context", "course", "intermediate", "workflow",
+       tr("it/formazione/contesto-memoria-progetti-ia", "en/learning/context-memory-ai-projects", "es/formacion/contexto-memoria-proyectos-ia"),
+       tr("Contesto e memoria: portare avanti un progetto con l’IA", "Context and memory: carry an AI project forward", "Contexto y memoria: dar continuidad a un proyecto con IA"),
+       tr("Preparare un dossier e una scheda verificabile per riprendere il progetto", "Prepare a dossier and a verifiable project handover", "Preparar un dosier y una ficha verificable para retomar el proyecto"), "workflow"),
  extra("document-literacy", "course", "intermediate", "verify",
        tr("it/formazione/leggere-verificare-documenti-ia", "en/learning/read-verify-documents-ai", "es/formacion/leer-verificar-documentos-ia"),
        tr("Leggere, capire e verificare documenti con l’IA", "Read, understand and verify documents with AI", "Leer, comprender y verificar documentos con IA"),

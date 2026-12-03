@@ -1,0 +1,241 @@
+{
+  "title": "Context and memory: carry an AI project forward",
+  "lead": "Keep goals, decisions and evidence when work spans several conversations. Build a handover sheet that helps you and an assistant resume without inventing the past.",
+  "audience": "For people studying or working on projects that last longer than one conversation",
+  "outcome": "You will be able to hand over a project dossier, separate decisions from proposals and prepare a verifiable restart.",
+  "caseTitle": "Nora needs to resume an unfinished guide",
+  "fiction": "Entirely simulated case. People, project, documents and dates are invented for this exercise.",
+  "caseLead": "Nora is preparing an introductory guide for adults. The conversation has grown long and a new assistant suggests changes that were never approved. Reconstruct the project state before continuing.",
+  "caseCards": [
+    [
+      "B1 · Approved brief",
+      "A two-page guide in Italian for adults encountering AI for the first time. Outcome: explain how to verify an answer and offer one exercise. No real personal data. Nora will review the final document."
+    ],
+    [
+      "D1 · Approved decision",
+      "Nora approved three steps: isolate a claim, look for supporting evidence and state what remains uncertain. The introduction is written. The exercise and final review are still unfinished."
+    ],
+    [
+      "P1 · Assistant proposal",
+      "The assistant suggests eight pages in English and states “a test with five readers has already passed”. Nora has not approved the change and there is no test report. The proposal does not change B1 or D1."
+    ]
+  ],
+  "units": [
+    [
+      "Available context and memory are different",
+      "Distinguish information supplied in a conversation from the project state you need to preserve",
+      [
+        "Context is the material a system can use while producing an answer: instructions, messages and documents actually made available. Features called memory depend on the product and its settings. They are not a universal archive guaranteed to recover every agreement or file.",
+        "In Nora’s case, “continue where we left off” is insufficient. A new assistant may not have B1 and D1, or may not know which version was approved. The restart information should also make sense to a person who never joined the conversation.",
+        "Lost in the Middle, published in 2024, showed that information position could affect retrieval for the models and tasks studied. This does not establish the same limitation for every current system. Here it motivates a practical check: do not rely on message volume alone."
+      ],
+      "List the information Nora should provide before asking to continue.",
+      "Include the approved brief, the agreed structure, completed work and open tasks. An assistant’s promise to remember does not replace these records."
+    ],
+    [
+      "Build a concise, traceable dossier",
+      "Select necessary materials and keep their version references",
+      [
+        "A useful dossier preserves the project’s core: goal, audience, required deliverable, constraints and material references. It is not a full transcript. Each entry should support a decision or a next action.",
+        "Nora gives materials simple identifiers: B1 for the brief and D1 for the approved decision. She keeps originals and uses the sheet as an operational index. If a file is not attached or accessible in a new conversation, she says so rather than assuming the assistant can read it.",
+        "Selecting context also means reviewing data. This exercise uses invented materials only. In your own projects, remove information unnecessary for the task and check whether you may share documents in the chosen tool. A summary can be as sensitive as its original."
+      ],
+      "Choose three items to put first in the sheet and one material that must stay linked.",
+      "Goal, audience and deliverable orient the restart. B1 should remain traceable; the sheet must not become the only copy of the brief."
+    ],
+    [
+      "Record decisions, proposals and responsibility",
+      "Prevent a proposal or a confident answer from becoming a fictional agreement",
+      [
+        "A decision is more than a sentence in a summary. Record what was decided, who approved it, its basis and which version it replaces. Keep proposals separate so a later conversation does not treat them as approved constraints.",
+        "D1 confirms the guide’s three steps. P1 proposes eight pages in English. It remains a proposal and conflicts with B1, which requires two pages in Italian. A more recent message does not automatically have authority to change the brief.",
+        "Claims of completed work also need evidence. “A test with five readers has passed” provides no report, observations or inspectable output. The dossier should keep the test open or undocumented, without attributing outcomes to people who were never involved."
+      ],
+      "Classify the proposed language change and the claimed test in P1.",
+      "The language change is an unapproved proposal. The claimed test has no supporting record in this dossier and must not be marked complete."
+    ],
+    [
+      "Create a checkpoint before changing conversations",
+      "Describe project state without confusing progress and intentions",
+      [
+        "A checkpoint is an operational snapshot: version, completed work with evidence, open tasks, next action and review criteria. Update it when project state changes, rather than only when a conversation ends.",
+        "According to D1, Nora’s introduction is written. This does not mean the guide is finished or reviewed. The sheet separates “introduction written”, “exercise to prepare” and “final review still required”. These distinctions make the next step manageable.",
+        "Preserve limitations too: unavailable files, unresolved questions and missing approvals. A short but false checkpoint is worse than a sheet that admits a gap. Ask the assistant to flag conflicts and missing materials before producing more work."
+      ],
+      "Define Nora’s next action and evidence that it has been completed.",
+      "Draft an exercise aligned with the three steps. Evidence is an inspectable exercise with instructions and review criteria, rather than a message saying “done”."
+    ],
+    [
+      "Hand over the project and check understanding",
+      "Write a restart instruction that preserves constraints and stop conditions",
+      [
+        "The handover sheet works together with an instruction: “Read the dossier, restate the goal and constraints, flag gaps, then suggest the next action.” Asking for immediate execution removes the chance to catch a mistaken interpretation first.",
+        "Nora checks that the new response preserves Italian, two pages and the approved structure. If it revives the eight-page proposal, the handover has not succeeded. Revise the sheet or instruction and retry, recording the observed defect.",
+        "Define a stop condition as well: do not invent approvals, claim unperformed tests or silently choose between incompatible decisions. A new assistant can help organise the work; Nora remains responsible for accepting the next step."
+      ],
+      "Write one sentence requiring a check before execution.",
+      "Ask the assistant to return the goal, constraints, state and gaps before proceeding. If essential material is missing, it must flag the absence instead of inventing it."
+    ],
+    [
+      "Test the handover",
+      "Evaluate a restart using a controlled change and update only what changed",
+      [
+        "A completed sheet does not prove a project will restart correctly. Test it by giving the dossier to another person or a new conversation. Check whether they can reconstruct the constraints without additional explanation.",
+        "Apply a controlled variation: imagine Nora approves three pages while keeping Italian. Update the version, decision and deliverable. Do not change the audience, undocumented test status or review responsibility. The dossier should show where the change came from.",
+        "For the final activity, export the sheet, reload it and read it without an assistant. Check that it separates decisions from proposals, evidence from claims and open work from completed work. The rubric supports your reasoning; the page’s field check only detects text in sections."
+      ],
+      "Apply the three-page variation and name two things that stay unchanged.",
+      "Update page count and dossier version with the new approval reference. Italian, audience and the undocumented test stay unchanged. No outcome is invented."
+    ]
+  ],
+  "fields": [
+    [
+      "Goal",
+      "What problem should the project solve?"
+    ],
+    [
+      "Audience",
+      "Who is it for, and what do they already know?"
+    ],
+    [
+      "Deliverable",
+      "Agreed format, language and size."
+    ],
+    [
+      "Constraints",
+      "Permitted data, limits and conditions."
+    ],
+    [
+      "Approved decisions",
+      "Decision, responsible person and reference; separate proposals."
+    ],
+    [
+      "Materials and evidence",
+      "Identifiers, versions and actual file availability."
+    ],
+    [
+      "Completed work",
+      "What exists, and where it can be checked."
+    ],
+    [
+      "Open tasks",
+      "What still needs to be done or verified."
+    ],
+    [
+      "Next action",
+      "One concrete, proportionate action."
+    ],
+    [
+      "Review criteria",
+      "How to recognise success and when to stop."
+    ],
+    [
+      "Checkpoint version",
+      "A consistent date or identifier."
+    ],
+    [
+      "Open questions",
+      "Approvals, conflicts or missing information."
+    ]
+  ],
+  "example": {
+    "goal": "Help adults encountering AI for the first time verify an answer.",
+    "audience": "Adult beginners.",
+    "deliverable": "Two-page guide in Italian with one exercise.",
+    "constraints": "No real personal data; final review by Nora.",
+    "decisions": "Nora approved three steps in D1. Eight pages in English remains an unapproved P1 proposal.",
+    "evidence": "B1: approved brief. D1: approved decision. P1: unapproved proposal. Materials are included in the page’s case.",
+    "done": "Introduction written according to D1; the full guide has not been reviewed.",
+    "pending": "Prepare the exercise and perform the final review. The five-reader test is undocumented.",
+    "next": "Draft an exercise with instructions and review criteria.",
+    "checks": "Preserve two pages, Italian and three steps; stop for missing essential materials or approvals. Do not claim tests without evidence.",
+    "version": "Checkpoint 1 · simulated case.",
+    "openQuestions": "Confirm the exercise with Nora; decide whether and how to run a reader test."
+  },
+  "rubric": [
+    [
+      "Clarity",
+      "Another person can reconstruct the goal, audience and deliverable."
+    ],
+    [
+      "Fidelity",
+      "Approved decisions stay separate from proposals."
+    ],
+    [
+      "Traceability",
+      "Each claim of completion has available supporting evidence."
+    ],
+    [
+      "Restart",
+      "The next action and review criteria can be carried out."
+    ]
+  ],
+  "ui": {
+    "eyebrow": "MANZO AI / CONTEXT AND MEMORY",
+    "skip": "Skip to content",
+    "academy": "Academy",
+    "languages": "Course languages",
+    "start": "Start learning",
+    "openLab": "Build the handover sheet",
+    "path": "Lessons",
+    "case": "Guided case",
+    "lab": "Handover sheet",
+    "readings": "Six lessons to keep the project on track",
+    "goal": "You will be able to",
+    "try": "Try it yourself",
+    "feedback": "Compare the reasoning",
+    "next": "Next lesson",
+    "caseHeading": "Reconstruct the state before continuing",
+    "builderTitle": "Prepare your project handover",
+    "builderLead": "Use the simulated case or a project without confidential data. Read the commented example after writing your own version.",
+    "privacy": "This page does not send the sheet to AI services or save it automatically. Download JSON to reload it on a later visit; Markdown is the readable handover document.",
+    "check": "Check completed sections",
+    "incomplete": "Sections containing text",
+    "complete": "Every section contains text. Review it with the rubric: this check does not assess correctness, evidence or competence.",
+    "limit": "Text in a section does not prove that a decision was approved or a task finished. Review remains your or your tutor’s responsibility.",
+    "example": "Open the commented case example",
+    "exampleNote": "Compare its logic with your sheet; different wording is possible. The example is not inserted into your fields.",
+    "exportMd": "Download Markdown sheet",
+    "exportJson": "Save project JSON",
+    "importJson": "Reload project JSON",
+    "imported": "Project reloaded. Check its version and open questions before continuing.",
+    "importError": "Invalid or oversized file. Use JSON exported from this course, up to 100 KB. Your current sheet has not changed.",
+    "exported": "Download started. Keep the file to resume your work.",
+    "status": "Sheet status",
+    "rubricTitle": "Review the quality of the handover",
+    "rubricLead": "Find evidence for each criterion in your sheet. No automatic score or certificate.",
+    "promptTitle": "Instruction for the new conversation",
+    "prompt": "Read the project sheet and materials I provide. Before carrying out the next action, restate the goal, constraints, approved decisions, project state and gaps. Separate proposals from agreements. Do not invent files, approvals or tests. If essential material is missing or decisions conflict, stop and ask for clarification. Proceed only after I review your summary.",
+    "copy": "Copy the instruction",
+    "copied": "Instruction copied. Add your sheet and the required materials.",
+    "copyFailed": "Copy the instruction text directly from the page.",
+    "sources": "Sources and method",
+    "sourcesLead": "Original MANZO AI case and teaching method. The cited study concerns models and tasks from 2024; it does not measure every current product’s performance. References consulted on 3 December 2026.",
+    "paper": "Liu and colleagues · Lost in the Middle (TACL, 2024)",
+    "unesco": "UNESCO · AI competencies for students",
+    "footer": "Open learning · Method, evidence and human responsibility",
+    "noJs": "With JavaScript disabled you can read the lessons, case and commented example. JavaScript is needed to edit, save and reload the project.",
+    "groups": [
+      "Define the project",
+      "Preserve decisions and evidence",
+      "Prepare the restart"
+    ],
+    "fieldLimit": "Up to 1,500 characters per section.",
+    "undo": "Undo import",
+    "undone": "Import undone. Previous sheet restored."
+  },
+  "fieldIds": [
+    "goal",
+    "audience",
+    "deliverable",
+    "constraints",
+    "decisions",
+    "evidence",
+    "done",
+    "pending",
+    "next",
+    "checks",
+    "version",
+    "openQuestions"
+  ]
+}

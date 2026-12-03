@@ -117,9 +117,9 @@
       const href=el.getAttribute('href'),label=(el.textContent||'').trim().replace(/\s+/g,' ');
       if(!href || !label || !sameSite(href))continue;
       const link=url(href),path=normalized(link.pathname);
-      if(seen.has(path)||path===PREFIX)continue;
+      if(seen.has(path)||path===PREFIX||path===base)continue;
       seen.add(path);
-      current.links.push({href:link.pathname+link.search+link.hash,label,active:normalized(location.pathname)===path});
+      current.links.push({href:link.pathname+link.search+link.hash,label,active:el.hasAttribute('aria-current')||normalized(location.pathname)===path,current:el.getAttribute('aria-current')});
     }
     if(current.links.length)groups.push(current);
     if(groups.length===0){
@@ -136,7 +136,7 @@
     const entries=node('div','manzo-mobile-group-links');
     group.links.forEach(item=>{
       const link=anchor(item.href,item.label,'manzo-mobile-navlink');
-      if(item.active)link.setAttribute('aria-current','page');
+      if(item.active)link.setAttribute('aria-current',item.current||'page');
       entries.append(link);
     });
     detail.append(summary,entries);nav.append(detail);

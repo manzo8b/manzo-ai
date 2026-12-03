@@ -34,6 +34,11 @@ on:
       - 'theme/browser-smoke.py'
       - 'theme/mobile-nav.css'
       - 'theme/publish-navigation.py'
+      - 'theme/navigation_catalog.py'
+      - 'theme/site-navigation.css'
+      - 'theme/audit-site-navigation.py'
+      - 'theme/publish-project-context.py'
+      - 'editorial/learning/project-context/**'
       - 'theme/mobile-browser-smoke.py'
       - '.github/workflows/theme-qa.yml'
   pull_request:
@@ -197,6 +202,12 @@ jobs:
           python3 theme/academy-catalog-browser-smoke.py
           python3 theme/home-magic-v2-browser-smoke.py
           python3 theme/document-course-browser-smoke.py
+          python3 theme/publish-navigation.py --site _site --sidebar-only
+          python3 theme/audit-site-navigation.py --site _site
+          python3 theme/navigation-browser-smoke.py
+          python3 theme/publish-project-context.py --site _site --verify-only
+          node editorial/learning/project-context/course.test.cjs
+          python3 theme/project-context-browser-smoke.py
       - name: Upload screenshot evidence for the design review
         if: always()
         uses: actions/upload-artifact@v4

@@ -123,6 +123,7 @@ def publish(site: Path, base: str) -> int:
         # Final planned Academy curriculum: full editorial and assessment parity across IT, EN, ES.
         subprocess.run([sys.executable, str(Path(__file__).with_name("publish-final-two-courses.py")), "--site", str(site)], check=True)
         subprocess.run([sys.executable, str(Path(__file__).with_name("publish-document-course.py")), "--site", str(site)], check=True)
+        subprocess.run([sys.executable, str(Path(__file__).with_name("publish-project-context.py")), "--site", str(site)], check=True)
     for locale in LOCALES:
         if not (site/locale/'index.html').is_file(): raise RuntimeError('Missing locale: '+locale)
         sitemap_page(site,base,locale)
