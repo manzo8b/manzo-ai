@@ -10,7 +10,7 @@
   const ar=a.completed/a.enrolled*100,br=b.completed/b.enrolled*100;
   return [br,br-ar,(br-ar)/ar*100,d.survey.groups.reduce((n,g)=>n+g.mean*g.respondents,0)/r,d.survey.invited-r,r/d.survey.invited*100];
  }
- function grade(values,d){return answers(d).map((expected,i)=>{const actual=number(values[i]);return actual!==null&&Math.abs(actual-expected)<=0.011;});}
+ function grade(values,d){return answers(d).map((expected,i)=>{const actual=number(values[i]);return actual!==null&&Math.abs(actual-expected)<=0.005;});}
  function bars(base,values=[60,75]){return values.map(value=>(value-base)/(100-base)*100);}
  const KEYS=['tool','model','settings','task','date','source','change','unit','mode'];
  const UNITS=['credits','tokens','messages','minutes','quota'];

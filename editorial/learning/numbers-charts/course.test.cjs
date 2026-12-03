@@ -4,6 +4,7 @@ assert.deepEqual(api.answers(data).slice(0,5),[75,15,25,6.3,20]);
 assert(Math.abs(api.answers(data)[5]-83.3333333333)<1e-8);
 assert(api.grade(['75','15','25','6,3','20','83,33'],data).every(Boolean));
 assert.equal(api.grade(['75','15','25','7.5','20','83'],data).filter(Boolean).length,4);
+assert.equal(api.grade(['74.99','15','25','6.29','20','83.34'],data).filter(Boolean).length,3);
 for(const bad of ['',null,'NaN','Infinity','1e2','6,3.0','1 000','0x10'])assert.equal(api.number(bad),null);
 assert.deepEqual(api.bars(0),[60,75]);const b=api.bars(55);assert.equal(b[1]/b[0],4);
 const log={tool:'Tool',model:'Model / plan',settings:'Same settings',task:'Same task',date:'Same window',source:'Official counter',change:'Length only',unit:'credits',mode:'remaining',same:true,notes:'<literal> è ñ\nA note',a:{material:'Text',before:'100',after:'92',quality:['pass','pass','pass']},b:{material:'Text',before:'92',after:'87',quality:['pass','pass','pass']}};
