@@ -41,6 +41,10 @@ on:
       - 'editorial/learning/project-context/**'
       - 'theme/publish-numbers-charts.py'
       - 'theme/numbers-charts-browser-smoke.py'
+      - 'theme/publish-foundation-format.py'
+      - 'theme/foundation-format.css'
+      - 'theme/foundation-format.js'
+      - 'theme/foundation-format-browser-smoke.py'
       - 'editorial/learning/numbers-charts/**'
       - 'theme/mobile-browser-smoke.py'
       - '.github/workflows/theme-qa.yml'
@@ -198,6 +202,8 @@ jobs:
           node product/learning-experience/catalog.test.cjs
           python3 theme/publish-home-magic-v2.py --site _site
           python3 theme/publish-academy-catalog.py --site _site
+          python3 theme/publish-foundation-format.py --site _site
+          python3 theme/publish-foundation-format.py --site _site --verify-only
           python3 theme/publish-academy-catalog.py --site _site --verify-only
           python3 theme/publish-home-magic-v2.py --site _site --verify-only
           python3 theme/check-approved-visual-contracts.py --site _site
@@ -214,6 +220,7 @@ jobs:
           node editorial/learning/numbers-charts/course.test.cjs
           python3 theme/project-context-browser-smoke.py
           python3 theme/numbers-charts-browser-smoke.py
+          python3 theme/foundation-format-browser-smoke.py
       - name: Upload screenshot evidence for the design review
         if: always()
         uses: actions/upload-artifact@v4
