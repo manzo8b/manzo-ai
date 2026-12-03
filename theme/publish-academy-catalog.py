@@ -43,7 +43,7 @@ def section(doc, attribute):
             return doc[start.start():start.end() + token.end()]
     raise RuntimeError("Unbalanced Academy section")
 
-def render_card(row, rows, t):
+def render_card(row, rows, t, *, presentation=None):
     previous = next((r for r in rows if r["id"] == row["prerequisite"]), None)
     required = previous["title"].rstrip(". ?") if previous else t["noPrerequisite"]
     level = t["levels"][row["level"]]
@@ -56,6 +56,8 @@ def render_card(row, rows, t):
         facts.append(row["facts"][0])
     item = dict(row, kind=t["formats"][row["kind_key"]], facts=facts,
                 description=t["outcome"] + " " + row["outcome"][0].lower() + row["outcome"][1:], pathHint=required)
+    if presentation:
+        item.update(presentation)
     labels = dict(featured=level, orientationLabel=t["prerequisite"], open={"it": "Apri il percorso", "en": "Open learning path", "es": "Abrir el itinerario"}[t["locale"]])
     markup = CARD_RENDERER(item, labels, 2)
     # One type badge; the shared renderer's second badge repeats it for non-featured cards.

@@ -22,6 +22,8 @@ from html import escape, unescape
 from pathlib import Path
 import re
 import hashlib
+import importlib.util
+import json
 import shutil
 from urllib.parse import urlsplit
 from academy_catalog import foundational_route, FEATURED, inventory
@@ -413,6 +415,25 @@ HOME_GOALS={
  "es":[("Empiezo desde cero","Comprender la IA y construir las bases","Cinco lecciones en orden: IA, modelos, prompts, verificación y flujos de trabajo","Empieza por M01"),("Quiero aplicarla","Leer y verificar documentos","Compara tres documentos, encuentra errores y prepara una síntesis con pruebas","Abre el nuevo curso"),("Quiero un método reutilizable","Pasar de prompts a skills","Distingue peticiones, plantillas y procedimientos; después construye tu SKILL.md","Explora Prompt vs Skill")],
 }
 
+def goal_cards(loc):
+ """Render the three Home entry points with the Academy's actual component."""
+ spec=importlib.util.spec_from_file_location('home_academy_cards',ROOT/'publish-academy-catalog.py')
+ catalog=importlib.util.module_from_spec(spec);spec.loader.exec_module(catalog)
+ rows=inventory(loc);by_id={row['id']:row for row in rows}
+ t=dict(json.loads((ROOT.parent/'product/learning-experience/catalog-ui.json').read_text(encoding='utf-8'))[loc],locale=loc)
+ guided={'it':('Percorso guidato','5 lezioni'),'en':('Guided path','5 lessons'),'es':('Itinerario guiado','5 lecciones')}[loc]
+ cards=[]
+ for i,(key,copy,tone) in enumerate(zip(('intro','document-literacy','prompt-skill'),HOME_GOALS[loc],('teal','blue','violet')),1):
+  _label,title,body,_action=copy
+  presentation=dict(title=title,description=body,tone=tone)
+  if key=='intro':presentation.update(kind=guided[0],facts=[t['levels']['base'],guided[1]])
+  card=catalog.render_card(by_id[key],rows,t,presentation=presentation)
+  card=card.replace('<article',f'<article data-ma-home-goal="{i}"',1)
+  if key=='intro':
+   card=card.replace('href="'+BASE+by_id[key]['route']+'/"','href="'+e(foundational_route(loc))+'"',1)
+  cards.append(card)
+ return cards
+
 def render(loc,cards,brain,academy_cards):
  d=PAGES[loc]
  # Editorial invariant: no terminal full stop in any heading.
@@ -439,14 +460,12 @@ def render(loc,cards,brain,academy_cards):
    raise RuntimeError("Academy source card is not an article")
   cards_html.append(re.sub(r'<article\b',
       '<article data-ma-v2-card="'+str(i)+'"',source,count=1,flags=re.I))
- resources={row['id']:BASE+row['route']+'/' for row in inventory(loc)}
- destinations=[foundational_route(loc),resources['document-literacy'],resources['prompt-skill']]
- routes=''.join('<li><div><span>'+e(label)+'</span><h3>'+e(title)+'</h3><p>'+e(body)+'</p></div><a href="'+e(target)+'" data-ma-home-goal="'+str(i)+'">'+e(action)+'</a></li>' for i,((label,title,body,action),target) in enumerate(zip(HOME_GOALS[loc],destinations),1))
+ routes=''.join(goal_cards(loc))
  featured=(
  '<section data-ma-v2-section="courses" class="ma-v2-courses" aria-labelledby="ma-v2-courses-title">'
  '<div class="ma-v2-section-head"><span class="ma-v2-section-id">01 / ACADEMY</span>'
  '<h2 id="ma-v2-courses-title">'+e(d["featured"])+'</h2><p>'+e(d["featured_lead"])+'</p></div>'
- '<ol class="ma-v4-routes">'+routes+'</ol>'
+ '<div class="ma-course-grid ma-v4-goal-grid">'+routes+'</div>'
  '<details class="ma-v4-selection"><summary>'+e(d['selection'])+'</summary><div class="ma-course-grid ma-v2-native-grid">'+''.join(cards_html)+'</div></details>'
  '<a class="ma-v2-academy-link" href="'+e(academy_path(loc))+'">'+e(d["academy"])+' <span aria-hidden="true">↗</span></a></section>'
  )
@@ -547,7 +566,7 @@ def publish(site,verify=False):
     raise RuntimeError("Home SEO title not synchronized with approved punctuation "+locale)
    if len(re.findall(r'data-ma-v2-card="[1-6]"',html))!=6:raise RuntimeError("Six featured cards missing "+locale)
    # Confirm the Home contains the actual Academy component, not the retired mock.
-   home_articles=CARD.findall(html)
+   home_articles=[card for card in CARD.findall(html) if 'data-ma-v2-card=' in card]
    original_articles=academy_card_markup(site,locale)
    if len(home_articles)!=6 or any('class="ma-v2-course' in card for card in home_articles):
     raise RuntimeError("Home did not use six native Academy components "+locale)
@@ -558,6 +577,9 @@ def publish(site,verify=False):
      raise RuntimeError(f"{locale}: Home Academy card {i} markup diverges from source")
    if html.count('ma-course-grid ma-v2-native-grid')!=1:
     raise RuntimeError("Native Academy card grid is missing "+locale)
+   actual_goals=[card for card in CARD.findall(html) if 'data-ma-home-goal=' in card]
+   if actual_goals!=goal_cards(locale):
+    raise RuntimeError("Home entry points must use the shared Academy card component "+locale)
    if f'{BASE}assets/learning-experience/guide.css' not in html:
     raise RuntimeError("Native Academy styling absent from Home "+locale)
    if html.count('class="ma-v2-flap ma-v2-flap-left"')!=1 or html.count('class="ma-v2-flap ma-v2-flap-right"')!=1:
