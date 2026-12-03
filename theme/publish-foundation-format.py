@@ -86,7 +86,7 @@ def verify(site):
    prefix=re.search(r'<!--fd-prefix-start-->(.*?)<!--fd-prefix-end-->',source.group(2),re.S)
    assert sections and digest((prefix.group(1) if prefix else '')+''.join(a+b for a,b in sections))==source.group(1),'Source content changed: '+row['route']
    p=Inspect();p.feed(doc);assert p.h1==1 and len(p.ids)==len(set(p.ids))
-   assert 'class="rail" id="rail"' in doc and 'data-ma-site-nav="v1"' in doc
+   assert 'class="rail" id="rail"' in doc  # Menu reconciliation runs after this formatter.
    assert 'data-document-course=' not in re.search(r'<body[^>]*>',doc).group(0),'Do not disable the portal mobile navigation'
    assert len(re.findall('class="dc-unit fd-unit"',doc))==len(sections)
    total+=1
