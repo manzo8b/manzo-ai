@@ -134,6 +134,10 @@ on:
       - editorial/learning/numbers-charts/**
       - theme/publish-numbers-charts.py
       - theme/numbers-charts-browser-smoke.py
+      - theme/publish-foundation-format.py
+      - theme/foundation-format.css
+      - theme/foundation-format.js
+      - theme/foundation-format-browser-smoke.py
       - theme/publish-project-context.py
       - theme/project-context-browser-smoke.py
       - theme/navigation_catalog.py
@@ -800,6 +804,8 @@ jobs:
           node editorial/learning/project-context/course.test.cjs
           python3 theme/publish-numbers-charts.py --site _site --verify-only
           node editorial/learning/numbers-charts/course.test.cjs
+          python3 theme/publish-foundation-format.py --site _site
+          python3 theme/publish-foundation-format.py --site _site --verify-only
           python3 theme/publish-navigation.py --site _site --sidebar-only
           python3 theme/audit-site-navigation.py --site _site
           python3 theme/publish-home-magic-v2.py --site _site --verify-only
