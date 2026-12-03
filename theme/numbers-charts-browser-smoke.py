@@ -21,6 +21,8 @@ def main():
     page.locator('#nc-q3').fill('7,5');expect(page.locator('#nc-score')).to_have_text('')
     page.locator('#nc-check').click();expect(page.locator('#nc-score')).to_contain_text('5 / 6');expect(page.locator('#nc-q3')).to_have_attribute('aria-invalid','true')
     page.locator('#nc-baseline').select_option('55');expect(page.locator('#nc-chart-note')).to_have_text(t['ui']['chartNotes'][1]);expect(page.locator('#nc-axis-start')).to_have_text('55%')
+    # Width transitions are intentional: wait for the observable visual result.
+    page.wait_for_function("() => { const a=document.querySelector('#nc-bar-a').getBoundingClientRect().width, b=document.querySelector('#nc-bar-b').getBoundingClientRect().width; return a>0 && Math.abs(b/a-4)<0.05; }")
     assert page.locator('#nc-bar-b').evaluate('(el)=>el.getBoundingClientRect().width')/page.locator('#nc-bar-a').evaluate('(el)=>el.getBoundingClientRect().width')>3.9
     page.locator('#nc-baseline').select_option('0');expect(page.locator('#nc-chart-note')).to_have_text(t['ui']['chartNotes'][0])
     page.locator('#nc-conclusion').fill('My conclusion <literal> è ñ')
