@@ -39,6 +39,9 @@ on:
       - 'theme/audit-site-navigation.py'
       - 'theme/publish-project-context.py'
       - 'editorial/learning/project-context/**'
+      - 'theme/publish-numbers-charts.py'
+      - 'theme/numbers-charts-browser-smoke.py'
+      - 'editorial/learning/numbers-charts/**'
       - 'theme/mobile-browser-smoke.py'
       - '.github/workflows/theme-qa.yml'
   pull_request:
@@ -207,7 +210,10 @@ jobs:
           python3 theme/navigation-browser-smoke.py
           python3 theme/publish-project-context.py --site _site --verify-only
           node editorial/learning/project-context/course.test.cjs
+          python3 theme/publish-numbers-charts.py --site _site --verify-only
+          node editorial/learning/numbers-charts/course.test.cjs
           python3 theme/project-context-browser-smoke.py
+          python3 theme/numbers-charts-browser-smoke.py
       - name: Upload screenshot evidence for the design review
         if: always()
         uses: actions/upload-artifact@v4

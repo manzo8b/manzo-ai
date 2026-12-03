@@ -42,7 +42,7 @@ Ogni percorso formativo deve essere completo in tutte e tre le lingue. **La trad
 ## Progressi verificati
 
 - **20 novembre 2026 — Ultimi due corsi completati:** *Compliance dinamica e governance continua* e *Intelligenza aumentata, non sostituita* pubblicati con contenuti IT/EN/ES equivalenti; 36 letture, 24 diagrammi, 6 laboratori e cruciverba, 60 domande spiegate; deploy GitHub Pages e test automatici superati. Collaudo visivo manuale specifico ancora da confermare.
-- **Copertura fonti editoriali Academy aggiornata: 10/11 corsi** al 3 dicembre 2026, con sorgenti IT/EN/ES presenti secondo `theme/audit-academy-i18n.py`. La parità dei sorgenti non certifica né la qualità redazionale né l'intero sito; AI Teaching Lab resta incompleto. Il corso su contesto e memoria è completo nei sorgenti IT/EN/ES e incluso nella pipeline. Il corso sui documenti è già pubblicato.
+- **Copertura fonti editoriali Academy aggiornata: 11/12 corsi** al 3 dicembre 2026, con sorgenti IT/EN/ES presenti secondo `theme/audit-academy-i18n.py`. La parità dei sorgenti non certifica né la qualità redazionale né l'intero sito; AI Teaching Lab resta incompleto. Il corso su contesto e memoria è completo nei sorgenti IT/EN/ES e incluso nella pipeline. Il corso sui documenti è già pubblicato.
 
 - **20 novembre 2026 — Governare l'autonomia:** sei letture IT/EN/ES, quattro mappe concettuali, simulatore Mission Control (otto azioni, quattro incidenti, regole di STOP), cruciverba e dieci quiz per lingua; pubblicazione GitHub Pages riuscita. Collaudo visivo manuale su dispositivi reali non ancora eseguito.
 
@@ -51,3 +51,5 @@ Ogni percorso formativo deve essere completo in tutte e tre le lingue. **La trad
 
 ## Collaudo prima del rilascio
 Per ogni corso, verificare il numero effettivo di letture e moduli previsto dalla sua struttura (non assumere sei per tutti), tutti gli URL, attività, rubriche e risposte spiegate, assenza di residui italiani nelle UI EN/ES, canonical/hreflang, selettore della lingua sul medesimo percorso e uniformità delle card. Lo script `theme/audit-academy-i18n.py` misura solo la presenza dei sorgenti editoriali; le pagine native pubblicate vanno testate separatamente.
+
+Il percorso *Numeri e grafici* e il laboratorio collegato *Crediti, formati e precisione* includono letture, caso simulato, calcoli verificabili e registri esportabili in IT/EN/ES. Il laboratorio confronta contatori reali inseriti dalla persona, senza accedere agli account né promettere risparmi universali. Fonti ufficiali controllate il 3 dicembre 2026; le condizioni dei servizi possono cambiare.

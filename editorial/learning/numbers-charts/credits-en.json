@@ -1,0 +1,222 @@
+{
+  "title": "Credits, formats and precision: reduce wasted work",
+  "lead": "Learn what can affect usage across AI tools. Compare two attempts on the same task and keep a usage measure alongside the quality achieved.",
+  "audience": "Practical workshop · no account connection · you can use results from previous work",
+  "outcome": "You will leave with an exportable A/B log and a reasoned decision about your workflow.",
+  "flow": [
+    "Read the counter",
+    "Prepare the material",
+    "Change one variable",
+    "Compare quality too"
+  ],
+  "intro": "Credits are not a common currency",
+  "introText": "A credit on one platform does not equal a credit on another. Tokens, messages, minutes and quota percentages are different units. API prices do not automatically explain subscription limits. Check product, model, plan and settings before comparing.",
+  "tools": [
+    [
+      "ChatGPT / Codex",
+      "Usage and limits depend on model, task and context. Check the usage dashboard and distinguish subscription access from the API.",
+      "https://learn.chatgpt.com/docs/pricing"
+    ],
+    [
+      "Claude",
+      "Messages, attachments, conversation, tools and model affect limits. Read your plan’s allowance and its time window.",
+      "https://support.claude.com/en/articles/9797557-usage-limit-best-practices"
+    ],
+    [
+      "Google Flow",
+      "Required Flow credits depend on the model. Check balance, activity and refresh date in the documentation for your plan.",
+      "https://support.google.com/flow/answer/16526234?hl=en"
+    ],
+    [
+      "Adobe Firefly",
+      "Generative features have different usage rates; video and premium features can require more credits. Check model, resolution and duration.",
+      "https://helpx.adobe.com/creative-cloud/apps/generative-ai/generative-credits-faq.html"
+    ],
+    [
+      "Runway",
+      "Usage varies by tool; for video check the per-second rate, duration and selected model.",
+      "https://help.runwayml.com/hc/en-us/articles/15124877443219-How-do-credits-work"
+    ],
+    [
+      "Descript",
+      "Distinguish imported or recorded media minutes from credits for AI tools: these are separate counters.",
+      "https://www.descript.com/pricing"
+    ]
+  ],
+  "formats": [
+    [
+      "Text · TXT, Markdown, CSV",
+      "Select relevant text and rows while preserving headers, units and references. Long outputs or repeated rewrites can increase work. A focused table may be enough for a data summary."
+    ],
+    [
+      "Documents · PDF, DOCX, PPTX",
+      "A selectable-text PDF and a scan can require different processing. Test one page first, check extraction and retain page numbers and tables. Fewer megabytes or a ZIP file do not guarantee fewer tokens or credits."
+    ],
+    [
+      "Images · analysis and generation",
+      "For analysis, check image count and resolution; crop only if necessary context survives. For generation, define composition and output format before making variants. JPEG and PNG have no universal extension-based rate."
+    ],
+    [
+      "Audio and video · reading and creation",
+      "Duration, model, resolution, variants and requested features can matter greatly. A verified transcript may suffice to find a passage; judging tone or movement needs the media. Test a short extract before a batch."
+    ],
+    [
+      "Agents, research and code",
+      "An open-ended task can trigger many reads, searches, executions and attempts. Define the deliverable, acceptance tests and stop condition. Reuse a reviewed brief or skill; verify whether the product actually applies caching or reuse."
+    ]
+  ],
+  "steps": [
+    [
+      "1 · Define the outcome before sending",
+      "State audience, materials, final format and acceptance criteria. Precise instructions can reduce avoidable revisions. Keep the evidence needed: dropping units or context just to shorten the prompt can worsen results."
+    ],
+    [
+      "2 · Run a small, checkable trial",
+      "Check one page, data row or short extract before processing the rest. Correct extraction once and reuse the verified version when it is sufficient. Do not automatically replace an image with text if visual information would be lost."
+    ],
+    [
+      "3 · Change one variable",
+      "Keep service, model, plan, task and criteria the same. Compare, for example, requested output length. Record other parameters and recognise that response variability and rounded counters limit a single trial."
+    ],
+    [
+      "4 · Read usage and quality together",
+      "Avoid other activity against the same balance while measuring and wait for counter updates. If the time window changes or a refresh occurs, repeat the measurement. Lower observed usage is insufficient if data are missing or critical errors remain."
+    ]
+  ],
+  "warning": "Reducing unnecessary work can help; no technique guarantees zero usage or a fixed saving. Splitting everything into many chats can repeat context and increase work. A stationary counter may reflect rounding or delays.",
+  "exerciseTitle": "Guided trial: same report, one length limit",
+  "exercise": "Use D1–D3 from the numbers and charts course, copying the same materials into both attempts. A and B must include 75%, +15 percentage points, +25% relative, mean 6.3/10, 20 missing and response rate 83.33%, plus the causal limitation. Change only requested output length. Previous trials are usable; if your tool has no comparable counter, document that limit rather than inventing a number.",
+  "promptA": "Use only attached D1–D3. Write a report including B’s rate, percentage point difference, relative change, weighted mean, missing response count and response rate. State whether we can attribute the change to AI. Include formulas and D1–D3 references.",
+  "promptB": "Use only attached D1–D3. Write a report including B’s rate, percentage point difference, relative change, weighted mean, missing response count and response rate. State whether we can attribute the change to AI. Include formulas and D1–D3 references. Keep the report within 120 words while preserving all six results, formulas, references and the causal limitation.",
+  "example": "Invented example, not a tariff: unit “credits”, mode “remaining balance”. A moves from 100 to 92: 8 observed credits. B from 92 to 87: 5. Relative reduction (8 − 5)/8 × 100 = 37.5%. If B drops a required fact, lower usage does not establish an acceptable result. Do not generalise this percentage to other work.",
+  "ui": {
+    "back": "Back to numbers and charts",
+    "eyebrow": "Academy · mindful usage workshop",
+    "start": "Prepare the trial",
+    "openLab": "Open the A/B log",
+    "tools": "Tools",
+    "formats": "Formats",
+    "method": "Method",
+    "log": "A/B log",
+    "toolsTitle": "Six tools: read the rules for your own plan",
+    "consulted": "Official sources checked on 3 December 2026. Terms and counters may change; open the source before your trial.",
+    "official": "Official documentation",
+    "formatsTitle": "Consider the work required as well as file format",
+    "formatsLead": "These are factors to check, not a universal ranking of formats. Generating video and reading a transcript serve different needs.",
+    "methodTitle": "A procedure to reduce avoidable attempts",
+    "promptA": "Attempt A · initial instructions",
+    "promptB": "Attempt B · one change",
+    "worked": "Example of reading counters",
+    "register": "Record two comparable attempts",
+    "registerLead": "The log calculates only differences from your entries. It does not access your balance or start AI work.",
+    "privacy": "Data stay on this page, with no sending. Download before closing: the log is not saved automatically.",
+    "noJs": "The guide and example remain readable without JavaScript. Log calculations and export require JavaScript.",
+    "context": "Shared conditions",
+    "attempt": "Attempt",
+    "before": "Counter before",
+    "after": "Counter after",
+    "material": "Material and format settings",
+    "quality": "Human quality review",
+    "qualityItems": [
+      "All essential facts included",
+      "Format and constraints met",
+      "No critical error found"
+    ],
+    "qualityOptions": [
+      "Not checked",
+      "Criterion met",
+      "Criterion not met"
+    ],
+    "same": "I confirm comparable conditions, one changed variable and no other usage or refresh during measurement.",
+    "calculate": "Compare attempts",
+    "export": "Download Markdown log",
+    "result": "Comparison result",
+    "invalid": "Complete the conditions, four numerical readings and comparability confirmation. Use nonnegative values; percentage quotas must be within 0–100.",
+    "reset": "Readings move opposite to the selected mode. Check mode, refreshes, refunds or other activity: comparison is invalid.",
+    "used": "Observed usage",
+    "reduction": "Relative reduction of B compared with A",
+    "increase": "Relative increase of B compared with A",
+    "zeroA": "A relative percentage change is undefined when A is zero.",
+    "unchanged": "No visible change does not establish zero actual usage.",
+    "pending": "Review all quality criteria for A and B before drawing a conclusion.",
+    "qualityFail": "At least one criterion is unmet. Lower usage does not establish an acceptable result.",
+    "qualityPass": "You marked all criteria met in A and B. This single trial describes observed usage; it does not establish a general saving.",
+    "quota": "quota points",
+    "downloaded": "Log downloaded.",
+    "limit": "The result is descriptive: rounded counters, delayed updates and variability can prevent firm conclusions. Quality review remains your responsibility.",
+    "notes": "Observations, errors and final decision",
+    "notMeasured": "Comparison not yet valid",
+    "unitLabels": [
+      "Credits",
+      "Tokens",
+      "Messages",
+      "Minutes",
+      "Remaining/used quota (%)"
+    ],
+    "modeLabels": [
+      "Remaining balance or quota · before minus after",
+      "Cumulative usage · after minus before"
+    ]
+  },
+  "fields": [
+    [
+      "tool",
+      "Service and product"
+    ],
+    [
+      "model",
+      "Model and plan"
+    ],
+    [
+      "settings",
+      "Shared settings (quality, tools, duration…)"
+    ],
+    [
+      "task",
+      "Task and acceptance criteria"
+    ],
+    [
+      "date",
+      "Date, time and counter window"
+    ],
+    [
+      "source",
+      "Official source and counter meaning"
+    ],
+    [
+      "change",
+      "Single variable changed in B"
+    ],
+    [
+      "unit",
+      "Counter unit"
+    ],
+    [
+      "mode",
+      "Counter direction"
+    ]
+  ],
+  "language": {
+    "title": "English, training and tokens: three different questions",
+    "paragraphs": [
+      "Some language models were trained on corpora heavily dominated by English. The 2023 Llama 2 report gives English as 89.70% of its pretraining data. This is a documented historical example, not a percentage for all current models.",
+      "Explicitly multilingual projects also exist: BLOOM was trained on 46 natural languages and 13 programming languages. We therefore cannot claim that almost all AI is trained only in English. “AI” also includes systems other than language models.",
+      "Token counts depend on language, model and encoding; they are not word counts. Using English does not guarantee fewer credits or greater accuracy. Check quality on the actual task and in the required output language."
+    ],
+    "task": "Optional trial: compare equivalent instructions in your chosen language and in English, keeping materials, model, criteria and final output language unchanged. Change only instruction language and record it as variable B. If available, inspect the model tokenizer’s count; measure the service counter separately and distinguish input tokens from total usage.",
+    "sources": [
+      [
+        "Llama 2 · 2023 report",
+        "https://arxiv.org/abs/2307.09288"
+      ],
+      [
+        "BLOOM · multilingual study",
+        "https://jmlr.org/papers/v25/23-0581.html"
+      ],
+      [
+        "OpenAI · understanding and counting tokens",
+        "https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens"
+      ]
+    ]
+  }
+}

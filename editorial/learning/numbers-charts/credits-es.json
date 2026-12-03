@@ -1,0 +1,222 @@
+{
+  "title": "Créditos, formatos y precisión: reduce el trabajo innecesario",
+  "lead": "Descubre qué puede afectar al consumo de distintas herramientas de IA. Compara dos intentos con la misma tarea y conserva una medida del consumo junto a la calidad obtenida.",
+  "audience": "Taller práctico · sin conexión a tu cuenta · puedes usar resultados de trabajos anteriores",
+  "outcome": "Terminarás con un registro A/B exportable y una decisión razonada sobre tu forma de trabajar.",
+  "flow": [
+    "Lee el contador",
+    "Prepara el material",
+    "Cambia una variable",
+    "Compara también la calidad"
+  ],
+  "intro": "Los créditos no son una moneda común",
+  "introText": "Un crédito de una plataforma no equivale a uno de otra. Tokens, mensajes, minutos y porcentajes de cuota son unidades diferentes. Las tarifas API no explican automáticamente los límites de una suscripción. Revisa producto, modelo, plan y ajustes antes de comparar.",
+  "tools": [
+    [
+      "ChatGPT / Codex",
+      "Consumo y límites dependen del modelo, la tarea y el contexto. Revisa el panel de uso y distingue suscripción de API.",
+      "https://learn.chatgpt.com/docs/pricing"
+    ],
+    [
+      "Claude",
+      "Mensajes, adjuntos, conversación, herramientas y modelo afectan a los límites. Lee la cuota de tu plan y su intervalo.",
+      "https://support.claude.com/en/articles/9797557-usage-limit-best-practices"
+    ],
+    [
+      "Google Flow",
+      "Los créditos Flow necesarios dependen del modelo. Revisa saldo, actividad y fecha de renovación en la documentación de tu plan.",
+      "https://support.google.com/flow/answer/16526234?hl=en"
+    ],
+    [
+      "Adobe Firefly",
+      "Las funciones generativas tienen consumos distintos; vídeo y funciones prémium pueden necesitar más créditos. Revisa modelo, resolución y duración.",
+      "https://helpx.adobe.com/creative-cloud/apps/generative-ai/generative-credits-faq.html"
+    ],
+    [
+      "Runway",
+      "El consumo varía por herramienta; para vídeo revisa la tarifa por segundo, la duración y el modelo elegido.",
+      "https://help.runwayml.com/hc/en-us/articles/15124877443219-How-do-credits-work"
+    ],
+    [
+      "Descript",
+      "Distingue los minutos de medios importados o grabados de los créditos para herramientas de IA: son contadores separados.",
+      "https://www.descript.com/pricing"
+    ]
+  ],
+  "formats": [
+    [
+      "Texto · TXT, Markdown, CSV",
+      "Selecciona texto y filas pertinentes manteniendo cabeceras, unidades y referencias. Respuestas largas o muchas reescrituras pueden aumentar el trabajo. Una tabla centrada puede bastar para resumir datos."
+    ],
+    [
+      "Documentos · PDF, DOCX, PPTX",
+      "Un PDF con texto seleccionable y un escaneo pueden exigir procesos distintos. Prueba una página, revisa la extracción y conserva números de página y tablas. Menos megabytes o un ZIP no garantizan menos tokens o créditos."
+    ],
+    [
+      "Imágenes · análisis y generación",
+      "Para analizar, revisa número y resolución de imágenes; recorta solo si conservas el contexto necesario. Para generar, define composición y formato antes de crear variantes. JPEG y PNG no tienen una tarifa universal por extensión."
+    ],
+    [
+      "Audio y vídeo · lectura y creación",
+      "Duración, modelo, resolución, variantes y funciones solicitadas pueden influir mucho. Una transcripción verificada puede bastar para encontrar un pasaje; juzgar tono o movimiento exige el medio. Prueba un extracto antes del lote."
+    ],
+    [
+      "Agentes, investigación y código",
+      "Una tarea abierta puede provocar muchas lecturas, búsquedas, ejecuciones e intentos. Define resultado, pruebas de aceptación y condición de parada. Reutiliza un brief o una skill revisada; comprueba si el producto aplica realmente caché o reutilización."
+    ]
+  ],
+  "steps": [
+    [
+      "1 · Define el resultado antes de enviar",
+      "Escribe público, materiales, formato final y criterios de aceptación. Una petición precisa puede reducir correcciones evitables. Conserva las pruebas necesarias: quitar unidades o contexto para acortar el prompt puede empeorar el resultado."
+    ],
+    [
+      "2 · Haz una prueba pequeña y verificable",
+      "Comprueba una página, fila o extracto antes de procesar el resto. Corrige una vez la extracción y reutiliza la versión verificada cuando baste. No sustituyas automáticamente una imagen por texto si pierdes información visual."
+    ],
+    [
+      "3 · Cambia una sola variable",
+      "Mantén servicio, modelo, plan, tarea y criterios. Compara, por ejemplo, la longitud solicitada. Registra los demás ajustes y reconoce que la variabilidad de las respuestas y el redondeo del contador limitan una sola prueba."
+    ],
+    [
+      "4 · Lee consumo y calidad juntos",
+      "Evita otras actividades sobre el mismo saldo durante la medición y espera la actualización del contador. Si cambia el intervalo o se renueva la cuota, repite. Un consumo observado menor no basta si faltan datos o hay errores críticos."
+    ]
+  ],
+  "warning": "Reducir trabajo innecesario puede ayudar; ninguna técnica garantiza consumo cero ni un ahorro fijo. Dividir todo en muchas conversaciones puede repetir contexto y aumentar el trabajo. Un contador inmóvil puede reflejar redondeos o retrasos.",
+  "exerciseTitle": "Prueba guiada: mismo informe, un límite de longitud",
+  "exercise": "Usa D1–D3 del curso de números y gráficos, copiando los mismos materiales en ambos intentos. A y B deben incluir 75%, +15 puntos porcentuales, +25% relativo, media 6,3/10, 20 ausentes y respuesta 83,33%, además del límite causal. Cambia solo la longitud solicitada. Puedes registrar pruebas previas; si tu herramienta no muestra un contador comparable, documenta ese límite sin inventar cifras.",
+  "promptA": "Usa solo D1–D3 adjuntos. Escribe un informe con tasa B, diferencia en puntos porcentuales, variación relativa, media ponderada, número de respuestas ausentes y tasa de respuesta. Declara si podemos atribuir el cambio a la IA. Incluye fórmulas y referencias D1–D3.",
+  "promptB": "Usa solo D1–D3 adjuntos. Escribe un informe con tasa B, diferencia en puntos porcentuales, variación relativa, media ponderada, número de respuestas ausentes y tasa de respuesta. Declara si podemos atribuir el cambio a la IA. Incluye fórmulas y referencias D1–D3. Limita el informe a 120 palabras conservando los seis resultados, fórmulas, referencias y el límite causal.",
+  "example": "Ejemplo inventado, no tarifa: unidad «créditos», modo «saldo restante». A pasa de 100 a 92: 8 créditos observados. B de 92 a 87: 5. Reducción relativa (8 − 5)/8 × 100 = 37,5%. Si B omite un dato requerido, consumir menos no demuestra un resultado aceptable. No generalices este porcentaje a otros trabajos.",
+  "ui": {
+    "back": "Volver a números y gráficos",
+    "eyebrow": "Academy · taller de uso consciente",
+    "start": "Preparar la prueba",
+    "openLab": "Abrir el registro A/B",
+    "tools": "Herramientas",
+    "formats": "Formatos",
+    "method": "Método",
+    "log": "Registro A/B",
+    "toolsTitle": "Seis herramientas: lee las reglas de tu plan",
+    "consulted": "Fuentes oficiales consultadas el 3 de diciembre de 2026. Condiciones y contadores pueden cambiar; abre la fuente antes de probar.",
+    "official": "Documentación oficial",
+    "formatsTitle": "Cuenta el trabajo requerido, además del formato",
+    "formatsLead": "Son factores que comprobar, no una clasificación universal de formatos. Generar vídeo y leer una transcripción atienden necesidades distintas.",
+    "methodTitle": "Un procedimiento para reducir intentos innecesarios",
+    "promptA": "Intento A · consigna inicial",
+    "promptB": "Intento B · único cambio",
+    "worked": "Ejemplo de lectura de contadores",
+    "register": "Registra dos intentos comparables",
+    "registerLead": "El registro solo calcula diferencias de tus entradas. No accede a tu saldo ni inicia tareas de IA.",
+    "privacy": "Datos solo en esta página, sin envío. Descarga antes de cerrar: el registro no se guarda automáticamente.",
+    "noJs": "Guía y ejemplo están disponibles sin JavaScript. Cálculo y exportación requieren JavaScript.",
+    "context": "Condiciones comunes",
+    "attempt": "Intento",
+    "before": "Contador antes",
+    "after": "Contador después",
+    "material": "Material y ajustes del formato",
+    "quality": "Revisión humana de la calidad",
+    "qualityItems": [
+      "Todos los datos esenciales presentes",
+      "Formato y restricciones respetados",
+      "Ningún error crítico detectado"
+    ],
+    "qualityOptions": [
+      "Sin revisar",
+      "Criterio cumplido",
+      "Criterio no cumplido"
+    ],
+    "same": "Confirmo condiciones comparables, una sola variable modificada y ningún otro consumo ni renovación durante la medición.",
+    "calculate": "Comparar intentos",
+    "export": "Descargar registro Markdown",
+    "result": "Resultado de la comparación",
+    "invalid": "Completa condiciones, cuatro lecturas numéricas y confirmación de comparabilidad. Usa valores no negativos; para cuotas porcentuales, 0–100.",
+    "reset": "Las lecturas van en dirección contraria al modo elegido. Revisa modo, renovaciones, devoluciones u otra actividad: comparación no válida.",
+    "used": "Consumo observado",
+    "reduction": "Reducción relativa de B respecto a A",
+    "increase": "Aumento relativo de B respecto a A",
+    "zeroA": "Con A igual a cero no se define una variación porcentual relativa.",
+    "unchanged": "Ningún cambio visible no demuestra consumo real nulo.",
+    "pending": "Revisa todos los criterios de calidad de A y B antes de concluir.",
+    "qualityFail": "Al menos un criterio no se cumple. Consumir menos no demuestra un resultado aceptable.",
+    "qualityPass": "Marcaste todos los criterios cumplidos en A y B. Esta prueba describe consumo observado; no demuestra un ahorro general.",
+    "quota": "puntos de cuota",
+    "downloaded": "Registro descargado.",
+    "limit": "El resultado es descriptivo: redondeos, actualizaciones tardías y variabilidad pueden impedir conclusiones sólidas. La revisión de calidad es tuya.",
+    "notes": "Observaciones, errores y decisión final",
+    "notMeasured": "Comparación aún no válida",
+    "unitLabels": [
+      "Créditos",
+      "Tokens",
+      "Mensajes",
+      "Minutos",
+      "Cuota restante/usada (%)"
+    ],
+    "modeLabels": [
+      "Saldo o cuota restante · antes menos después",
+      "Consumo acumulado · después menos antes"
+    ]
+  },
+  "fields": [
+    [
+      "tool",
+      "Servicio y producto"
+    ],
+    [
+      "model",
+      "Modelo y plan"
+    ],
+    [
+      "settings",
+      "Ajustes comunes (calidad, herramientas, duración…)"
+    ],
+    [
+      "task",
+      "Tarea y criterios de aceptación"
+    ],
+    [
+      "date",
+      "Fecha, hora e intervalo del contador"
+    ],
+    [
+      "source",
+      "Fuente oficial y significado del contador"
+    ],
+    [
+      "change",
+      "Única variable modificada en B"
+    ],
+    [
+      "unit",
+      "Unidad del contador"
+    ],
+    [
+      "mode",
+      "Dirección del contador"
+    ]
+  ],
+  "language": {
+    "title": "Inglés, entrenamiento y tokens: tres cosas distintas",
+    "paragraphs": [
+      "Algunos modelos de lenguaje se entrenaron con corpus muy dominados por el inglés. El informe de Llama 2 de 2023 indica un 89,70% de inglés en sus datos de preentrenamiento. Es un ejemplo histórico documentado, no una proporción para todos los modelos actuales.",
+      "También existen proyectos expresamente multilingües: BLOOM se entrenó con 46 lenguas naturales y 13 lenguajes de programación. No podemos afirmar que casi todas las IA se entrenen solo en inglés. Además, “IA” incluye sistemas distintos de los modelos de lenguaje.",
+      "El número de tokens depende de la lengua, el modelo y la codificación; no coincide con el número de palabras. Usar inglés no garantiza menos créditos ni mayor exactitud. Comprueba la calidad en la tarea y en la lengua del resultado solicitado."
+    ],
+    "task": "Prueba opcional: compara instrucciones equivalentes en español e inglés, manteniendo materiales, modelo, criterios y respuesta final en español. Cambia solo la lengua de la instrucción y regístrala como variable B. Si está disponible, observa el conteo del tokenizador del modelo; mide aparte el contador del servicio y distingue tokens de entrada de consumo total.",
+    "sources": [
+      [
+        "Llama 2 · informe de 2023",
+        "https://arxiv.org/abs/2307.09288"
+      ],
+      [
+        "BLOOM · estudio multilingüe",
+        "https://jmlr.org/papers/v25/23-0581.html"
+      ],
+      [
+        "OpenAI · entender y contar tokens",
+        "https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens"
+      ]
+    ]
+  }
+}

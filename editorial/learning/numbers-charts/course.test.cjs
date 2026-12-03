@@ -1,0 +1,30 @@
+const assert=require('node:assert/strict'),fs=require('node:fs');
+const api=require('./course.js'),data=require('./dataset.json');
+assert.deepEqual(api.answers(data).slice(0,5),[75,15,25,6.3,20]);
+assert(Math.abs(api.answers(data)[5]-83.3333333333)<1e-8);
+assert(api.grade(['75','15','25','6,3','20','83,33'],data).every(Boolean));
+assert.equal(api.grade(['75','15','25','7.5','20','83'],data).filter(Boolean).length,4);
+for(const bad of ['',null,'NaN','Infinity','1e2','6,3.0','1 000','0x10'])assert.equal(api.number(bad),null);
+assert.deepEqual(api.bars(0),[60,75]);const b=api.bars(55);assert.equal(b[1]/b[0],4);
+const log={tool:'Tool',model:'Model / plan',settings:'Same settings',task:'Same task',date:'Same window',source:'Official counter',change:'Length only',unit:'credits',mode:'remaining',same:true,notes:'<literal> è ñ\nA note',a:{material:'Text',before:'100',after:'92',quality:['pass','pass','pass']},b:{material:'Text',before:'92',after:'87',quality:['pass','pass','pass']}};
+assert.deepEqual(api.compare(log),{valid:true,a:8,b:5,relative:37.5,quality:'qualityPass',zero:false});
+let x=structuredClone(log);x.mode='used';x.a={...x.a,before:'0',after:'8'};x.b={...x.b,before:'8',after:'13'};assert.equal(api.compare(x).relative,37.5);
+x=structuredClone(log);x.b.quality[1]='fail';assert.equal(api.compare(x).quality,'qualityFail');
+x=structuredClone(log);x.b.quality[1]='unknown';assert.equal(api.compare(x).quality,'pending');
+x=structuredClone(log);x.a.after='100';assert.equal(api.compare(x).relative,null);
+x=structuredClone(log);x.b.after='92';assert.equal(api.compare(x).zero,true);
+x=structuredClone(log);x.b.after='95';assert.equal(api.compare(x).error,'reset');
+x=structuredClone(log);x.unit='quota';x.a.before='101';assert.equal(api.compare(x).error,'invalid');
+x=structuredClone(log);x.unit='quota';assert.equal(api.compare(x).a,8);
+x=structuredClone(log);x.same=false;assert.equal(api.compare(x).valid,false);
+x=structuredClone(log);x.b.before='';assert.equal(api.compare(x).valid,false);
+x=structuredClone(log);x.a.material='';assert.equal(api.compare(x).valid,false);
+for(const locale of ['it','en','es']){
+ const t=JSON.parse(fs.readFileSync(__dirname+'/'+locale+'.json')),c=JSON.parse(fs.readFileSync(__dirname+'/credits-'+locale+'.json'));t.locale=c.locale=locale;
+ assert(api.mathMarkdown(t,['75','15','25','6,3','20','83,33'],'Learner conclusion').includes('Learner conclusion'));
+ assert(api.creditMarkdown(c,log).includes(log.notes));assert(api.lines(c,log,api.compare(log)).join(' ').includes('37'));
+ x=structuredClone(log);x.unit='quota';assert(api.lines(c,x,api.compare(x)).join(' ').includes(c.ui.quota));
+ x.b.before='';assert(api.creditMarkdown(c,x).includes(c.ui.invalid));
+ assert.equal(t.units.length,6);assert.equal(c.tools.length,6);
+}
+console.log('PASS arithmetic, decimal inputs, chart distortion, both counter directions, quota units, zero baseline, reset rejection, quality gates and current-state exports in 3 locales');
