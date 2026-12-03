@@ -2,7 +2,7 @@
 """Real file export/import, safe rejection and handover content in three locales."""
 import json
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright,expect
 from importlib.util import spec_from_file_location,module_from_spec
 ROOT=Path(__file__).resolve().parent.parent
 spec=spec_from_file_location('context_course',ROOT/'theme/publish-project-context.py');course=module_from_spec(spec);spec.loader.exec_module(course)
@@ -30,13 +30,14 @@ def main():
     assert t['example']['goal'] in Path(md.value.path()).read_text()
     page.locator('#pc-goal').fill('Before import')
     page.locator('#pc-file').set_input_files({'name':'project.json','mimeType':'application/json','buffer':saved})
-    assert page.locator('#pc-goal').input_value()==t['example']['goal']
-    assert t['ui']['imported'] in page.locator('#pc-status').inner_text()
-    page.locator('#pc-undo').click();assert page.locator('#pc-goal').input_value()=='Before import'
+    expect(page.locator('#pc-status')).to_have_text(t['ui']['imported'])
+    expect(page.locator('#pc-goal')).to_have_value(t['example']['goal'])
+    page.locator('#pc-undo').click();expect(page.locator('#pc-goal')).to_have_value('Before import')
     for bad in (b'{"format":"wrong"}',b'x'*100001):
+     page.locator('#pc-goal').fill('Before import')
      page.locator('#pc-file').set_input_files({'name':'invalid.json','mimeType':'application/json','buffer':bad})
-     assert t['ui']['importError'] in page.locator('#pc-status').inner_text()
-     assert page.locator('#pc-goal').input_value()=='Before import'
+     expect(page.locator('#pc-status')).to_have_text(t['ui']['importError'])
+     expect(page.locator('#pc-goal')).to_have_value('Before import')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+2')
     assert not errors,errors
     page.close()
