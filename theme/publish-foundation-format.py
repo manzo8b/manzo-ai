@@ -11,6 +11,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 import re
 import shutil
+import unicodedata
 from academy_catalog import inventory,BASE,HUBS
 ROOT=Path(__file__).resolve().parent
 MARKER='data-foundation-course="v1"'
@@ -24,6 +25,12 @@ def e(s):return escape(str(s),quote=True)
 def text(s):return unescape(re.sub('<[^>]+>','',s)).strip()
 def targets(lang):return [r for r in inventory(lang) if r['level']=='base' and r['kind_key']=='lesson']
 def digest(s):return hashlib.sha256(s.encode()).hexdigest()
+def tone(title):
+ value=unicodedata.normalize('NFKD',title).encode('ascii','ignore').decode().lower()
+ if re.search(r'fonti|sources|riferiment|reference|fuentes|tracciabil',value):return 'reference'
+ if re.search(r'quiz|verific|rubric|assessment|evaluacion|limiti|limits|limites',value):return 'check'
+ if re.search(r'attivit|activit|actividad|practic|eserciz|exercis|ejercicio|esempio|example|ejemplo',value):return 'practice'
+ return 'reading'
 def parts(article):
  headings=list(re.finditer(r'<h2\b([^>]*)>(.*?)</h2>',article,re.S))
  if not headings:raise ValueError('Expected lesson sections')
@@ -54,12 +61,12 @@ def convert(doc,lang,row):
  actions=f'<a class="dc-button" href="#fd-path">{e(u["start"])}</a>'+(f'<a href="#{e(practice)}">{e(u["practice"])}</a>' if practice else '')
  hero=f'<section class="dc-hero fd-hero"><div class="dc-hero-grid"><div>{eyebrow}{h1}{intro}<div class="dc-actions">{actions}</div></div><figure class="dc-flow"><figcaption>{e(u["outcome"])}: {e(row["outcome"][0].lower()+row["outcome"][1:])}</figcaption><ol>'+''.join('<li>'+e(x)+'</li>' for x in u['steps'])+'</ol></figure></div></section>'
  editorial=f'<details class="fd-editorial"><summary>{e(u["editorial"])}</summary>{meta}{note}</details>' if meta or note else ''
- toc='<nav class="dc-toc fd-toc" aria-label="'+e(u['label'])+'">'+''.join(f'<a href="#{e(key)}">{e(title)}</a>' for i,(key,_,title,_) in enumerate(sections,1))+'</nav>'
+ toc='<nav class="dc-toc fd-toc" aria-label="'+e(u['label'])+'">'+''.join(f'<a href="#{e(key)}" data-fd-tone="{tone(title)}">{e(title)}</a>' for i,(key,_,title,_) in enumerate(sections,1))+'</nav>'
  readings='<!--fd-prefix-start-->'+prefix+'<!--fd-prefix-end-->'
  for i,(key,heading,title,body) in enumerate(sections):
   following=f'<a class="fd-next" href="#{e(sections[i+1][0])}">{e(u["next"])}</a>' if i+1<len(sections) else f'<a class="fd-next" href="#fd-path">{e(u["back"])}</a>'
   unit_id='' if re.search(r'\bid=',heading) else f' id="{e(key)}"'
-  readings+=f'<details class="dc-unit fd-unit"'+unit_id+(' open' if i==0 else '')+f'><summary>{heading}</summary><div class="dc-reading fd-reading"><!--fd-source-start-->{body}<!--fd-source-end-->{following}</div></details>'
+  readings+=f'<details class="dc-unit fd-unit" data-fd-tone="{tone(title)}"'+unit_id+(' open' if i==0 else '')+f'><summary>{heading}</summary><div class="dc-reading fd-reading"><!--fd-source-start-->{body}<!--fd-source-end-->{following}</div></details>'
  replacement=f'{crumbs}{hero}{editorial}<section id="fd-path" class="fd-outline"><h2>{e(u["sections"])}</h2><p>{e(u["lead"])}</p>{toc}</section><div class="article-layout fd-layout"><article class="article fd-curriculum" data-fd-source-sha256="{digest(raw)}">{readings}</article>'
  # Remove only the obsolete duplicate TOC; retain the article-layout closing div.
  oldtoc=re.match(r'<aside class="table-of-contents">.*?</aside>',doc[a.end():],re.S)
