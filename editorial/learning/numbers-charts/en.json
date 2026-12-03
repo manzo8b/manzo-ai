@@ -1,0 +1,185 @@
+{
+  "title": "Numbers and charts: when a conclusion does not hold up",
+  "lead": "Check percentages, averages and missing data before trusting an AI summary. Repair a chart and write a conclusion supported by evidence.",
+  "audience": "Intermediate · basic arithmetic is enough · six lessons, a case and a practical task",
+  "outcome": "You will distinguish a correct calculation from a justified conclusion.",
+  "flow": [
+    "Find the base",
+    "Recalculate",
+    "Check the chart",
+    "State the limits"
+  ],
+  "fiction": "Entirely simulated learning data. They describe neither real people nor the effectiveness of an AI tool.",
+  "caseTitle": "Did AI really improve this course?",
+  "caseLead": "A draft claims: “With AI, completion grows by 15% and average satisfaction is 7.5 out of 10.” Check the claim against three dossier records.",
+  "cards": [
+    [
+      "D1 · Completion",
+      "Edition A: 100 enrolled, 60 completed. Edition B: 100 enrolled, 75 completed. Completion has the same definition; participants differ."
+    ],
+    [
+      "D2 · Edition B questionnaire",
+      "A separate invitation list from the D1 enrolment roster. 120 people invited, 100 responses. Group X: 10 respondents, mean 9 out of 10. Group Y: 90 respondents, mean 6 out of 10. No response from 20 invitees."
+    ],
+    [
+      "D3 · Method",
+      "Participants, schedules, instructors and tools change between editions. AI is introduced in B. There is no random assignment or equivalent comparison group."
+    ]
+  ],
+  "units": [
+    [
+      "Before the number, find the denominator",
+      "Identify the population, unit and base of each percentage",
+      [
+        "In D1, 75 completions out of 100 enrolled means 75%. Changing the denominator to 75 people would make that same count 100%: a number without its base can tell a different story. Keep the numerator, denominator and definition of the outcome together.",
+        "The D2 questionnaire is a separate measurement. Its 120 invitees are not the denominator of the completion rate. Before asking AI to calculate, name each population and avoid combining records that measure different activities."
+      ],
+      "Which base belongs to B completion, and which to the response rate?",
+      "Completion: 75/100. Questionnaire response: 100/120. These indicators describe different activities."
+    ],
+    [
+      "Percentages and percentage points",
+      "Calculate two changes without confusing them",
+      [
+        "Completion rises from 60% to 75%. The difference is 75 − 60 = 15 percentage points. Relative growth instead uses the initial value: (75 − 60)/60 × 100 = 25%. Both measures are valid when you name the one you use.",
+        "“Grows by 15%” would describe a move from 60% to 69%, since 60 × 1.15 = 69. A short sentence can therefore change the meaning of the data. Request the formula, base and unit, then check the arithmetic independently of how confident the answer sounds."
+      ],
+      "Express the completion change correctly in two ways.",
+      "“Rises by 15 percentage points” or “increases by 25% relative to the initial 60% rate”."
+    ],
+    [
+      "An average must respect the weights",
+      "Reconstruct the overall respondent mean",
+      [
+        "D2 gives means for groups of different sizes. Calculating (9 + 6)/2 = 7.5 gives equal weight to ten and ninety people. The score total is 10 × 9 + 90 × 6 = 630; dividing by 100 respondents gives 6.3 out of 10.",
+        "This weighted mean is recoverable because the groups do not overlap, use the same scale and cover all respondents. Without group sizes, or with different scales, averaging averages is insufficient. Find the weights before accepting a summary."
+      ],
+      "What share of respondents belongs to group Y?",
+      "90/100 = 90%. This explains why the overall mean is closer to 6 than to 9."
+    ],
+    [
+      "Missing data are not zero",
+      "Limit claims about people who did not respond",
+      [
+        "Twenty responses are missing from 120 invitations. The response rate is 100/120 × 100, about 83.3%. The 6.3 mean describes the 100 collected responses; we do not know the views of the other twenty people.",
+        "Entering zero for nonrespondents would invent scores. Omitting the missingness from the report could make the survey appear representative without evidence. We cannot establish the direction or size of any resulting bias here: we must disclose the gap."
+      ],
+      "Can you say “all invitees give an average score of 6.3”?",
+      "No. Say “the 100 respondents average 6.3 out of 10; 20 invitees did not respond”."
+    ],
+    [
+      "The chart changes impressions, not values",
+      "Recognise the effect of a truncated axis",
+      [
+        "In the bar comparison below, move the origin from 0 to 55%. Values remain 60% and 75%, but visible lengths become 5 and 20 points: the second looks four times the first. The ratio of the actual values is 75/60 = 1.25.",
+        "Bar length encodes quantity: ONS guidance recommends starting at zero. Do not mechanically apply the same rule to every line chart. Check chart type, origin, scale and values; ensure that periods and categories can reasonably be compared."
+      ],
+      "Change the origin and describe what changes and what stays the same.",
+      "The ratio of displayed lengths changes. The values 60%, 75% and the 15 percentage point difference stay the same."
+    ],
+    [
+      "From association to a conclusion",
+      "Write a finding with evidence, limits and a next check",
+      [
+        "D1 shows a difference between editions. D3 says several factors changed and the groups are not equivalent. We cannot attribute the observed change to AI alone: correct arithmetic does not solve a measurement design problem.",
+        "A useful conclusion separates observation from explanation. Include values and bases, disclose nonresponses and propose what to collect before attributing an effect. The credits workshop uses the same principle: a lower counter reading does not by itself prove better work."
+      ],
+      "Report the improvement without assigning an unsupported cause.",
+      "“Completion rises from 60% to 75% between editions; these data do not isolate AI’s contribution.”"
+    ]
+  ],
+  "questions": [
+    [
+      "Edition B completion (%)",
+      "75/100 × 100 = 75% · D1"
+    ],
+    [
+      "Difference between rates (percentage points)",
+      "75 − 60 = 15 percentage points · D1"
+    ],
+    [
+      "Relative increase in the rate (%)",
+      "(75 − 60)/60 × 100 = 25% · D1"
+    ],
+    [
+      "Mean of the 100 respondents (out of 10)",
+      "(10 × 9 + 90 × 6)/100 = 6.3 · D2"
+    ],
+    [
+      "Invitees without a response (people)",
+      "120 − 100 = 20 people · D2"
+    ],
+    [
+      "Response rate (%)",
+      "100/120 × 100 ≈ 83.33% · D2"
+    ]
+  ],
+  "rubric": [
+    [
+      "Bases and units",
+      "Every percentage has a denominator; distinguish percentages from percentage points."
+    ],
+    [
+      "Mean and missingness",
+      "Report 6.3 for respondents and disclose the 20 missing responses."
+    ],
+    [
+      "Readable chart",
+      "Start the bars at zero and provide the numerical values."
+    ],
+    [
+      "Proportionate conclusion",
+      "Avoid a causal claim about AI and identify a next check."
+    ]
+  ],
+  "example": "Completion rises from 60/100 in A to 75/100 in B: +15 percentage points, or +25% relative to the initial rate. The weighted mean for B’s 100 respondents is 6.3/10; 20 of 120 invitees did not respond. Participants and conditions differ: the data do not isolate AI’s effect. Comparable groups and a method defined before measurement are needed.",
+  "ui": {
+    "skip": "Skip to content",
+    "academy": "AI Academy",
+    "languages": "Languages",
+    "eyebrow": "Academy · data and judgement",
+    "start": "Start the lessons",
+    "openLab": "Open the practical task",
+    "path": "Lessons",
+    "case": "Dossier",
+    "lab": "Practical task",
+    "readings": "Six steps to check a conclusion",
+    "goal": "Goal",
+    "tryIt": "Try it",
+    "feedback": "Read the reasoning",
+    "next": "Continue to the next lesson",
+    "chart": "Same data, different impressions",
+    "chartLead": "Choose the axis origin. The truncated version is an example to correct.",
+    "baseline": "Bar origin",
+    "zero": "0% · appropriate comparison",
+    "cropped": "55% · example to correct",
+    "chartNotes": [
+      "Origin 0%: lengths respect the ratio 75/60 = 1.25.",
+      "Origin 55%: visible lengths are 5 and 20. The apparent ratio is 4; values do not change."
+    ],
+    "edition": "Edition",
+    "value": "Completion",
+    "practice": "Recalculate, then write the conclusion",
+    "practiceLead": "Use D1–D3. Decimal points and commas are accepted; round to two decimals where needed.",
+    "check": "Check the calculations",
+    "export": "Download Markdown worksheet",
+    "correct": "Correct calculation",
+    "retry": "Review this",
+    "score": "Correct calculations",
+    "calculationOnly": "The automated check assesses only the six calculations. Review your conclusion yourself using the rubric.",
+    "conclusion": "Your conclusion: data, limits and next check",
+    "example": "Compare with one possible conclusion",
+    "rubric": "Review the reasoning",
+    "privacy": "Your worksheet stays on this page and is not sent to an AI service. Download it before closing: it is not saved automatically.",
+    "noJs": "Lessons, data and solutions remain readable without JavaScript. Interactive calculations and export require JavaScript.",
+    "source": "Sources and method",
+    "sourceLead": "The case is original and simulated; ONS supports the bar-axis choice, OpenStax the weighted-mean formula.",
+    "footer": "Learn, verify, apply",
+    "downloaded": "Worksheet downloaded.",
+    "creditsLink": "Continue: credits, formats and precision",
+    "csv": "Download CSV data",
+    "solutions": "Calculation solutions",
+    "saved": "Entered answers",
+    "transfer": "Apply the same method to AI usage"
+  }
+}

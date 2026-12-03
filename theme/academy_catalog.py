@@ -34,6 +34,14 @@ def extra(key, kind, level, topic, routes, titles, outcomes, prerequisite="promp
                 titles=titles, outcomes=outcomes, prerequisite=prerequisite)
 
 EXTRAS = [
+ extra("numbers-charts", "course", "intermediate", "verify",
+       tr("it/formazione/numeri-grafici-ia", "en/learning/numbers-charts-ai", "es/formacion/numeros-graficos-ia"),
+       tr("Numeri e grafici: quando una conclusione non regge", "Numbers and charts: when a conclusion does not hold up", "Números y gráficos: cuándo una conclusión no se sostiene"),
+       tr("Verificare percentuali, medie, assenze e conclusioni nei dati", "Check percentages, means, missing data and conclusions", "Comprobar porcentajes, medias, ausencias y conclusiones"), "checking"),
+ extra("credits-formats", "lab", "base", "workflow",
+       tr("it/formazione/numeri-grafici-ia/crediti-formati", "en/learning/numbers-charts-ai/credits-formats", "es/formacion/numeros-graficos-ia/creditos-formatos"),
+       tr("Crediti, formati e precisione: riduci gli sprechi", "Credits, formats and precision: reduce wasted work", "Créditos, formatos y precisión: reduce el trabajo innecesario"),
+       tr("Confrontare consumi e qualità su due tentativi con un registro A/B", "Compare usage and quality across two attempts in an A/B log", "Comparar consumo y calidad de dos intentos con un registro A/B"), "numbers-charts"),
  extra("project-context", "course", "intermediate", "workflow",
        tr("it/formazione/contesto-memoria-progetti-ia", "en/learning/context-memory-ai-projects", "es/formacion/contexto-memoria-proyectos-ia"),
        tr("Contesto e memoria: portare avanti un progetto con l’IA", "Context and memory: carry an AI project forward", "Contexto y memoria: dar continuidad a un proyecto con IA"),

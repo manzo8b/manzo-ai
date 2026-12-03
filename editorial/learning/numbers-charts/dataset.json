@@ -1,0 +1,30 @@
+{
+  "fictional": true,
+  "completion": [
+    {
+      "edition": "A",
+      "enrolled": 100,
+      "completed": 60
+    },
+    {
+      "edition": "B",
+      "enrolled": 100,
+      "completed": 75
+    }
+  ],
+  "survey": {
+    "invited": 120,
+    "groups": [
+      {
+        "id": "X",
+        "respondents": 10,
+        "mean": 9
+      },
+      {
+        "id": "Y",
+        "respondents": 90,
+        "mean": 6
+      }
+    ]
+  }
+}

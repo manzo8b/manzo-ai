@@ -1,0 +1,185 @@
+{
+  "title": "Números y gráficos: cuándo una conclusión no se sostiene",
+  "lead": "Comprueba porcentajes, medias y datos ausentes antes de confiar en un resumen de la IA. Corrige un gráfico y escribe una conclusión respaldada por los datos.",
+  "audience": "Nivel intermedio · bastan las cuatro operaciones · seis lecciones, un caso y una prueba práctica",
+  "outcome": "Distinguirás un cálculo correcto de una conclusión justificada.",
+  "flow": [
+    "Busca la base",
+    "Recalcula",
+    "Revisa el gráfico",
+    "Declara los límites"
+  ],
+  "fiction": "Datos totalmente simulados para aprender. No describen personas reales ni la eficacia de una herramienta de IA.",
+  "caseTitle": "¿Mejoró realmente este curso gracias a la IA?",
+  "caseLead": "Un borrador afirma: «Con la IA los cursos completados crecen un 15% y la satisfacción media es 7,5 sobre 10». Contrasta la frase con tres fichas del dosier.",
+  "cards": [
+    [
+      "D1 · Finalización",
+      "Edición A: 100 inscritos, 60 finalizaciones. Edición B: 100 inscritos, 75 finalizaciones. La definición de finalización es igual; los participantes son distintos."
+    ],
+    [
+      "D2 · Cuestionario de la edición B",
+      "Lista de invitados distinta del registro de inscritos D1. 120 personas invitadas, 100 respuestas. Grupo X: 10 participantes, media 9 sobre 10. Grupo Y: 90 participantes, media 6 sobre 10. Sin respuesta de 20 invitados."
+    ],
+    [
+      "D3 · Método",
+      "Entre ediciones cambian participantes, horarios, docentes y herramientas. La IA se introduce en B. No hay asignación aleatoria ni un grupo de comparación equivalente."
+    ]
+  ],
+  "units": [
+    [
+      "Antes del número, busca el denominador",
+      "Identificar población, unidad y base de cada porcentaje",
+      [
+        "En D1, 75 finalizaciones entre 100 inscritos significan un 75%. Si cambias el denominador a 75 personas, la misma cantidad sería un 100%: un número sin base puede contar otra historia. Conserva numerador, denominador y definición del resultado.",
+        "El cuestionario D2 es una medición distinta. Sus 120 invitados no son el denominador de la tasa de finalización. Antes de pedir un cálculo a la IA, nombra cada conjunto y evita unir registros que miden actividades diferentes."
+      ],
+      "¿Qué base usarías para la finalización B y para la tasa de respuesta?",
+      "Finalización: 75/100. Respuesta al cuestionario: 100/120. Son indicadores de actividades diferentes."
+    ],
+    [
+      "Porcentajes y puntos porcentuales",
+      "Calcular dos variaciones sin confundirlas",
+      [
+        "La finalización pasa del 60% al 75%. La diferencia es 75 − 60 = 15 puntos porcentuales. El crecimiento relativo utiliza el valor inicial: (75 − 60)/60 × 100 = 25%. Ambas medidas son correctas si nombras la que estás utilizando.",
+        "«Crece un 15%» describiría pasar del 60% al 69%, porque 60 × 1,15 = 69. Una frase breve puede alterar el dato. Pide fórmula, base y unidad junto al resultado; verifica después la aritmética independientemente de la seguridad con que se expresa la respuesta."
+      ],
+      "Expresa el cambio de finalización de dos maneras correctas.",
+      "«Aumenta 15 puntos porcentuales» o «aumenta un 25% respecto a la tasa inicial del 60%»."
+    ],
+    [
+      "Una media debe respetar los pesos",
+      "Reconstruir la media global de quienes respondieron",
+      [
+        "D2 muestra medias de grupos de distinto tamaño. Calcular (9 + 6)/2 = 7,5 da el mismo peso a diez y noventa personas. La suma de puntuaciones es 10 × 9 + 90 × 6 = 630; entre 100 respuestas resulta 6,3 sobre 10.",
+        "Esta media ponderada puede reconstruirse porque los grupos no se solapan, usan la misma escala e incluyen a todos los que respondieron. Sin tamaños o con escalas distintas, no basta con promediar medias. Busca los pesos antes de aceptar un resumen."
+      ],
+      "¿Qué proporción de las respuestas corresponde al grupo Y?",
+      "90/100 = 90%. Por eso la media global está más cerca de 6 que de 9."
+    ],
+    [
+      "Los datos ausentes no valen cero",
+      "Delimitar lo que sabemos de quienes no respondieron",
+      [
+        "Faltan 20 respuestas entre 120 invitaciones. La tasa de respuesta es 100/120 × 100, aproximadamente un 83,3%. La media 6,3 describe las 100 respuestas recogidas; desconocemos la opinión de las otras veinte personas.",
+        "Poner cero a quien no responde inventaría puntuaciones. Omitir las ausencias puede hacer parecer representativa una encuesta sin pruebas suficientes. Aquí no podemos establecer la dirección ni el tamaño de un posible sesgo: debemos declarar la laguna."
+      ],
+      "¿Puedes escribir «todos los invitados dan una media de 6,3»?",
+      "No. Escribe «entre quienes respondieron, 100 personas, la media es 6,3 sobre 10; 20 invitados no respondieron»."
+    ],
+    [
+      "El gráfico cambia la impresión, no los valores",
+      "Reconocer el efecto de un eje truncado",
+      [
+        "En las barras de abajo puedes mover el origen del 0 al 55%. Los valores siguen siendo 60% y 75%, pero las longitudes visibles pasan a 5 y 20 puntos: la segunda parece cuatro veces la primera. La razón de los valores reales es 75/60 = 1,25.",
+        "La longitud de una barra representa la cantidad: ONS recomienda partir de cero. No apliques mecánicamente esta regla a todos los gráficos de líneas. Revisa tipo de gráfico, origen, escala y valores; comprueba que periodos y categorías sean comparables."
+      ],
+      "Cambia el origen y explica qué cambia y qué permanece igual.",
+      "Cambia la razón de las longitudes mostradas. Permanecen 60%, 75% y la diferencia de 15 puntos porcentuales."
+    ],
+    [
+      "De la asociación a la conclusión",
+      "Escribir un resultado con pruebas, límites y próximo control",
+      [
+        "D1 muestra una diferencia entre ediciones. D3 indica que cambiaron varios factores y que los grupos no son equivalentes. No podemos atribuir a la IA por sí sola el cambio observado: un cálculo correcto no resuelve el problema del diseño de la medición.",
+        "Una conclusión útil separa observación y explicación. Incluye valores y bases, declara las ausencias y propone qué información recoger antes de atribuir un efecto. En el taller de créditos usarás el mismo principio: un contador más bajo no demuestra por sí solo un trabajo mejor."
+      ],
+      "Describe la mejora sin atribuir una causa no demostrada.",
+      "«La finalización pasa del 60% al 75% entre ediciones; estos datos no permiten aislar la aportación de la IA»."
+    ]
+  ],
+  "questions": [
+    [
+      "Finalización de la edición B (%)",
+      "75/100 × 100 = 75% · D1"
+    ],
+    [
+      "Diferencia entre tasas (puntos porcentuales)",
+      "75 − 60 = 15 puntos porcentuales · D1"
+    ],
+    [
+      "Aumento relativo de la tasa (%)",
+      "(75 − 60)/60 × 100 = 25% · D1"
+    ],
+    [
+      "Media de las 100 respuestas (sobre 10)",
+      "(10 × 9 + 90 × 6)/100 = 6,3 · D2"
+    ],
+    [
+      "Invitados sin respuesta (personas)",
+      "120 − 100 = 20 personas · D2"
+    ],
+    [
+      "Tasa de respuesta (%)",
+      "100/120 × 100 ≈ 83,33% · D2"
+    ]
+  ],
+  "rubric": [
+    [
+      "Bases y unidades",
+      "Cada porcentaje tiene denominador; distingues porcentajes y puntos porcentuales."
+    ],
+    [
+      "Media y ausencias",
+      "Das 6,3 para quienes respondieron y declaras las 20 respuestas ausentes."
+    ],
+    [
+      "Gráfico legible",
+      "Las barras parten de cero y los valores están disponibles."
+    ],
+    [
+      "Conclusión proporcionada",
+      "No atribuyes a la IA un efecto causal y señalas un próximo control."
+    ]
+  ],
+  "example": "La finalización pasa de 60/100 en A a 75/100 en B: +15 puntos porcentuales, un +25% respecto a la tasa inicial. La media ponderada de las 100 respuestas de B es 6,3/10; 20 de 120 invitados no respondieron. Participantes y condiciones son distintos: los datos no aíslan el efecto de la IA. Hacen falta grupos comparables y un método definido antes de medir.",
+  "ui": {
+    "skip": "Saltar al contenido",
+    "academy": "AI Academy",
+    "languages": "Idiomas",
+    "eyebrow": "Academy · datos y criterio",
+    "start": "Iniciar las lecciones",
+    "openLab": "Abrir la prueba práctica",
+    "path": "Lecciones",
+    "case": "Dosier",
+    "lab": "Prueba práctica",
+    "readings": "Seis pasos para comprobar una conclusión",
+    "goal": "Objetivo",
+    "tryIt": "Pruébalo",
+    "feedback": "Lee el razonamiento",
+    "next": "Sigue a la próxima lección",
+    "chart": "Mismos datos, distintas impresiones",
+    "chartLead": "Elige el origen del eje. La versión truncada es un ejemplo que corregir.",
+    "baseline": "Origen de las barras",
+    "zero": "0% · comparación adecuada",
+    "cropped": "55% · ejemplo que corregir",
+    "chartNotes": [
+      "Origen 0%: las longitudes respetan la razón 75/60 = 1,25.",
+      "Origen 55%: las longitudes visibles son 5 y 20. La razón aparente es 4; los valores no cambian."
+    ],
+    "edition": "Edición",
+    "value": "Finalización",
+    "practice": "Recalcula y escribe la conclusión",
+    "practiceLead": "Usa D1–D3. Se acepta coma o punto decimal; redondea a dos decimales cuando sea necesario.",
+    "check": "Comprobar los cálculos",
+    "export": "Descargar ficha Markdown",
+    "correct": "Cálculo correcto",
+    "retry": "Revisar",
+    "score": "Cálculos correctos",
+    "calculationOnly": "El control automático solo evalúa los seis cálculos. Revisa tu conclusión con la rúbrica.",
+    "conclusion": "Tu conclusión: datos, límites y próximo control",
+    "example": "Compara con una posible conclusión",
+    "rubric": "Revisa el razonamiento",
+    "privacy": "La ficha permanece en esta página y no se envía a un servicio de IA. Descárgala antes de cerrar: no se guarda automáticamente.",
+    "noJs": "Lecciones, datos y soluciones siguen disponibles sin JavaScript. Los cálculos interactivos y la exportación requieren JavaScript.",
+    "source": "Fuentes y método",
+    "sourceLead": "El caso es original y simulado; ONS respalda el origen del eje de barras, OpenStax la fórmula de la media ponderada.",
+    "footer": "Aprender, verificar, aplicar",
+    "downloaded": "Ficha descargada.",
+    "creditsLink": "Continuar: créditos, formatos y precisión",
+    "csv": "Descargar datos CSV",
+    "solutions": "Soluciones de los cálculos",
+    "saved": "Respuestas introducidas",
+    "transfer": "Aplica el mismo método al consumo de IA"
+  }
+}

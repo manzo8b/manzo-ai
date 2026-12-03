@@ -15,6 +15,11 @@ ROOT=Path(__file__).resolve().parent.parent
 ED=ROOT/"editorial/learning"
 LOCALES=("it","en","es")
 CATALOGUE={
+ "numbers-charts":{
+   "display":"Numbers and Charts, with Credits and Formats Workshop",
+   "files":{locale:[f"numbers-charts/{locale}.json",f"numbers-charts/credits-{locale}.json"] for locale in LOCALES},
+   "minimum_bytes":10000,
+ },
  "project-context":{
    "display":"Context and Memory: Carry an AI Project Forward",
    "files":{locale:[f"project-context/{locale}.json"] for locale in LOCALES},

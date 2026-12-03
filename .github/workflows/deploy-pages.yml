@@ -131,6 +131,9 @@ on:
       - editorial/learning/document-literacy/**
       - theme/publish-document-course.py
       - editorial/learning/project-context/**
+      - editorial/learning/numbers-charts/**
+      - theme/publish-numbers-charts.py
+      - theme/numbers-charts-browser-smoke.py
       - theme/publish-project-context.py
       - theme/project-context-browser-smoke.py
       - theme/navigation_catalog.py
@@ -795,6 +798,8 @@ jobs:
           node editorial/learning/document-literacy/course.test.cjs
           python3 theme/publish-project-context.py --site _site --verify-only
           node editorial/learning/project-context/course.test.cjs
+          python3 theme/publish-numbers-charts.py --site _site --verify-only
+          node editorial/learning/numbers-charts/course.test.cjs
           python3 theme/publish-navigation.py --site _site --sidebar-only
           python3 theme/audit-site-navigation.py --site _site
           python3 theme/publish-home-magic-v2.py --site _site --verify-only
