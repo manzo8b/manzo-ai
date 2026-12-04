@@ -27,6 +27,18 @@ def test_page(page,loc,width):
  assert all(not text.rstrip().endswith(".") for text in
   page.locator("h1,h2,h3,h4,h5,h6").all_inner_texts()),(loc,"forbidden terminal full stop in visible heading")
  assert page.locator(".ma-v2-hero .ma-v2-lead").inner_text()==LEAD[loc],(loc,"new promise subtitle differs")
+ assert page.locator('.ma-v5-entry-facts li').all_inner_texts()==_home.ENTRY[loc]['facts']
+ primary=page.locator('.ma-v2-actions .ma-v2-primary')
+ assert primary.get_attribute('href')==_home.foundational_route(loc)
+ if width==375:
+  assert primary.bounding_box()['y']+primary.bounding_box()['height']<=page.viewport_size['height'],(loc,'first lesson must be reachable in the first screen')
+  assert page.locator('.ma-v5-entry-facts').bounding_box()['y']<primary.bounding_box()['y']
+ trial=page.locator('.ma-v5-reasoning')
+ assert trial.locator('p').first.is_hidden()
+ trial.locator('summary').focus();page.keyboard.press('Enter')
+ assert trial.locator('p').first.inner_text()==_home.ENTRY[loc]['feedback']
+ assert trial.locator('p').first.is_visible()
+ trial.locator('summary').press('Enter')
  assert TITLE[loc] in page.title(),(loc,"SEO page title not synchronized")
  assert page.locator(".ma-v2-hero h1").evaluate("""el=>{
    const cs=getComputedStyle(el),size=parseFloat(cs.fontSize),
@@ -100,9 +112,14 @@ def test_page(page,loc,width):
  first_link=goals.first.locator('a').get_attribute('href')
  assert first_link.endswith('?journey=0')
  if width==1440:
+  # Keyboard scrolling can move a card under the pointer. Compare the resting
+  # grid after the native hover transition; its lift is tested separately below.
+  page.mouse.move(0,0)
+  page.wait_for_function("""()=>[...document.querySelectorAll('.ma-v4-goal-grid .ma-course-card')]
+   .every(card=>card.getAnimations().every(animation=>animation.playState!=='running'))""")
   boxes=[goal.bounding_box() for goal in goals.all()]
   for field in ('y','width','height'):
-   assert max(box[field] for box in boxes)-min(box[field] for box in boxes)<2,(loc,field,'unequal Home cards')
+   assert max(box[field] for box in boxes)-min(box[field] for box in boxes)<2,(loc,field,'unequal Home cards',boxes)
  page.locator('.ma-v4-selection > summary').click()
  # Exact Academy components — not a similar Home-specific card template.
  native=page.locator(".ma-v4-selection .ma-course-card")
@@ -135,7 +152,8 @@ def test_page(page,loc,width):
   assert shine.evaluate("(el)=>getComputedStyle(el,'::after').backgroundImage")!="none",(loc,"Academy shine missing")
  assert page.locator(".rail").count()==1 and page.locator(".topbar").count()==1
  assert page.locator("footer.site-footer").count()==1
- assert page.locator(".topbar .top-label").inner_text()==LABEL[loc]
+ assert page.locator(".topbar").is_hidden()
+ assert page.locator(".topbar .top-label").text_content()==LABEL[loc]
  assert page.locator("h1").evaluate("(el)=>getComputedStyle(el).visibility")=="visible"
  assert page.evaluate("document.documentElement.scrollWidth<=window.innerWidth+2"),(loc,width,"horizontal overflow")
  assert page.locator(".ma-v2-courses .ma-course-card").first.evaluate("(el)=>getComputedStyle(el).display")!="none"
@@ -218,6 +236,9 @@ def main():
    assert page.locator(".ma-v2-motion-toggle").is_hidden()
    assert page.locator(".ma-v4-selection .ma-course-card").count()==6
    assert page.locator(".ma-v4-goal-grid .ma-course-card").count()==3
+   page.locator('.ma-v5-reasoning > summary').click()
+   assert page.locator('.ma-v5-reasoning p').first.is_visible(),(lang,'source-check exercise must work without JavaScript')
+   assert page.locator('.ma-v5-reasoning p').first.inner_text()==_home.ENTRY[lang]['feedback']
    page.close()
   browser.close()
  print("PASS staged Home V2: five sections x three locales x three widths, tablet/mobile, motion and no-JS")

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """MANZO AI Home v2 — QUESTION > EVIDENCE > DECISION, IT/EN/ES.
 
-DRAFT / BRANCH-ONLY until owner approves. No public deployment, sidebar, footer,
-root language gateway, its styling or switcher behaviour are modified.
+Published trilingual Home. Preserve the Scatola artwork, shared Academy cards,
+footer and language gateway while improving the first learning step.
 Reads exact destinations and titles from existing Academy and the 7 real Home
 course cards; appends a minimal, unstyled-by-default index to each Academy
 so no course disappears from public navigation.
@@ -44,8 +44,8 @@ PAGES={
   "desc":"Impara a usare l’IA con metodo: formula domande migliori, verifica le risposte e decidi in autonomia con i percorsi pratici di MANZO AI.",
   "eyebrow":"MANZO AI / ACADEMY APERTA",
   "h1":"Impara a usare l’IA, un passo alla volta",
-  "lead":"Lezioni per capire, esercizi per provare, progetti per applicare. Parti dalle basi o scegli un compito concreto da affrontare con metodo.",
-  "primary":"Inizia dalle basi",
+  "lead":"Nella prima lezione distingui IA, chatbot e automazione. Con un breve esercizio inizi a riconoscere quando verificare un risultato.",
+  "primary":"Inizia la prima lezione",
   "secondary":"Esplora il catalogo",
   "magic_alt":"La scatola sembra una magia. Aprirla significa vedere il metodo: domanda, verifica e decisione.",
   "magic_note":"La magia incuriosisce. Il metodo ti rende autonomo.",
@@ -93,8 +93,8 @@ PAGES={
   "desc":"Learn to use AI with a clear method: ask better questions, verify evidence and make informed decisions through MANZO AI learning paths.",
   "eyebrow":"MANZO AI / OPEN ACADEMY",
   "h1":"Learn to use AI, one step at a time",
-  "lead":"Lessons to understand, exercises to practise and projects to apply your learning. Start with the basics or choose a concrete task to work through.",
-  "primary":"Start with the basics",
+  "lead":"In your first lesson, distinguish AI, chatbots and automation. A short exercise helps you recognise when a result needs checking.",
+  "primary":"Start your first lesson",
   "secondary":"Explore the catalogue",
   "magic_alt":"The box looks like magic. Opening it reveals a method: question, verification and decision.",
   "magic_note":"Magic sparks curiosity. Method builds independence.",
@@ -142,8 +142,8 @@ PAGES={
   "desc":"Aprende a usar la IA con método: formula mejores preguntas, comprueba las respuestas y decide con criterio mediante los itinerarios de MANZO AI.",
   "eyebrow":"MANZO AI / ACADEMIA ABIERTA",
   "h1":"Aprende a usar la IA, paso a paso",
-  "lead":"Lecciones para comprender, ejercicios para probar y proyectos para aplicar. Empieza por los fundamentos o elige una tarea concreta que resolver con método.",
-  "primary":"Empieza por lo básico",
+  "lead":"En tu primera lección distinguirás IA, chatbots y automatización. Un breve ejercicio te ayuda a reconocer cuándo comprobar un resultado.",
+  "primary":"Empieza tu primera lección",
   "secondary":"Explora el catálogo",
   "magic_alt":"La caja parece magia. Al abrirse muestra un método: pregunta, comprobación y decisión.",
   "magic_note":"La magia despierta curiosidad. El método te da autonomía.",
@@ -189,6 +189,63 @@ PAGES={
 }
 
 CARD=re.compile(r'<article\b(?=[^>]*data-ma-course-card=["\']1["\'])[^>]*>.*?</article\s*>',re.I|re.S)
+ENTRY={
+ "it": {
+  "facts": [
+   "20 min stimati",
+   "Nessun prerequisito",
+   "Gratuita, senza account"
+  ],
+  "factsLabel": "La tua prima lezione",
+  "demoKicker": "Una piccola prova · Esempio simulato",
+  "demoTitle": "Quale dettaglio va ancora verificato?",
+  "demoLead": "Confronta l’avviso con la sintesi proposta. Puoi provare subito, senza lasciare questa pagina.",
+  "sourceLabel": "L’avviso originale",
+  "source": "Il laboratorio inizia sabato alle 10. La sede verrà comunicata.",
+  "responseLabel": "Una risposta IA simulata",
+  "response": "Il laboratorio si terrà sabato alle 10, nella sala A.",
+  "reveal": "Confronta il ragionamento",
+  "feedback": "La sala A non compare nella fonte. Giorno e orario sono indicati; il luogo resta da verificare. Una frase precisa non basta a rendere un’informazione attendibile.",
+  "transfer": "Hai applicato il primo controllo: distinguere ciò che la fonte dice da ciò che una risposta aggiunge."
+ },
+ "en": {
+  "facts": [
+   "Estimated 20 min",
+   "No prerequisites",
+   "Free, no account needed"
+  ],
+  "factsLabel": "Your first lesson",
+  "demoKicker": "A short exercise · Simulated example",
+  "demoTitle": "Which detail still needs checking?",
+  "demoLead": "Compare the notice with the proposed summary. Try it now without leaving this page.",
+  "sourceLabel": "The original notice",
+  "source": "The workshop starts on Saturday at 10. The venue will be announced.",
+  "responseLabel": "A simulated AI response",
+  "response": "The workshop will take place on Saturday at 10, in room A.",
+  "reveal": "Compare the reasoning",
+  "feedback": "Room A does not appear in the source. The day and time are given; the venue still needs checking. Precise wording does not make information reliable.",
+  "transfer": "You have applied the first check: distinguish what the source says from what a response adds."
+ },
+ "es": {
+  "facts": [
+   "20 min estimados",
+   "Sin requisitos previos",
+   "Gratis, sin cuenta"
+  ],
+  "factsLabel": "Tu primera lección",
+  "demoKicker": "Una pequeña prueba · Ejemplo simulado",
+  "demoTitle": "¿Qué detalle falta comprobar?",
+  "demoLead": "Compara el aviso con el resumen propuesto. Puedes probarlo sin salir de esta página.",
+  "sourceLabel": "El aviso original",
+  "source": "El taller empieza el sábado a las 10. El lugar se comunicará más adelante.",
+  "responseLabel": "Una respuesta de IA simulada",
+  "response": "El taller tendrá lugar el sábado a las 10, en la sala A.",
+  "reveal": "Compara el razonamiento",
+  "feedback": "La sala A no aparece en la fuente. Se indican día y hora; falta comprobar el lugar. Una frase precisa no garantiza información fiable.",
+  "transfer": "Has aplicado el primer control: distinguir lo que dice la fuente de lo que añade una respuesta."
+ }
+}
+
 EXTENDED=re.compile(r'<article\b(?=[^>]*data-ma-home-course=["\'][^"\']+["\'])[^>]*>.*?</article\s*>',re.I|re.S)
 ANCHOR=re.compile(r'<a\b[^>]*href=["\']([^"\']+)["\']',re.I)
 HEADING=re.compile(r'<h3\b[^>]*>(.*?)</h3>',re.I|re.S)
@@ -434,6 +491,16 @@ def goal_cards(loc):
   cards.append(card)
  return cards
 
+def first_trial(loc):
+ d=ENTRY[loc]
+ return ('<div class="ma-v5-example" id="ma-home-example">'
+  '<div class="ma-v5-example-head"><p class="ma-v5-example-kicker">'+e(d['demoKicker'])+'</p>'
+  '<h3>'+e(d['demoTitle'])+'</h3><p>'+e(d['demoLead'])+'</p></div>'
+  '<div class="ma-v5-example-columns"><div><h4>'+e(d['sourceLabel'])+'</h4><p>'+e(d['source'])+'</p></div>'
+  '<div><h4>'+e(d['responseLabel'])+'</h4><p>'+e(d['response'])+'</p></div></div>'
+  '<details class="ma-v5-reasoning"><summary>'+e(d['reveal'])+'</summary><p>'+e(d['feedback'])+'</p>'
+  '<p class="ma-v5-transfer">'+e(d['transfer'])+'</p></details></div>')
+
 def render(loc,cards,brain,academy_cards):
  d=PAGES[loc]
  # Editorial invariant: no terminal full stop in any heading.
@@ -447,6 +514,7 @@ def render(loc,cards,brain,academy_cards):
  '<div class="ma-v2-hero-copy"><p class="ma-v2-kicker">'+e(d["eyebrow"])+'</p>'
  '<h1 id="ma-v2-heading">'+e(d["h1"])+'</h1>'
  '<p class="ma-v2-lead">'+e(d["lead"])+'</p>'
+ '<ul class="ma-v5-entry-facts" aria-label="'+e(ENTRY[loc]['factsLabel'])+'">'+''.join('<li>'+e(x)+'</li>' for x in ENTRY[loc]['facts'])+'</ul>'
  '<div class="ma-v2-actions">'
  '<a class="ma-v2-primary" href="'+e(foundational_route(loc))+'">'+e(d["primary"])+' <span aria-hidden="true">↗</span></a>'
  '<a class="ma-v2-secondary" href="'+e(academy_path(loc))+'">'+e(d["secondary"])+' <span aria-hidden="true">↗</span></a>'
@@ -465,6 +533,7 @@ def render(loc,cards,brain,academy_cards):
  '<section data-ma-v2-section="courses" class="ma-v2-courses" aria-labelledby="ma-v2-courses-title">'
  '<div class="ma-v2-section-head"><span class="ma-v2-section-id">01 / ACADEMY</span>'
  '<h2 id="ma-v2-courses-title">'+e(d["featured"])+'</h2><p>'+e(d["featured_lead"])+'</p></div>'
+ +first_trial(loc)+
  '<div class="ma-course-grid ma-v4-goal-grid">'+routes+'</div>'
  '<details class="ma-v4-selection"><summary>'+e(d['selection'])+'</summary><div class="ma-course-grid ma-v2-native-grid">'+''.join(cards_html)+'</div></details>'
  '<a class="ma-v2-academy-link" href="'+e(academy_path(loc))+'">'+e(d["academy"])+' <span aria-hidden="true">↗</span></a></section>'
@@ -556,6 +625,12 @@ def publish(site,verify=False):
   if verify:
    if html.count(MARKER)!=1:raise RuntimeError("Missing preview marker "+locale)
    if html.count(SECTION_TAG)!=5:raise RuntimeError("Five-section contract changed "+locale)
+   if html.count('class="ma-v5-entry-facts"')!=1 or html.count('id="ma-home-example"')!=1:raise RuntimeError('Missing Home first-step guidance '+locale)
+   if not all(e(x) in html for x in ENTRY[locale]['facts']+[ENTRY[locale]['feedback']]):raise RuntimeError('Incomplete entry guidance '+locale)
+   lesson=file_for(site,foundational_route(locale)).read_text(encoding='utf-8')
+   metadata=re.search(r'<span class="tag">(.*?)</span>',lesson,re.S)
+   if not metadata or not re.search(r'\b20\b',strip(metadata.group(1))):raise RuntimeError('Home estimate differs from first-lesson metadata '+locale)
+
    if len(re.findall(r'<h1\b',html,re.I))!=1:raise RuntimeError("Home H1 count changed "+locale)
    actual_h1=re.search(r'<h1\b[^>]*>(.*?)</h1>',html,re.I|re.S)
    if actual_h1 is None or strip(actual_h1.group(1))!=PAGES[locale]["h1"]:
@@ -623,7 +698,7 @@ def publish(site,verify=False):
    raise RuntimeError("Site's sidebar/topbar layout changed; refusing to replace "+locale)
   if '<footer class="site-footer">' not in after:
    raise RuntimeError("The original footer was not preserved "+locale)
-  # Only the generic topbar descriptor changes per locale; language UI is immutable.
+  # Preserve legacy header hooks; its redundant strip is hidden by the Home skin.
   original_label='<span class="top-label">Knowledge & Prompt Lab</span>'
   if before.count(original_label)!=1:raise RuntimeError("Unexpected topbar descriptor "+locale)
   before=before.replace(original_label,'<span class="top-label">'+e(PAGES[locale]["lab_label"])+'</span>',1)
@@ -653,7 +728,7 @@ def publish(site,verify=False):
   for source in (CSS,JS):
    if (site/"assets"/source.name).read_bytes()!=source.read_bytes():
     raise RuntimeError("Staged asset does not match tested source "+source.name)
-  print("PASS Home: IT/EN/ES, five sections, six EXACT native Academy components + shared stylesheet, seven further Academy paths; original language menu/sidebar/footer untouched.")
+  print("PASS Home: IT/EN/ES, first-lesson facts and source-check exercise, five sections, six native Academy cards; Scatola, language controls and footer preserved.")
 
 if __name__=="__main__":
  parser=argparse.ArgumentParser()
