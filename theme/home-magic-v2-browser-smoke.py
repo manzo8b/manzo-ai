@@ -117,7 +117,11 @@ def test_page(page,loc,width):
   page.mouse.move(0,0)
   page.wait_for_function("""()=>[...document.querySelectorAll('.ma-v4-goal-grid .ma-course-card')]
    .every(card=>card.getAnimations().every(animation=>animation.playState!=='running'))""")
-  boxes=[goal.bounding_box() for goal in goals.all()]
+  # Capture all three in the same frame and in document coordinates. Native
+  # details can trigger scroll anchoring between separate browser RPC reads.
+  boxes=goals.evaluate_all("""cards=>cards.map(card=>{
+   const r=card.getBoundingClientRect();return {y:r.y+scrollY,width:r.width,height:r.height};
+  })""")
   for field in ('y','width','height'):
    assert max(box[field] for box in boxes)-min(box[field] for box in boxes)<2,(loc,field,'unequal Home cards',boxes)
  page.locator('.ma-v4-selection > summary').click()
