@@ -7,6 +7,14 @@ spec=importlib.util.spec_from_file_location('search',Path(__file__).parents[1]/'
 search=importlib.util.module_from_spec(spec);spec.loader.exec_module(search)
 
 class SearchDiscoveryTests(unittest.TestCase):
+    def test_public_description_replaces_legacy_preview_metadata(self):
+        html='<html><head><meta name="description" content="Private preview"><meta name="description" content="Current public course"></head><body><main>Lesson</main></body></html>'
+        updated=search.enhance(html,'it/formazione/ia-per-la-didattica/index.html')
+        self.assertNotIn('Private preview',updated)
+        self.assertEqual(1,updated.count('name="description"'))
+        self.assertIn('<body><main>Lesson</main></body>',updated)
+        self.assertEqual(updated,search.enhance(updated,'it/formazione/ia-per-la-didattica/index.html'))
+
     def test_private_page_is_untouched_and_excluded(self):
         html='<html><head><meta name="robots" content="noindex,nofollow"></head><body>Private</body></html>'
         self.assertEqual(html,search.enhance(html,'it/prodotto/accesso/index.html'))

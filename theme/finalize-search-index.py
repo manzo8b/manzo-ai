@@ -42,6 +42,11 @@ def canonical(path,site):
 
 def enhance(html,rel):
     if Page(html).noindex:return html
+    # Two legacy Teaching Lab templates retain an earlier preview description
+    # before the current public metadata. Keep the final authored head value.
+    head=html[:html.lower().index('</head>')]
+    descriptions=list(re.finditer(r'<meta\b(?=[^>]*\bname=["\']description["\'])[^>]*>',head,re.I))
+    for match in reversed(descriptions[:-1]):html=html[:match.start()]+html[match.end():]
     if rel=='index.html':
         title='MANZO AI Academy | Free artificial intelligence courses'
         desc='Free AI lessons and practical labs in Italian, English and Spanish. Learn prompts, source checking and reusable skills. Choose a language to begin.'
@@ -108,8 +113,8 @@ def run(site,verify=False):
             if verify:raise RuntimeError('Final search enhancement missing: '+str(path))
             path.write_text(updated,encoding='utf8')
     pages=inventory(site)
-    descriptions=Counter(next((m.get('content','') for m in page.metas if m.get('name')=='description'),'') for page in pages.values())
-    if '' in descriptions or any(count>1 for count in descriptions.values()):raise RuntimeError('Missing or duplicated public search description')
+    descriptions=Counter(m.get('content','') for page in pages.values() for m in page.metas if m.get('name')=='description')
+    if sum(descriptions.values())!=len(pages) or '' in descriptions or any(count>1 for count in descriptions.values()):raise RuntimeError('Missing or duplicated public search description')
     expected=[e.text for e in ET.parse(site/'sitemap.xml').findall('.//{'+NS+'}loc')]
     if Counter(expected)!=Counter(pages.keys()):raise RuntimeError('Authoritative sitemap and indexable pages differ')
     seen=set();queue=deque([BASE])
