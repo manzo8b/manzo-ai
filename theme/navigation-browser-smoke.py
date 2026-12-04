@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """One unique menu shared between static desktop and responsive drawer."""
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright,expect
 from navigation_catalog import entries
 BASE='http://127.0.0.1:8765/manzo-ai/'
 
@@ -29,11 +29,13 @@ def main():
    page.set_viewport_size({'width':390,'height':844})
    for route in (locale+'/',locale+'/'+hub+'/'):
     page.goto(BASE+route,wait_until='load');page.locator('.manzo-mobile-toggle').click()
+    expect(page.locator('.manzo-mobile-drawer')).to_be_visible()
     drawer=page.locator('.manzo-mobile-navlink')
     assert drawer.evaluate_all('(links)=>links.map(a=>a.getAttribute("href"))')==expected[1:]
     for group in page.locator('.manzo-mobile-group').all():
-     if group.get_attribute('open') is None:group.locator('summary').press('Enter')
-    assert all(link.is_visible() for link in drawer.all())
+     if group.get_attribute('open') is None:group.locator('summary').click()
+     expect(group).to_have_attribute('open','')
+     for link in group.locator('.manzo-mobile-navlink').all():expect(link).to_be_visible()
     assert page.locator('.manzo-mobile-navlink[aria-current]').count()==(0 if route==locale+'/' else 1)
     page.keyboard.press('Escape');assert page.locator('.manzo-mobile-toggle').get_attribute('aria-expanded')=='false'
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+2')
