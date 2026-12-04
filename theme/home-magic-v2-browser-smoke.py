@@ -112,9 +112,14 @@ def test_page(page,loc,width):
  first_link=goals.first.locator('a').get_attribute('href')
  assert first_link.endswith('?journey=0')
  if width==1440:
+  # Keyboard scrolling can move a card under the pointer. Compare the resting
+  # grid after the native hover transition; its lift is tested separately below.
+  page.mouse.move(0,0)
+  page.wait_for_function("""()=>[...document.querySelectorAll('.ma-v4-goal-grid .ma-course-card')]
+   .every(card=>card.getAnimations().every(animation=>animation.playState!=='running'))""")
   boxes=[goal.bounding_box() for goal in goals.all()]
   for field in ('y','width','height'):
-   assert max(box[field] for box in boxes)-min(box[field] for box in boxes)<2,(loc,field,'unequal Home cards')
+   assert max(box[field] for box in boxes)-min(box[field] for box in boxes)<2,(loc,field,'unequal Home cards',boxes)
  page.locator('.ma-v4-selection > summary').click()
  # Exact Academy components — not a similar Home-specific card template.
  native=page.locator(".ma-v4-selection .ma-course-card")
