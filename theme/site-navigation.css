@@ -10,3 +10,12 @@
 #rail nav[data-ma-site-nav] .nav-link:focus-visible{outline:3px solid #d67421;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){#rail nav[data-ma-site-nav] .nav-link{transition:none!important}}
 @media(prefers-contrast:more){#rail nav[data-ma-site-nav] .nav-link[aria-current]{background:#e5f4ff;color:#06394e;border:1px solid #34617e}}
+
+/* The Home opens with one learning group; every other destination stays reachable. */
+#rail nav[data-ma-site-nav] .ma-home-nav-group{padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+#rail nav[data-ma-site-nav] .ma-home-nav-group>.nav-title{display:flex;align-items:center;justify-content:space-between;gap:10px;box-sizing:border-box;min-height:44px;margin:0 0 4px;padding:10px 14px;list-style:none;cursor:pointer;border:1px solid transparent;border-radius:999px;color:#3a617b;font-weight:700}
+.ma-home-nav-group>.nav-title::-webkit-details-marker{display:none}
+#rail nav[data-ma-site-nav] .ma-home-nav-group>.nav-title:after{content:"";width:7px;height:7px;margin-right:3px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+#rail nav[data-ma-site-nav] .ma-home-nav-group[open]>.nav-title:after{transform:rotate(225deg) translate(-2px,-1px)}
+#rail nav[data-ma-site-nav] .ma-home-nav-group>.nav-title:hover{background:#e8f2f7;border-color:#c5dce7;color:#17516a}
+#rail nav[data-ma-site-nav] .ma-home-nav-group>.nav-title:focus-visible{outline:3px solid #c46b21;outline-offset:2px}

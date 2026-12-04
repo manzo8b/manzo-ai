@@ -65,5 +65,9 @@ def render(locale,path):
  rows=entries(locale)
  content=link(rows[0])
  for group in range(2,6):
-  content+='<div class="nav-group"><div class="nav-title">'+escape(LABELS[locale][group])+'</div>'+''.join(link(r) for r in rows if r['group']==group)+'</div>'
+  links=''.join(link(r) for r in rows if r['group']==group)
+  title=escape(LABELS[locale][group])
+  if path==BASE+locale+'/':
+   content+='<details class="nav-group ma-home-nav-group"'+(' open' if group==2 else '')+'><summary class="nav-title">'+title+'</summary>'+links+'</details>'
+  else:content+='<div class="nav-group"><div class="nav-title">'+title+'</div>'+links+'</div>'
  return '<nav data-ma-site-nav="v1" aria-label="'+escape(LABELS[locale][0])+'">'+content+'</nav>'
