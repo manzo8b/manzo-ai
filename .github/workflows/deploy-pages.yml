@@ -153,6 +153,8 @@ on:
       - theme/fix-learning-anchors.py
       - theme/site-integrity-audit.py
       - theme/seo-final-polish.py
+      - theme/finalize-search-index.py
+      - theme/tests/test_search_discovery.py
       - theme/home-showcase-browser-smoke.py
       - theme/publish-title-cleanup.py
       - product/auth-staging/**
@@ -811,6 +813,12 @@ jobs:
           python3 theme/publish-home-magic-v2.py --site _site --verify-only
           python3 theme/check-approved-visual-contracts.py --site _site
           python3 theme/publish-title-cleanup.py --site _site --verify-only
+          python3 theme/site-integrity-audit.py --site _site
+      - name: Final search discovery and language sitemap gate
+        run: |
+          python3 -m unittest discover -s theme/tests -p 'test_search_discovery.py' -v
+          python3 theme/finalize-search-index.py --site _site
+          python3 theme/finalize-search-index.py --site _site --verify-only
           python3 theme/site-integrity-audit.py --site _site
       - name: Configure Pages
         uses: actions/configure-pages@v5

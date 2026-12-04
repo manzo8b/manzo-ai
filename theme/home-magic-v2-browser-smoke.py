@@ -39,7 +39,7 @@ def test_page(page,loc,width):
  assert trial.locator('p').first.inner_text()==_home.ENTRY[loc]['feedback']
  assert trial.locator('p').first.is_visible()
  trial.locator('summary').press('Enter')
- assert TITLE[loc] in page.title(),(loc,"SEO page title not synchronized")
+ assert page.title()==_home.PAGES[loc]["title"],(loc,"SEO page title not synchronized")
  assert page.locator(".ma-v2-hero h1").evaluate("""el=>{
    const cs=getComputedStyle(el),size=parseFloat(cs.fontSize),
    tracking=parseFloat(cs.letterSpacing),leading=parseFloat(cs.lineHeight);
@@ -117,7 +117,11 @@ def test_page(page,loc,width):
   page.mouse.move(0,0)
   page.wait_for_function("""()=>[...document.querySelectorAll('.ma-v4-goal-grid .ma-course-card')]
    .every(card=>card.getAnimations().every(animation=>animation.playState!=='running'))""")
-  boxes=[goal.bounding_box() for goal in goals.all()]
+  # Capture all three in the same frame and in document coordinates. Native
+  # details can trigger scroll anchoring between separate browser RPC reads.
+  boxes=goals.evaluate_all("""cards=>cards.map(card=>{
+   const r=card.getBoundingClientRect();return {y:r.y+scrollY,width:r.width,height:r.height};
+  })""")
   for field in ('y','width','height'):
    assert max(box[field] for box in boxes)-min(box[field] for box in boxes)<2,(loc,field,'unequal Home cards',boxes)
  page.locator('.ma-v4-selection > summary').click()
