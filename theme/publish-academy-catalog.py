@@ -19,6 +19,8 @@ from academy_catalog import BASE, ROOT, LOCALES, HUBS, FEATURED, FOUNDATIONS, in
 
 SOURCE = ROOT / "product/learning-experience"
 MARKER = 'data-ma-unified-catalog="v1"'
+SEO_TITLES = {"it":"AI Academy: corsi e laboratori gratuiti | MANZO AI", "en":"Free AI courses and practical labs | MANZO AI Academy", "es":"Cursos de inteligencia artificial gratis | MANZO AI"}
+
 CARD = re.compile(r'<article\b(?=[^>]*\bdata-ma-course-card=["\']1["\'])[^>]*>.*?</article\s*>', re.I | re.S)
 
 def module(name, filename):
@@ -157,11 +159,11 @@ def publish(site):
         doc = re.sub(r'<(?:link|script)\b[^>]*data-ma-unified-assets=["\'][^"\']+["\'][^>]*(?:></script>|>)', "", doc)
         links = f'<link data-ma-unified-assets="css" rel="stylesheet" href="{BASE}assets/learning-experience/catalog.css?v={revision}"><script data-ma-unified-assets="js" src="{BASE}assets/learning-experience/catalog.js?v={revision}" defer></script>'
         doc = doc.replace("</head>", links + "</head>", 1)
-        doc = re.sub(r'<title\b[^>]*>.*?</title>', '<title>' + e(t["title"] + " | MANZO AI") + '</title>', doc, count=1, flags=re.I | re.S)
+        doc = re.sub(r'<title\b[^>]*>.*?</title>', '<title>' + e(SEO_TITLES[locale]) + '</title>', doc, count=1, flags=re.I | re.S)
         for attribute, key, value in (("name", "description", t["lead"]),
-                                      ("property", "og:title", t["title"] + " | MANZO AI"),
+                                      ("property", "og:title", SEO_TITLES[locale]),
                                       ("property", "og:description", t["lead"]),
-                                      ("name", "twitter:title", t["title"] + " | MANZO AI"),
+                                      ("name", "twitter:title", SEO_TITLES[locale]),
                                       ("name", "twitter:description", t["lead"])):
             pattern = r'<meta\b(?=[^>]*' + attribute + r'=["\']' + re.escape(key) + r'["\'])[^>]*>'
             doc = re.sub(pattern, f'<meta {attribute}="{key}" content="{e(value)}">', doc, flags=re.I)

@@ -40,8 +40,8 @@ PROF={"it":"it/formazione/costruire-in-sicurezza","en":"en/learning/build-safely
 TEACHING_IT="it/formazione/ia-per-la-didattica/inizia"
 PAGES={
  "it":{
-  "title":"Impara a usare l’IA, un passo alla volta | MANZO AI",
-  "desc":"Impara a usare l’IA con metodo: formula domande migliori, verifica le risposte e decidi in autonomia con i percorsi pratici di MANZO AI.",
+  "title":"Impara a usare l’intelligenza artificiale | MANZO AI",
+  "desc":"Impara a usare l’intelligenza artificiale con lezioni gratuite, esercizi e laboratori: prompt, verifica delle risposte e skill. Parti da zero, senza account.",
   "eyebrow":"MANZO AI / ACADEMY APERTA",
   "h1":"Impara a usare l’IA, un passo alla volta",
   "lead":"Nella prima lezione distingui IA, chatbot e automazione. Con un breve esercizio inizi a riconoscere quando verificare un risultato.",
@@ -89,8 +89,8 @@ PAGES={
   "note":"Risorse formative aperte · Senza attestati inventati",
  },
  "en":{
-  "title":"Learn to use AI, one step at a time | MANZO AI",
-  "desc":"Learn to use AI with a clear method: ask better questions, verify evidence and make informed decisions through MANZO AI learning paths.",
+  "title":"Learn artificial intelligence: free AI lessons | MANZO AI",
+  "desc":"Learn AI with free lessons, exercises and practical labs on prompts, source checking and reusable skills. Start with the basics, without an account.",
   "eyebrow":"MANZO AI / OPEN ACADEMY",
   "h1":"Learn to use AI, one step at a time",
   "lead":"In your first lesson, distinguish AI, chatbots and automation. A short exercise helps you recognise when a result needs checking.",
@@ -138,8 +138,8 @@ PAGES={
   "note":"Open learning resources · No unearned certificates",
  },
  "es":{
-  "title":"Aprende a usar la IA, paso a paso | MANZO AI",
-  "desc":"Aprende a usar la IA con método: formula mejores preguntas, comprueba las respuestas y decide con criterio mediante los itinerarios de MANZO AI.",
+  "title":"Aprende inteligencia artificial gratis | MANZO AI",
+  "desc":"Aprende inteligencia artificial con lecciones gratuitas, ejercicios y talleres de prompts, verificación y skills. Empieza desde cero, sin cuenta.",
   "eyebrow":"MANZO AI / ACADEMIA ABIERTA",
   "h1":"Aprende a usar la IA, paso a paso",
   "lead":"En tu primera lección distinguirás IA, chatbots y automatización. Un breve ejercicio te ayuda a reconocer cuándo comprobar un resultado.",

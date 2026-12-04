@@ -39,7 +39,7 @@ def test_page(page,loc,width):
  assert trial.locator('p').first.inner_text()==_home.ENTRY[loc]['feedback']
  assert trial.locator('p').first.is_visible()
  trial.locator('summary').press('Enter')
- assert TITLE[loc] in page.title(),(loc,"SEO page title not synchronized")
+ assert page.title()==_home.PAGES[loc]["title"],(loc,"SEO page title not synchronized")
  assert page.locator(".ma-v2-hero h1").evaluate("""el=>{
    const cs=getComputedStyle(el),size=parseFloat(cs.fontSize),
    tracking=parseFloat(cs.letterSpacing),leading=parseFloat(cs.lineHeight);

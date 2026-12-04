@@ -91,7 +91,7 @@ def lesson_page(i,m,course,text):
     html=html.replace("né pubblicazione web","e pubblicato come materiale aperto")
     title=m["title"].rstrip(".")
     url=BASE+ROUTE+"/modulo-%02d/"%i
-    desc="AI Teaching Lab: teoria documentata, metodo MANZO AI, laboratori autentici, verifiche, fonti e guida per il docente."
+    desc="AI Teaching Lab: "+title+". "+m["outcomes"][0]+". Teoria, laboratori e verifica per docenti, con accesso aperto."
     siblings="".join(f'<a href="{BASE}{ROUTE}/modulo-{j:02d}/" '+('aria-current="page"' if i==j else '')+'>'+f"{j:02d} · "+e(course["modules"][j-1]["title"])+'</a>' for j in range(1,6))
     next_url=(BASE+ROUTE+"/modulo-%02d/"%(i+1)) if i<5 else BASE+ROUTE+"/"
     next_label="Modulo successivo" if i<5 else "Torna al percorso"

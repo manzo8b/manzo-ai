@@ -26,6 +26,8 @@ on:
       - 'theme/fix-learning-anchors.py'
       - 'theme/site-integrity-audit.py'
       - 'theme/seo-final-polish.py'
+      - 'theme/finalize-search-index.py'
+      - 'theme/tests/test_search_discovery.py'
       - 'theme/academy-journeys-browser-smoke.py'
       - 'theme/home-showcase-browser-smoke.py'
       - 'theme/design-motion.js'
@@ -221,6 +223,10 @@ jobs:
           python3 theme/project-context-browser-smoke.py
           python3 theme/numbers-charts-browser-smoke.py
           python3 theme/foundation-format-browser-smoke.py
+          python3 -m unittest discover -s theme/tests -p 'test_search_discovery.py' -v
+          python3 theme/finalize-search-index.py --site _site
+          python3 theme/finalize-search-index.py --site _site --verify-only
+          python3 theme/site-integrity-audit.py --site _site
       - name: Upload screenshot evidence for the design review
         if: always()
         uses: actions/upload-artifact@v4

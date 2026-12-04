@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+"""Final search discovery gate, after Home, Academy and private-page publishers.
+
+Keep the authoritative sitemap.xml and all course/visual content intact. Publish
+language sitemaps from canonical, indexable pages only; never invent lastmod.
+"""
+from __future__ import annotations
+import argparse
+from collections import Counter, deque
+from html import escape, unescape
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import re
+from urllib.parse import urljoin, urlsplit
+import xml.etree.ElementTree as ET
+
+BASE='https://manzo8b.github.io/manzo-ai/'
+NS='http://www.sitemaps.org/schemas/sitemap/0.9'
+XHTML='http://www.w3.org/1999/xhtml'
+ET.register_namespace('',NS);ET.register_namespace('xhtml',XHTML)
+MAPS={'it':('mappa-del-sito','Mappa del sito'),'en':('site-map','Site map'),'es':('mapa-del-sitio','Mapa del sitio')}
+ABOUT={'it':'chi-siamo','en':'about','es':'quienes-somos'}
+
+class Page(HTMLParser):
+    def __init__(self,html):
+        super().__init__();self.links=[];self.anchors=[];self.metas=[];self.feed(html)
+    def handle_starttag(self,tag,attributes):
+        attrs=dict(attributes)
+        if tag=='link':self.links.append(attrs)
+        elif tag=='a' and attrs.get('href'):self.anchors.append(attrs['href'])
+        elif tag=='meta':self.metas.append(attrs)
+    @property
+    def noindex(self):
+        return any('noindex' in m.get('content','').lower() for m in self.metas if m.get('name','').lower() in ('robots','googlebot'))
+    @property
+    def alternates(self):return {l['hreflang']:l.get('href','') for l in self.links if l.get('rel')=='alternate' and 'hreflang' in l}
+
+def canonical(path,site):
+    rel=path.parent.relative_to(site).as_posix()
+    return BASE+('' if rel=='.' else rel+'/')
+
+def enhance(html,rel):
+    if Page(html).noindex:return html
+    if rel=='index.html':
+        title='MANZO AI Academy | Free artificial intelligence courses'
+        desc='Free AI lessons and practical labs in Italian, English and Spanish. Learn prompts, source checking and reusable skills. Choose a language to begin.'
+        html=re.sub(r'<title\b[^>]*>.*?</title>', '<title>'+escape(title)+'</title>',html,count=1,flags=re.S|re.I)
+        for attr,key,value in [('name','description',desc),('property','og:title',title),('property','og:description',desc),('name','twitter:title',title),('name','twitter:description',desc),('property','og:locale','en_US')]:
+            pattern=r'<meta\b(?=[^>]*'+attr+r'=["\']'+key+r'["\'])[^>]*>'
+            html=re.sub(pattern,'<meta '+attr+'="'+key+'" content="'+escape(value,quote=True)+'">',html,flags=re.I)
+        if 'data-ma-search-identity=' not in html:
+            data={'@context':'https://schema.org','@graph':[
+                {'@type':'EducationalOrganization','@id':BASE+'#organization','name':'MANZO AI','url':BASE},
+                {'@type':'WebSite','@id':BASE+'#website','name':'MANZO AI','alternateName':'MANZO AI Academy','url':BASE,'inLanguage':['it','en','es'],'publisher':{'@id':BASE+'#organization'}}]}
+            html=html.replace('</head>','<script type="application/ld+json" data-ma-search-identity="1">'+json.dumps(data,ensure_ascii=False).replace('<','\\u003c')+'</script></head>',1)
+    locale=rel.split('/')[0]
+    if locale in MAPS:
+        segment,label=MAPS[locale]
+        # Link the human-readable map from the existing footer. Its three pages
+        # were orphaned when the legacy Home main was replaced in final assembly.
+        footer=re.search(r'<footer\b[^>]*class="site-footer"[^>]*>.*?</footer>',html,re.S)
+        if footer and 'data-ma-search-map=' not in footer.group():
+            link=' · <a data-ma-search-map="1" href="/manzo-ai/'+locale+'/'+segment+'/">'+label+'</a>'
+            html=html[:footer.end()-9]+link+html[footer.end()-9:]
+        if rel==locale+'/'+ABOUT[locale]+'/index.html':
+            tags=''.join('<link rel="alternate" hreflang="'+lang+'" href="'+BASE+lang+'/'+route+'/">' for lang,route in ABOUT.items())
+            if not Page(html).alternates:html=html.replace('</head>',tags+'</head>',1)
+    return html
+
+def xml_bytes(root):
+    ET.indent(root,space='  ')
+    return ET.tostring(root,encoding='utf-8',xml_declaration=True)+b'\n'
+
+def inventory(site):
+    result={}
+    for path in sorted(site.rglob('index.html')):
+        obj=Page(path.read_text(encoding='utf8'))
+        if obj.noindex:continue
+        url=canonical(path,site)
+        declared=[l.get('href') for l in obj.links if l.get('rel')=='canonical']
+        if declared!=[url]:raise RuntimeError('Invalid canonical: '+str(path))
+        result[url]=obj
+    return result
+
+def sitemap_files(pages):
+    files={};index=ET.Element('{'+NS+'}sitemapindex')
+    for locale in ('common','it','en','es'):
+        root=ET.Element('{'+NS+'}urlset')
+        for url,page in pages.items():
+            group='common' if url==BASE else url[len(BASE):].split('/')[0]
+            if group!=locale:continue
+            node=ET.SubElement(root,'{'+NS+'}url');ET.SubElement(node,'{'+NS+'}loc').text=url
+            for lang,target in sorted(page.alternates.items()):
+                if target not in pages:raise RuntimeError('Alternate is missing or noindex: '+target)
+                if pages[target].alternates.get(url[len(BASE):].split('/')[0] if url!=BASE else 'x-default')!=url:
+                    raise RuntimeError('Alternate is not reciprocal: '+url+' -> '+target)
+                ET.SubElement(node,'{'+XHTML+'}link',{'rel':'alternate','hreflang':lang,'href':target})
+        name='sitemap-'+locale+'.xml';files[name]=xml_bytes(root)
+        ET.SubElement(ET.SubElement(index,'{'+NS+'}sitemap'),'{'+NS+'}loc').text=BASE+name
+    files['sitemap-index.xml']=xml_bytes(index)
+    return files
+
+def run(site,verify=False):
+    for path in sorted(site.rglob('index.html')):
+        original=path.read_text(encoding='utf8');updated=enhance(original,path.relative_to(site).as_posix())
+        if original!=updated:
+            if verify:raise RuntimeError('Final search enhancement missing: '+str(path))
+            path.write_text(updated,encoding='utf8')
+    pages=inventory(site)
+    descriptions=Counter(next((m.get('content','') for m in page.metas if m.get('name')=='description'),'') for page in pages.values())
+    if '' in descriptions or any(count>1 for count in descriptions.values()):raise RuntimeError('Missing or duplicated public search description')
+    expected=[e.text for e in ET.parse(site/'sitemap.xml').findall('.//{'+NS+'}loc')]
+    if Counter(expected)!=Counter(pages.keys()):raise RuntimeError('Authoritative sitemap and indexable pages differ')
+    seen=set();queue=deque([BASE])
+    while queue:
+        url=queue.popleft()
+        if url in seen or url not in pages:continue
+        seen.add(url)
+        queue.extend(urlsplit(urljoin(url,href))._replace(query='',fragment='').geturl() for href in pages[url].anchors)
+    if seen!=set(pages):raise RuntimeError('Orphan public pages: '+str(sorted(set(pages)-seen)))
+    for name,data in sitemap_files(pages).items():
+        path=site/name
+        if verify:
+            if not path.is_file() or path.read_bytes()!=data:raise RuntimeError('Missing/stale language sitemap: '+name)
+        else:path.write_bytes(data)
+    print(f'PASS final search discovery: {len(pages)} canonical/indexable/reachable pages; 4 language sitemaps; reciprocal real translations; no private URLs or invented dates; verify={verify}')
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser();parser.add_argument('--site',type=Path,required=True);parser.add_argument('--verify-only',action='store_true')
+    args=parser.parse_args();run(args.site,args.verify_only)
