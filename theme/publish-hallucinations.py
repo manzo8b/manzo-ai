@@ -84,8 +84,8 @@ def source_marks(ids):
 def build(locale, content):
     h = content['head']
     route = BASE + ROUTES[locale] + '/'
-    canonical = 'https://manzo8b.github.io' + route
-    alternates = ''.join(f'<link rel="alternate" hreflang="{lang}" href="https://manzo8b.github.io{BASE}{ROUTES[lang]}/">'
+    canonical = 'https://marcelojfc.github.io' + route
+    alternates = ''.join(f'<link rel="alternate" hreflang="{lang}" href="https://marcelojfc.github.io{BASE}{ROUTES[lang]}/">'
                          for lang in ROUTES)
     langlinks = ''.join(f'<a href="{BASE}{ROUTES[lang]}/" hreflang="{lang}" lang="{lang}"'
                         + (' aria-current="page"' if lang == locale else '') + f'>{lang.upper()}</a>'
@@ -109,7 +109,7 @@ def build(locale, content):
     <meta property="og:type" content="website"><meta property="og:title" content="{e(h['title1']+' '+h['title2'])}">
     <meta property="og:description" content="{e(h['desc'])}"><meta property="og:url" content="{e(canonical)}">
     <link rel="canonical" href="{e(canonical)}">{alternates}
-    <link rel="alternate" hreflang="x-default" href="https://manzo8b.github.io{BASE}{ROUTES['it']}/">
+    <link rel="alternate" hreflang="x-default" href="https://marcelojfc.github.io{BASE}{ROUTES['it']}/">
     <link rel="stylesheet" href="{BASE}assets/learning/hallucinations/course.css">
     <script src="{BASE}assets/learning/hallucinations/course.js" defer></script>
     <script type="application/ld+json">{jscript(schema)}</script></head><body class="hx-page" data-hx-course="1">

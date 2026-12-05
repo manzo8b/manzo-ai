@@ -54,9 +54,9 @@ def graphic():
 
 def html_page(loc,d):
  route=f'{BASE}{ROUTES[loc]}/'
- canonical='https://manzo8b.github.io'+route
+ canonical='https://marcelojfc.github.io'+route
  langs=''.join(f'<a href="{BASE}{ROUTES[l]}/" hreflang="{l}" lang="{l}"'+(' aria-current="page"' if l==loc else '')+f'>{l.upper()}</a>' for l in LOCALES)
- alternates=''.join(f'<link rel="alternate" hreflang="{l}" href="https://manzo8b.github.io{BASE}{ROUTES[l]}/">' for l in LOCALES)
+ alternates=''.join(f'<link rel="alternate" hreflang="{l}" href="https://marcelojfc.github.io{BASE}{ROUTES[l]}/">' for l in LOCALES)
  nav=''.join(f'<a href="#{tag}">{e(label)}</a>' for tag,label in zip(('studio','verify','learning'),d['nav']))
  parts=[f'''<!doctype html><html lang="{loc}" data-product-preview="1"><head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -64,7 +64,7 @@ def html_page(loc,d):
  <meta name="description" content="{e(d['lead'])}">
  <meta name="robots" content="noindex,follow">
  <meta name="theme-color" content="#ffffff"><link rel="canonical" href="{e(canonical)}">{alternates}
- <link rel="alternate" hreflang="x-default" href="https://manzo8b.github.io{BASE}{ROUTES['it']}/">
+ <link rel="alternate" hreflang="x-default" href="https://marcelojfc.github.io{BASE}{ROUTES['it']}/">
  <link rel="stylesheet" href="{BASE}assets/product/preview.css">
  <script src="{BASE}assets/product/preview.js" defer></script></head>
  <body><a class="skip" href="#main">Skip to content / Vai al contenuto</a>

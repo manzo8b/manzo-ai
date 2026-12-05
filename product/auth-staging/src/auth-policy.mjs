@@ -7,7 +7,7 @@ export const AUTH_ROUTES=Object.freeze({
   en:"/manzo-ai/en/product/learning-b2b/sign-in/",
   es:"/manzo-ai/es/producto/learning-b2b/acceso/"
 });
-export const ORIGIN="https://manzo8b.github.io";
+export const ORIGIN="https://marcelojfc.github.io";
 export const MIN_PASSWORD_LENGTH=12;
 const EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]+$/u;
 

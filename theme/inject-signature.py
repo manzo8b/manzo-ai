@@ -8,7 +8,7 @@ import re
 import hashlib
 import shutil
 
-URL = "https://manzo8b.github.io/manzo-ai/"
+URL = "https://marcelojfc.github.io/manzo-ai/"
 SIGNATURES = {
     "it": "Un progetto dell'ecosistema MANZO AI",
     "es": "Un proyecto del ecosistema MANZO AI",

@@ -15,7 +15,7 @@ import re
 from urllib.parse import urlparse
 import xml.etree.ElementTree as ET
 
-BASE = "https://manzo8b.github.io/manzo-ai/"
+BASE = "https://marcelojfc.github.io/manzo-ai/"
 SITEMAP_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 META = re.compile(r"<meta\b[^>]*>", re.I | re.S)
 ATTR = re.compile(r'([:\w-]+)\s*=\s*(["\'])(.*?)\2', re.I | re.S)

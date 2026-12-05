@@ -105,8 +105,8 @@ footer{{border-top:1px solid #d2dfef;padding:22px 0;font-size:.83rem;color:#4454
 <div class="actions">
 <a href="{BASE}{lang}/">{e(c["back"])}</a>
 <a href="{learning}">{e(c["learn"])}</a>
-<a href="https://manzo8b.github.io/marcelus/it/">{e(c["portfolio"])}</a>
-<a href="https://github.com/manzo8b/manzo-ai">{e(c["github"])}</a>
+<a href="https://marcelojfc.github.io/portfolio/it/">{e(c["portfolio"])}</a>
+<a href="https://github.com/marcelojfc/manzo-ai">{e(c["github"])}</a>
 </div>
 </main><footer><div class="wrap">MANZO AI · {e(c["owner"])}: {AUTHOR} · Progetto indipendente</div></footer>
 </body></html>'''

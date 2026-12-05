@@ -78,8 +78,8 @@ def cards(items, class_name="sw-cards"):
 
 def build_page(locale, t, revision):
     parent = BASE + ROUTES[locale] + "/"
-    canonical = "https://manzo8b.github.io" + BASE + route(locale) + "/"
-    alternates = "".join(f'<link rel="alternate" hreflang="{lang}" href="https://manzo8b.github.io{BASE}{route(lang)}/">' for lang in SLUGS)
+    canonical = "https://marcelojfc.github.io" + BASE + route(locale) + "/"
+    alternates = "".join(f'<link rel="alternate" hreflang="{lang}" href="https://marcelojfc.github.io{BASE}{route(lang)}/">' for lang in SLUGS)
     languages = "".join(f'<a href="{BASE}{route(lang)}/" lang="{lang}" hreflang="{lang}"' + (' aria-current="page"' if lang == locale else "") + f'>{lang.upper()}</a>' for lang in SLUGS)
     anchors = ("method", "anatomy", "workshop", "tests")
     nav = "".join(f'<a href="#{anchor}">{e(label)}</a>' for anchor, label in zip(anchors, t["nav"]))
@@ -95,13 +95,13 @@ def build_page(locale, t, revision):
     tests = "".join(f'<tr><th scope="row">{e(name)}</th><td>{e(probe)}</td><td>{e(result)}</td></tr>' for name, probe, result in t["tests"])
     sources = "".join(f'<li><a href="{e(url)}">{e(label)}</a></li>' for url, label in zip(SOURCES, t["sourceLabels"]))
     config = json.dumps({key: t[key] for key in ("defaults", "headings", "valid", "invalidName", "invalidDescription", "required", "copied", "copyFailed", "downloaded", "resetDone", "converterCopied")}, ensure_ascii=False).replace("<", "\\u003c")
-    schema = json.dumps({"@context": "https://schema.org", "@type": "LearningResource", "name": t["title"], "description": t["description"], "inLanguage": locale, "url": canonical, "learningResourceType": "Workshop", "isAccessibleForFree": True, "isPartOf": {"@type": "Course", "name": "Prompt vs Skill", "url": "https://manzo8b.github.io" + parent}, "publisher": {"@type": "Organization", "name": "MANZO AI"}}, ensure_ascii=False).replace("<", "\\u003c")
+    schema = json.dumps({"@context": "https://schema.org", "@type": "LearningResource", "name": t["title"], "description": t["description"], "inLanguage": locale, "url": canonical, "learningResourceType": "Workshop", "isAccessibleForFree": True, "isPartOf": {"@type": "Course", "name": "Prompt vs Skill", "url": "https://marcelojfc.github.io" + parent}, "publisher": {"@type": "Organization", "name": "MANZO AI"}}, ensure_ascii=False).replace("<", "\\u003c")
     initial = e(skill_text(t))
     return f'''<!doctype html>
 <html lang="{locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(t["title"])} · {e(t["nav"][2])} | MANZO AI</title><meta name="description" content="{e(t["description"])}">
 <meta name="theme-color" content="#f6f8fc"><link rel="canonical" href="{canonical}">
-{alternates}<link rel="alternate" hreflang="x-default" href="https://manzo8b.github.io{BASE}{route("it")}/">
+{alternates}<link rel="alternate" hreflang="x-default" href="https://marcelojfc.github.io{BASE}{route("it")}/">
 <meta property="og:type" content="article"><meta property="og:title" content="{e(t["title"])} | MANZO AI"><meta property="og:description" content="{e(t["description"])}"><meta property="og:url" content="{canonical}">
 <link rel="stylesheet" href="{BASE}assets/skill-workshop.css?v={revision}"><script src="{BASE}assets/skill-workshop.js?v={revision}" defer></script>
 <script type="application/ld+json">{schema}</script></head>

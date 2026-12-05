@@ -15,7 +15,7 @@ import re
 from urllib.parse import urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
-BASE='https://manzo8b.github.io/manzo-ai/'
+BASE='https://marcelojfc.github.io/manzo-ai/'
 NS='http://www.sitemaps.org/schemas/sitemap/0.9'
 XHTML='http://www.w3.org/1999/xhtml'
 ET.register_namespace('',NS);ET.register_namespace('xhtml',XHTML)

@@ -8,8 +8,8 @@ from audit_release import scan, internal_reference
 def html(locale="it", robots="index,follow", links=""):
     return f"""<!doctype html><html lang="{locale}"><head>
 <title>Test page</title><meta name="robots" content="{robots}">
-<link rel="canonical" href="https://manzo8b.github.io/manzo-ai/it/">
-<link rel="alternate" hreflang="en" href="https://manzo8b.github.io/manzo-ai/en/">
+<link rel="canonical" href="https://marcelojfc.github.io/manzo-ai/it/">
+<link rel="alternate" hreflang="en" href="https://marcelojfc.github.io/manzo-ai/en/">
 </head><body><main><h1>Test</h1>{links}</main></body></html>"""
 
 

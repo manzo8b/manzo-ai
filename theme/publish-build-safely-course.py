@@ -158,10 +158,10 @@ def make_page(site,locale,cfg):
         content.append(f'''<section class="ps-reading" id="{tag}"><details {"open" if i==1 else ""}><summary>
 <span class="ps-reading-index">{e(cfg["reading"])} <em>{i} / 6</em></span><span class="ps-reading-title">{e(heading)}</span><span class="ps-reading-toggle" aria-hidden="true">+</span></summary>
 <div class="ps-reading-copy">{html}<label class="ps-completion"><input type="checkbox" class="ps-read-check"> {e(cfg["completed"])}</label><a href="#safe-readings" class="ps-back">{e(cfg["back"])} ↑</a></div></details></section>''')
-    canonical="https://manzo8b.github.io/manzo-ai/"+ROUTES[locale]+"/"
+    canonical="https://marcelojfc.github.io/manzo-ai/"+ROUTES[locale]+"/"
     schema={"@context":"https://schema.org","@type":"Course","name":cfg["title"]+" — "+cfg["subtitle"],"description":cfg["lead"],"inLanguage":locale,"isAccessibleForFree":True,"url":canonical,"provider":{"@type":"Organization","name":"MANZO AI"},"datePublished":"2026-11-20","citation":SOURCE_URLS}
-    alternates=''.join(f'<link rel="alternate" hreflang="{code}" href="https://manzo8b.github.io/manzo-ai/{route}/">' for code,route in ROUTES.items())
-    alternates+='<link rel="alternate" hreflang="x-default" href="https://manzo8b.github.io/manzo-ai/'+ROUTES["it"]+'/">'
+    alternates=''.join(f'<link rel="alternate" hreflang="{code}" href="https://marcelojfc.github.io/manzo-ai/{route}/">' for code,route in ROUTES.items())
+    alternates+='<link rel="alternate" hreflang="x-default" href="https://marcelojfc.github.io/manzo-ai/'+ROUTES["it"]+'/">'
     language_nav=''.join('<a href="'+BASE+route+'/" hreflang="'+code+'" lang="'+code+'" '+('aria-current="page"' if code==locale else '')+'>'+code.upper()+'</a>' for code,route in ROUTES.items())
     flow=''.join(f'<li><strong>{e(name)}</strong><span>{e(description)}</span></li>' for name,description in cfg["flow"])
     lights=''.join(f'<article><strong>{e(title)}</strong><p>{e(description)}</p><small>{e(action)}</small></article>' for title,description,action in cfg["lights"])

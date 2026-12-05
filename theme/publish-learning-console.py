@@ -47,7 +47,7 @@ def render(locale,copy):
    +f'>{l.upper()}</a>' for l in ROUTES
  )
  alternate=''.join(
-   f'<link rel="alternate" hreflang="{l}" href="https://manzo8b.github.io{BASE}{path}/">'
+   f'<link rel="alternate" hreflang="{l}" href="https://marcelojfc.github.io{BASE}{path}/">'
    for l,path in ROUTES.items()
  )
  out=[f'''<!doctype html><html lang="{locale}" data-learning-console="v1"><head>
@@ -55,8 +55,8 @@ def render(locale,copy):
  <title>MANZO AI Learning B2B | {e(copy['title'])}</title>
  <meta name="description" content="{e(copy['subtitle'])}">
  <meta name="robots" content="noindex,follow"><meta name="theme-color" content="#ffffff">
- <link rel="canonical" href="https://manzo8b.github.io{url}">
- {alternate}<link rel="alternate" hreflang="x-default" href="https://manzo8b.github.io{BASE}{ROUTES['it']}/">
+ <link rel="canonical" href="https://marcelojfc.github.io{url}">
+ {alternate}<link rel="alternate" hreflang="x-default" href="https://marcelojfc.github.io{BASE}{ROUTES['it']}/">
  <link rel="stylesheet" href="{BASE}assets/product/learning-console.css">
  <script src="{BASE}assets/product/learning-console.js" defer></script></head>
  <body><a class="skip" href="#lc-main">Skip to content / Vai al contenuto</a>

@@ -37,7 +37,7 @@ MAIN_MARK="data-ma-final-course"
 
 def e(v):return escape(str(v),quote=True)
 def canonical(course,locale):
-    return "https://manzo8b.github.io/manzo-ai/"+COURSES[course]["routes"][locale]+"/"
+    return "https://marcelojfc.github.io/manzo-ai/"+COURSES[course]["routes"][locale]+"/"
 def ucourse(course,locale):
     return BASE+COURSES[course]["routes"][locale]+"/"
 

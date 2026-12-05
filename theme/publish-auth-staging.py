@@ -16,7 +16,7 @@ import shutil
 ROOT=Path(__file__).resolve().parent.parent
 SOURCE=ROOT/'product'/'auth-staging'
 BASE='/manzo-ai/'
-ORIGIN='https://manzo8b.github.io'
+ORIGIN='https://marcelojfc.github.io'
 ROUTES={
  'it':'it/prodotto/learning-b2b/accesso',
  'en':'en/product/learning-b2b/sign-in',

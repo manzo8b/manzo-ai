@@ -30,7 +30,7 @@ HOMES=["it","en","es"]
 def e(text):return escape(str(text),quote=True)
 
 def url(loc):
-    return "https://manzo8b.github.io/manzo-ai/"+ROUTES[loc]+"/"
+    return "https://marcelojfc.github.io/manzo-ai/"+ROUTES[loc]+"/"
 
 def read(loc):
     source=CONTENT/(loc+".md")

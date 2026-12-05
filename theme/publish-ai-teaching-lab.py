@@ -66,7 +66,7 @@ def accessible_studio(html,tool):
 def seo(title,desc,kind,url):
     ld={"@context":"https://schema.org","@type":kind,"name":title,
         "description":desc,"inLanguage":"it",
-        "url":"https://manzo8b.github.io"+url,
+        "url":"https://marcelojfc.github.io"+url,
         "provider":{"@type":"Organization","name":"MANZO AI"}}
     if kind=="Course":
         ld["timeRequired"]="PT20H"
@@ -394,7 +394,7 @@ def publish(site,verify=False):
         launch_html=launch_html.replace(marker,seo(
             "Mission Studio | AI Teaching Lab | MANZO AI",
             "Micro-app formativa per docenti: progetta un brief didattico, seleziona risorse e verifica obiettivi prima di usare l'IA.",
-            "LearningResource",BASE+ROUTE+"/inizia/")+'<link rel="canonical" href="https://manzo8b.github.io'+BASE+ROUTE+'/inizia/">',1)
+            "LearningResource",BASE+ROUTE+"/inizia/")+'<link rel="canonical" href="https://marcelojfc.github.io'+BASE+ROUTE+'/inizia/">',1)
         launch_dest=target/"inizia"/"index.html"
         launch_dest.parent.mkdir(parents=True,exist_ok=True)
         launch_dest.write_text(launch_html,encoding="utf-8")

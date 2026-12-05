@@ -38,7 +38,7 @@
       ["Editor video / storyboard","Montaggio e sottotitoli di materiali propri: la sceneggiatura deve precedere gli effetti.","https://www.canva.com/help/generate-with-dreamlab/"]],
     interactive:[
       ["H5P Branching Scenario","Attività con percorsi e feedback progettati dall'insegnante: non è automaticamente un tutor IA.","https://h5p.org/branching-scenario"],
-      ["Kit HTML locale di MANZO AI","Tre slide, script e verifica a regole esportabili anche senza un account.","https://manzo8b.github.io/manzo-ai/it/formazione/ia-per-la-didattica/"]]
+      ["Kit HTML locale di MANZO AI","Tre slide, script e verifica a regole esportabili anche senza un account.","https://marcelojfc.github.io/manzo-ai/it/formazione/ia-per-la-didattica/"]]
   };
   function msg(message,ok){const area=$("studio-status");area.textContent=message;area.style.color=ok?"#087b5e":"#a14b25"}
   function switchPhase(index,scrollToPanel=false){

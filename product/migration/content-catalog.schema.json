@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/manzo8b/manzo-ai/blob/main/product/migration/content-catalog.schema.json",
+  "$id": "https://github.com/marcelojfc/manzo-ai/blob/main/product/migration/content-catalog.schema.json",
   "title": "MANZO AI public editorial content catalog — M2",
   "description": "Metadata-only contract. Not a database migration, private quiz bank, or certificate of completed course.",
   "type": "object",

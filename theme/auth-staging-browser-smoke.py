@@ -51,7 +51,7 @@ with sync_playwright() as pw:
    assert cfg["enabled"] is False
    assert cfg["authMode"]=="invite-only"
    assert cfg["requireEmailVerification"] is True
-   assert cfg["callback"].startswith("https://manzo8b.github.io/manzo-ai/")
+   assert cfg["callback"].startswith("https://marcelojfc.github.io/manzo-ai/")
    assert cfg["publishableKey"].startswith("sb_publishable_")
    assert cfg["projectRef"]=="bjydnaejpxwubmxpnpnv"
    for h in page.locator("h1,h2,h3,h4,h5,h6").all():

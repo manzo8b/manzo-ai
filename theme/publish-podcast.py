@@ -8,7 +8,7 @@ import shutil
 import xml.etree.ElementTree as ET
 
 ROUTE = "/manzo-ai/it/podcast/episodio-00/"
-PUBLIC = "https://manzo8b.github.io" + ROUTE
+PUBLIC = "https://marcelojfc.github.io" + ROUTE
 MEDIA_ROUTE = "/manzo-ai/assets/podcast/ep00/"
 VIDEO_NAME = "manzo-ai-ep00.mp4"
 AUDIO_DURATION = "PT3M21S"
@@ -67,7 +67,7 @@ def render_page(has_video: bool) -> str:
     </video>
     <p class="download"><a href="{MEDIA_ROUTE}{VIDEO_NAME}" download>Scarica il video MP4</a> · <a href="{MEDIA_ROUTE}ep00-it.srt" download>Scarica i sottotitoli SRT</a></p>''' if has_video else '''
     <div class="pending" role="status"><strong>Scheda dell'episodio pubblicata</strong><p>Il file MP4 definitivo non è ancora disponibile sul sito. La riproduzione sarà attivata quando il master corretto sarà caricato nel repository ufficiale.</p></div>''')
-    ldjson = (f'''<script type="application/ld+json">{{"@context":"https://schema.org","@type":"VideoObject","name":"MANZO AI — Episodio 00: L'intelligenza artificiale serve davvero?","description":"Podcast educativo italiano sull'intelligenza artificiale, i prompt e il giudizio umano.","duration":"{AUDIO_DURATION}","inLanguage":"it-IT","uploadDate":"2026-11-05","thumbnailUrl":"https://manzo8b.github.io{MEDIA_ROUTE}copertina.svg","contentUrl":"https://manzo8b.github.io{MEDIA_ROUTE}{VIDEO_NAME}"}}</script>''' if has_video else "")
+    ldjson = (f'''<script type="application/ld+json">{{"@context":"https://schema.org","@type":"VideoObject","name":"MANZO AI — Episodio 00: L'intelligenza artificiale serve davvero?","description":"Podcast educativo italiano sull'intelligenza artificiale, i prompt e il giudizio umano.","duration":"{AUDIO_DURATION}","inLanguage":"it-IT","uploadDate":"2026-11-05","thumbnailUrl":"https://marcelojfc.github.io{MEDIA_ROUTE}copertina.svg","contentUrl":"https://marcelojfc.github.io{MEDIA_ROUTE}{VIDEO_NAME}"}}</script>''' if has_video else "")
     return f'''<!doctype html>
 <html lang="it"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -76,7 +76,7 @@ def render_page(has_video: bool) -> str:
 <link rel="canonical" href="{PUBLIC}"><meta property="og:type" content="article">
 <meta property="og:title" content="MANZO AI · Episodio 00 — L'intelligenza artificiale serve davvero?">
 <meta property="og:description" content="3 minuti e 21 secondi per cominciare a capire l'IA con curiosità e spirito critico.">
-<meta property="og:image" content="https://manzo8b.github.io{MEDIA_ROUTE}copertina.svg">
+<meta property="og:image" content="https://marcelojfc.github.io{MEDIA_ROUTE}copertina.svg">
 <meta property="og:url" content="{PUBLIC}">
 <meta name="theme-color" content="#11161c">
 <link rel="stylesheet" href="/manzo-ai/style.css">

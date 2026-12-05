@@ -161,7 +161,7 @@ def build_catalog(root: Path = REPO) -> dict:
     return {
         "schema_version": "1.0",
         "scope": "editorial_public_metadata_only",
-        "source_of_truth": "manzo8b/manzo-ai:editorial/",
+        "source_of_truth": "marcelojfc/manzo-ai:editorial/",
         "database_target": "not_imported_pending_tenant_and_public_catalog_design",
         "content_policy": {
             "quiz_answers_exported": False,

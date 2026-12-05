@@ -34,7 +34,7 @@ def patch_card(root: Path, rel: str, entry):
 def patch_sitemap(root: Path):
     f=root/'sitemap.xml'
     text=f.read_text(encoding='utf-8')
-    url='https://manzo8b.github.io'+ROUTE
+    url='https://marcelojfc.github.io'+ROUTE
     if url in text:
         return
     m=re.search(r'</urlset\s*>',text,re.I)

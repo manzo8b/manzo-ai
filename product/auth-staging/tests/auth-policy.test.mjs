@@ -15,7 +15,7 @@ test("all redirect paths have fixed, distinct locale routes",()=>{
  assert.equal(new Set(Object.values(AUTH_ROUTES)).size,3);
  for(const locale of Object.keys(AUTH_ROUTES)){
   assert.equal(exactCallback(locale),ORIGIN+AUTH_ROUTES[locale]);
-  assert.ok(exactCallback(locale).startsWith("https://manzo8b.github.io/manzo-ai/"));
+  assert.ok(exactCallback(locale).startsWith("https://marcelojfc.github.io/manzo-ai/"));
   assert.throws(()=>exactCallback(locale,"https://evil.test"),/invalid_origin/);
  }
  assert.throws(()=>exactCallback("fr"),/invalid_locale/);

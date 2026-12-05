@@ -26,7 +26,7 @@ CSS_NAME="legacy-learning-i18n.css"
 JS_NAME="legacy-learning-i18n.js"
 REGIONS=("en","es")
 KIND_LIST=("reliability","centroni")
-COURSE_ROOT="https://manzo8b.github.io/manzo-ai/"
+COURSE_ROOT="https://marcelojfc.github.io/manzo-ai/"
 
 def e(x):return escape(str(x),quote=True)
 def url(kind,locale):return BASE+COURSES[kind]["routes"][locale]+"/"

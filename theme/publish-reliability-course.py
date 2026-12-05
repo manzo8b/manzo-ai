@@ -213,7 +213,7 @@ def build_page(site:Path):
         rendered=markdown.markdown(body,extensions=["tables","fenced_code","sane_lists"])
         entries.append(f'''<section class="ps-reading" id="{slug}"><details {"open" if i==1 else ""}><summary><span class="ps-reading-index">Lettura di approfondimento <em>{i} di 6</em></span><span class="ps-reading-title">{esc(title)}</span><span class="ps-reading-toggle" aria-hidden="true">+</span></summary>
 <div class="ps-reading-copy">{rendered}<label class="ps-completion"><input type="checkbox" class="ps-read-check"> Ho letto e riflettuto sul testo</label><a href="#mr-letture" class="ps-back">Torna all'indice ↑</a></div></details></section>''')
-    canonical="https://manzo8b.github.io/manzo-ai/"+SLUG+"/"
+    canonical="https://marcelojfc.github.io/manzo-ai/"+SLUG+"/"
     schema={"@context":"https://schema.org","@type":"Course","name":"Modelli mentali e affidabilità dell'AI: oltre il prompt e la media","description":"Corso gratuito su modelli mentali dell'IA, errori plausibili, affidabilità e valutazione dei sistemi, con laboratorio di stress-test e fonti scientifiche.","provider":{"@type":"Organization","name":"MANZO AI"},"inLanguage":"it","url":canonical,"isAccessibleForFree":True,"datePublished":"2026-11-19","citation":SOURCES}
     safe_json=json.dumps(schema,ensure_ascii=False).replace("<","\\u003c")
     quiz_json=json.dumps(QUIZ,ensure_ascii=False).replace("<","\\u003c")

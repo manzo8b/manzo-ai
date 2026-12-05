@@ -31,6 +31,10 @@ def rewrite(site: Path, old_owner: str, new_owner: str) -> tuple[int, int]:
         (f"https://github.com/{old_owner}", f"https://github.com/{new_owner}"),
         (f"http://github.com/{old_owner}", f"https://github.com/{new_owner}"),
     ]
+    replacements += [
+        (f"https://{new_owner}.github.io/marcelus/", f"https://{new_owner}.github.io/portfolio/"),
+        (f"https://github.com/{new_owner}/marcelus", f"https://github.com/{new_owner}/portfolio"),
+    ]
     changed, references = 0, 0
     for path in sorted(site.rglob("*")):
         if not path.is_file() or (path.suffix.lower() not in TEXT_EXTENSIONS and path.name not in TEXT_NAMES):

@@ -139,7 +139,7 @@ def build_page(site):
         rendered=decorate_reading(i, rendered)
         blocks.append(f'<section class="ps-reading" id="{slug}"><details {"open" if i==1 else ""}><summary><span class="ps-reading-index">Lettura di approfondimento <em>{i} di 6</em></span><span class="ps-reading-title">{e(title)}</span><span class="ps-reading-toggle" aria-hidden="true">+</span></summary><div class="ps-reading-copy">{rendered}<label class="ps-completion"><input type="checkbox" class="ps-read-check"> Ho letto e riflettuto sul testo</label><a href="#indice-letture" class="ps-back">Torna all’indice delle letture ↑</a></div></details></section>')
     board,clues=crossword()
-    canonical="https://manzo8b.github.io/"+SLUG+"/"
+    canonical="https://marcelojfc.github.io/"+SLUG+"/"
     schema={"@context":"https://schema.org","@type":"Course","name":"Prompt vs Skill — Dalla richiesta al metodo","description":"Corso completo di prompt engineering, architettura Agent Skills, plugin e connettori con letture, laboratori, cruciverba e quiz.","inLanguage":"it","isAccessibleForFree":True,"url":canonical,"provider":{"@type":"Organization","name":"MANZO AI"},"author":{"@type":"Person","name":"Marcelo Fernandez"},"datePublished":"2026-11-19","dateModified":"2026-11-19","citation":SOURCE_URLS}
     safe_json=json.dumps(schema,ensure_ascii=False).replace("<","\\u003c")
     quiz_json=json.dumps(QUIZ,ensure_ascii=False).replace("<","\\u003c")

@@ -124,7 +124,7 @@ jobs:
           # About pages exist before the Home links and final canonical index are generated.
           python3 theme/publish-about.py --site _site
           python3 theme/publish-about.py --site _site --verify-only
-          python3 theme/build-seo.py --site _site --base-url "https://manzo8b.github.io/manzo-ai/"
+          python3 theme/build-seo.py --site _site --base-url "https://marcelojfc.github.io/manzo-ai/"
           node --check theme/mobile-nav.js
           python3 theme/publish-navigation.py --site _site
           python3 theme/publish-navigation.py --site _site --verify-only

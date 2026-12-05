@@ -56,15 +56,15 @@ def html_page(loc,d):
  h=d['labels']
  route=BASE+ROUTES[loc]+'/'
  parent=BASE+PARENTS[loc]+'/'
- canonical='https://manzo8b.github.io'+route
- alters=''.join(f'<link rel="alternate" hreflang="{l}" href="https://manzo8b.github.io{BASE}{path}/">' for l,path in ROUTES.items())
+ canonical='https://marcelojfc.github.io'+route
+ alters=''.join(f'<link rel="alternate" hreflang="{l}" href="https://marcelojfc.github.io{BASE}{path}/">' for l,path in ROUTES.items())
  langs=''.join(f'<a href="{BASE}{ROUTES[l]}/" hreflang="{l}" lang="{l}"'+(' aria-current="page"' if l==loc else '')+f'>{l.upper()}</a>' for l in ROUTES)
  schema={'@context':'https://schema.org','@type':'LearningResource','name':d['title'],'description':d['lead'],
    'inLanguage':loc,'isAccessibleForFree':True,'educationalLevel':'Professional',
    'datePublished':'2026-11-15','dateModified':'2026-11-15',
    'author':{'@type':'Person','name':'Marcelo Fernandez'},
    'publisher':{'@type':'Organization','name':'MANZO AI'},
-   'isPartOf':{'@type':'Course','name':'AI Hallucinations & Output Verification','url':'https://manzo8b.github.io'+parent},
+   'isPartOf':{'@type':'Course','name':'AI Hallucinations & Output Verification','url':'https://marcelojfc.github.io'+parent},
    'url':canonical,'citation':[url for _,_,_,url in SOURCE_DOCS]}
  parts=[f'''<!doctype html><html lang="{loc}"><head><meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -76,7 +76,7 @@ def html_page(loc,d):
   <meta property="og:description" content="{e(d['lead'][:160])}">
   <meta property="og:url" content="{e(canonical)}">
   <link rel="canonical" href="{e(canonical)}">{alters}
-  <link rel="alternate" hreflang="x-default" href="https://manzo8b.github.io{BASE}{ROUTES['it']}/">
+  <link rel="alternate" hreflang="x-default" href="https://marcelojfc.github.io{BASE}{ROUTES['it']}/">
   <link rel="stylesheet" href="{BASE}assets/learning/hallucinations/course.css">
   <link rel="stylesheet" href="{BASE}assets/learning/hallucinations/coding.css?v={CSS_REV}">
   <script src="{BASE}assets/learning/hallucinations/coding.js" defer></script>

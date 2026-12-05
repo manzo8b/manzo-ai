@@ -27,9 +27,9 @@ ASSET="prompt-skill-translated.js"
 CSS_NAME="prompt-skill-i18n.css"
 MARKER='data-ma-prompt-skill-translated="v1"'
 LINKS={
-"it":"https://manzo8b.github.io/manzo-ai/"+ROUTES["it"]+"/",
-"en":"https://manzo8b.github.io/manzo-ai/"+ROUTES["en"]+"/",
-"es":"https://manzo8b.github.io/manzo-ai/"+ROUTES["es"]+"/",
+"it":"https://marcelojfc.github.io/manzo-ai/"+ROUTES["it"]+"/",
+"en":"https://marcelojfc.github.io/manzo-ai/"+ROUTES["en"]+"/",
+"es":"https://marcelojfc.github.io/manzo-ai/"+ROUTES["es"]+"/",
 }
 SOURCES=[
  "https://developers.openai.com/api/docs/guides/prompt-engineering",
@@ -261,7 +261,7 @@ def upgrade_italian(site):
     if '<main id="ps-main">' not in html:raise RuntimeError("Unexpected Italian course markup")
     html=html.replace('<main id="ps-main">','<main id="ps-main">'+nav,1)
     html=html.replace("</head>",hreflangs()+f'<link rel="stylesheet" href="{BASE}assets/{CSS_NAME}"></head>',1)
-    incorrect="https://manzo8b.github.io/it/formazione/prompt-vs-skill/"
+    incorrect="https://marcelojfc.github.io/it/formazione/prompt-vs-skill/"
     html=html.replace(incorrect,LINKS["it"])
     if '<link rel="canonical"' not in html:
         html=html.replace("</head>",f'<link rel="canonical" href="{LINKS["it"]}"></head>',1)

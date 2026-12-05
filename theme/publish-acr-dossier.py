@@ -16,7 +16,7 @@ BASE = '/manzo-ai/'
 ROUTES = {'it':'it/ricerca/acr','en':'en/research/acr','es':'es/investigacion/acr'}
 HUBS = {'it':'it/risorse/index.html','en':'en/resources/index.html','es':'es/recursos/index.html'}
 SRC_ROOT = Path(__file__).resolve().parent.parent / 'editorial' / 'research' / 'acr'
-LAB = 'https://github.com/manzo8b/manzo-ai/tree/1a61fdb665f6ec9b7fe384abbe23e9a913d941f9/research/acr-lab'
+LAB = 'https://github.com/marcelojfc/manzo-ai/tree/1a61fdb665f6ec9b7fe384abbe23e9a913d941f9/research/acr-lab'
 PAPER_LINKS = [
  ('Shinn et al. (2023)', 'Reflexion · NeurIPS 2023', 'https://proceedings.neurips.cc/paper_files/paper/2023/hash/1b44b878bb782e6954cd888628510e90-Abstract-Conference.html'),
  ('Sumers et al. (2024)', 'Cognitive Architectures for Language Agents · TMLR', 'https://openreview.net/forum?id=1i6ZCyf1QJ'),
@@ -46,8 +46,8 @@ def html_document(locale: str, c: dict) -> str:
     lang_labels={'it':'Italiano','en':'English','es':'Español'}
     langs=''.join(f'<a class="lang-button {"active" if l==locale else ""}" href="{BASE+ROUTES[l]}/" lang="{l}" hreflang="{l}" aria-label="{lang_labels[l]}">{l.upper()}</a>' for l in ('it','en','es'))
     mobile=''.join(f'<a href="{BASE+ROUTES[l]}/" hreflang="{l}" lang="{l}">{lang_labels[l]}</a>' for l in ('it','en','es'))
-    alternate=''.join(f'<link rel="alternate" hreflang="{l}" href="https://manzo8b.github.io{BASE+ROUTES[l]}/">' for l in ('it','en','es'))
-    canonical=f'https://manzo8b.github.io{loc_url}'
+    alternate=''.join(f'<link rel="alternate" hreflang="{l}" href="https://marcelojfc.github.io{BASE+ROUTES[l]}/">' for l in ('it','en','es'))
+    canonical=f'https://marcelojfc.github.io{loc_url}'
     desc=c['hero_lead']
     schema={'@context':'https://schema.org','@type':'TechArticle','headline':c['hero_a']+' '+c['hero_b'],
      'inLanguage':locale,'datePublished':'2026-11-14','dateModified':'2026-11-14',
@@ -59,7 +59,7 @@ def html_document(locale: str, c: dict) -> str:
     metadata=f'''<!doctype html><html lang="{locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(c['hero_a']+' '+c['hero_b'])} | MANZO AI ACR</title><meta name="description" content="{e(desc)}">
 <meta name="robots" content="index,follow"><meta name="theme-color" content="#ffffff"><meta property="og:type" content="article"><meta property="og:title" content="{e(c['hero_a']+' '+c['hero_b'])}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canonical}"><meta property="article:published_time" content="2026-11-14T00:00:00+01:00">
-<meta name="twitter:card" content="summary"><link rel="canonical" href="{canonical}">{alternate}<link rel="alternate" hreflang="x-default" href="https://manzo8b.github.io{BASE+ROUTES['it']}/"><link rel="stylesheet" href="{BASE}assets/research/acr/dossier.css">
+<meta name="twitter:card" content="summary"><link rel="canonical" href="{canonical}">{alternate}<link rel="alternate" hreflang="x-default" href="https://marcelojfc.github.io{BASE+ROUTES['it']}/"><link rel="stylesheet" href="{BASE}assets/research/acr/dossier.css">
 <script src="{BASE}assets/research/acr/dossier.js" defer></script><script type="application/ld+json">{schema_text}</script></head><body>'''
     head=f'''<a class="skip" href="#content">{e(c['skip'])}</a><header class="mast" id="top"><div class="container mast-inner"><a class="brand" href="{BASE+locale}/"><span class="brand-mark"><img src="{BASE}assets/manzo-mark.svg" width="28" height="28" alt=""></span>MANZO <em>AI</em> <span style="font-size:.72rem;font-weight:600;letter-spacing:0;color:#6b7e92">/ RESEARCH</span></a>
 <nav class="mast-links" aria-label="{e(c['nav_research'])}"><a href="#program" class="lang-button">{e(c['nav_research'])}</a><a href="#method" class="lang-button">{e(c['nav_methods'])}</a>{langs}<details class="menu-mobile"><summary>{locale.upper()} ▾</summary><div>{mobile}</div></details><a class="back-home" href="{BASE+locale}/">{e(c['nav_home'])}</a></nav></div></header>'''
