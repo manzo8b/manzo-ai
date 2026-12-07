@@ -28,7 +28,9 @@ REVIEW={"it":"Riflessione formativa","en":"Formative reflection","es":"Reflexió
 EXPORT={"it":"Scheda esportata","en":"Worksheet exported","es":"Ficha exportada"}
 def source_content(course,locale):
     d=CONTENT_UI[KEY][locale]
-    text=(SOURCE/(locale+".md")).read_text(encoding="utf-8")
+    source=SOURCE/(locale+".md")
+    if source.stat().st_size<19000:raise RuntimeError(locale+": editorial depth gate")
+    text=source.read_text(encoding="utf-8")
     # Markdown's default renderer does not autolink bare URLs.
     text=re.sub(r'(?<![<(])https://[^\s<>]+',lambda m:"<"+m.group()+">",text)
     matches=list(re.finditer(r"(?m)^## "+d["head"]+r" ([1-6]) · ([^\n]+)\n",text))
@@ -112,7 +114,7 @@ def page(site,course,locale):
             "name":t["title"]+" — "+t["subtitle"],"description":t["lead"],
             "inLanguage":locale,"isAccessibleForFree":True,"url":canonical(course,locale),
             "provider":{"@type":"Organization","name":"MANZO AI"},
-            "datePublished":"2026-12-07"}
+            "dateCreated":"2026-12-07"}
     schema_json=json.dumps(schema,ensure_ascii=False).replace("<","\\u003c")
     alternates=''.join(f'<link rel="alternate" hreflang="{lang}" href="{e(canonical(course,lang))}">' for lang in LOCALES)
     alternates+='<link rel="alternate" hreflang="x-default" href="'+e(canonical(course,"it"))+'">'
@@ -129,6 +131,7 @@ def page(site,course,locale):
 <meta property="og:url" content="{e(canonical(course,locale))}">
 <link rel="stylesheet" href="{BASE}assets/prompt-vs-skill.css">
 <link rel="stylesheet" href="{BASE}assets/{CSS_NAME}">
+<link rel="stylesheet" href="{BASE}assets/human-intelligence-lab.css">
 <script type="application/ld+json">{schema_json}</script></head>
 <body data-ma-prompt-skill="course-v1" data-ma-final-course="{course}" data-ft-version="v1">
 <a class="ps-skip" href="#ft-main">{e(s["skip"])}</a>
@@ -174,7 +177,7 @@ def page(site,course,locale):
 def run(site):
     prepare()
     (site/"assets").mkdir(parents=True,exist_ok=True)
-    for name in (JS_NAME,CSS_NAME,"human-intelligence-lab.js"):
+    for name in (JS_NAME,CSS_NAME,"human-intelligence-lab.js","human-intelligence-lab.css"):
         shutil.copy2(ROOT/"theme"/name,site/"assets"/name)
     # Bind the reused page template to the safe shared crossword generator.
     globals()["crossword"]=crossword_safe
