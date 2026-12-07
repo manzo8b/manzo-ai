@@ -22,6 +22,18 @@ Noy e Zhang (2023) hanno studiato la produttività in compiti di scrittura profe
 
 **Fonte:** https://doi.org/10.1126/science.adh2586
 
+### Un caso da analizzare: il bilancio di una piccola attività
+
+Un responsabile dispone di 1.200 euro per un evento. Il preventivo include 450 euro per il locale, 360 per i materiali e 240 per il personale. Un assistente generativo afferma che rimangono 200 euro. Il calcolo corretto è 1.200 − 1.050 = 150 euro. L'errore è facile da individuare con una calcolatrice, ma una tabella ben impaginata può nasconderlo. Per valutare la prestazione chiediamo se il budget è corretto e utilizzabile; per valutare l'apprendimento chiediamo se il responsabile sa individuare le voci e ricostruire il margine con un altro preventivo.
+
+Non consideriamo il ricorso a una calcolatrice un fallimento: il comportamento rilevante è comprendere l'operazione. Anche il tempo deve essere interpretato: una persona può impiegare più minuti perché controlla meglio le informazioni. Una prova valida deve definire prima gli strumenti permessi, le informazioni disponibili e le condizioni di successo.
+
+### Come documentare un risultato
+
+Conserva la soluzione iniziale, la versione assistita e la soluzione autonoma a un compito nuovo. Annota quali informazioni sono cambiate e se hai ricevuto aiuti. Chiedi a un collega di valutare le tre soluzioni con gli stessi criteri. Non scambiare la maggiore sicurezza nel rispondere con una maggiore accuratezza. Se non hai una prova comparabile, descrivi le osservazioni senza attribuire loro un valore causale.
+
+**Verifica ragionata:** se il responsabile sa calcolare il margine ma non riesce a scegliere una spesa da ridurre, abbiamo evidenza di comprensione aritmetica, non ancora di giudizio gestionale. La formazione successiva dovrà concentrarsi sul problema specifico.
+
 ## Lettura 2 · La delega cognitiva
 
 La delega cognitiva è l’uso di risorse esterne per ridurre lo sforzo mentale. Una lista della spesa, una calcolatrice e un navigatore sono esempi familiari. Non è un difetto in sé: consente di liberare attenzione per compiti più complessi. Risko e Gilbert (2016) descrivono questo fenomeno e le decisioni che orientano la scelta di affidarsi a un supporto esterno.
@@ -33,6 +45,20 @@ Usa una matrice semplice: quali operazioni sono ripetitive? Quali richiedono com
 **Esercizio.** Per un’attività quotidiana indica un passaggio delegabile, uno da verificare e uno da esercitare personalmente. Motiva la classificazione e definisci un’alternativa se il servizio non è disponibile. La matrice è una scelta didattica, non una diagnosi di dipendenza.
 
 **Fonte:** https://doi.org/10.1016/j.tics.2016.07.002
+
+### La delega selettiva nel lavoro
+
+Una persona deve preparare una comunicazione ai clienti dopo un ritardo. Può delegare l'organizzazione formale del messaggio; deve però accertare i tempi reali, decidere quali alternative offrire e assumersi la responsabilità delle promesse. Se delega anche questi passaggi, l'assistente potrebbe inventare tempi o soluzioni non disponibili. La questione non è il numero di operazioni affidate alla tecnologia, ma la natura delle operazioni che richiedono controllo.
+
+La stessa strategia non è adatta a tutti i contesti. Per un esperto, un suggerimento può velocizzare un lavoro che conosce già; per un principiante, una soluzione completa può eliminare la pratica necessaria a costruire la competenza. La decisione va quindi collegata agli obiettivi formativi, non alla sola familiarità con il software.
+
+### Costruisci il tuo registro di delega
+
+Per ogni compito scrivi: risultato atteso, attività delegata, controllo umano indispensabile, risorsa alternativa e azione da esercitare senza generazione automatica. Se manca un controllo, individua chi deve effettuarlo prima di usare il risultato. Non inserire informazioni riservate in uno strumento pubblico.
+
+Esempio: nella sintesi di una riunione, l'IA può aiutare a ordinare appunti non riservati; la persona controlla decisioni e responsabilità, separa ciò che è stato concordato da ciò che è soltanto proposto e sa ritrovare le evidenze. In caso di indisponibilità può ricorrere al verbale originale e a una struttura di sintesi. Il registro serve a esplicitare le scelte, non a vietare la delega.
+
+**Criterio di riuscita:** un'altra persona deve poter comprendere perché hai delegato una parte, come verificherai il risultato e quale competenza non vuoi smettere di esercitare.
 
 ## Lettura 3 · L’illusione della competenza
 
@@ -46,6 +72,18 @@ In una relazione che attribuisce una crescita delle vendite a una campagna pubbl
 
 **Fonte:** https://doi.org/10.1145/3706598.3713778
 
+### Dal testo convincente alla catena di evidenze
+
+Un assistente scrive: «Il corso ha avuto successo perché il 90% dei partecipanti ha completato il quiz». Il dato, anche se autentico, non permette di dedurre la qualità dell'apprendimento. Quante persone hanno iniziato? Il quiz è stato svolto con risposte già disponibili? Misura conoscenze di base o applicazione? Esiste una prova precedente? Un indicatore di completamento non è automaticamente un indicatore di efficacia.
+
+Scomponi la frase in tre parti: dato osservato, interpretazione e decisione. Il dato può essere controllato nel registro; l'interpretazione necessita di altri riscontri; la decisione di replicare il corso richiede considerazioni ulteriori. Cerca almeno un'ipotesi alternativa, per esempio che il quiz fosse troppo semplice. Poi indica una verifica fattibile, come proporre un caso nuovo a un gruppo di partecipanti volontari.
+
+### Calibrare la fiducia
+
+Prima della verifica, annota quanto ritieni solida la conclusione usando tre categorie: debole, provvisoria, sostenuta. Dopo aver consultato le fonti, ripeti la valutazione e spiega che cosa è cambiato. Una fiducia ben calibrata non significa dubitare sempre: significa aggiornare il giudizio quando emergono nuove informazioni. Un errore scoperto e corretto è una risorsa formativa, non un motivo per nasconderlo.
+
+**Esercizio di contraddittorio:** chiedi a una persona di sostenere la conclusione iniziale e a un'altra di cercare un limite. Entrambe devono citare la stessa documentazione. Valuta la qualità delle ragioni, non la forza retorica. La conclusione può restare indeterminata se i dati sono insufficienti; non è obbligatorio raggiungere un accordo.
+
 ## Lettura 4 · Imparare attraverso l’intelligenza artificiale
 
 Il metodo HAF propone cinque passaggi: pensare, interagire, verificare, interiorizzare e riprodurre. Prima descrivi il problema e tenta una soluzione. Poi chiedi all’IA domande, spiegazioni o suggerimenti progressivi, anziché una risposta completa. Confronta le alternative e controlla le fonti. Chiudi lo strumento e ricostruisci il metodo; infine applicalo a un compito nuovo.
@@ -57,6 +95,18 @@ In un corso di contabilità, chiedere «quale passaggio manca nel mio calcolo?»
 **Esercizio.** Trasforma «fammi il lavoro» in una richiesta che preveda una tua ipotesi, un suggerimento, una verifica e un nuovo tentativo. Conserva la prima risposta e confrontala con l’ultima per descrivere cosa hai imparato.
 
 **Fonti:** https://doi.org/10.1073/pnas.2422633122 · https://doi.org/10.1038/s41598-025-97652-6
+
+### Una sequenza di tutoraggio concreto
+
+L'allievo deve stimare il costo di un laboratorio con 24 partecipanti. Ha scritto che 6 tavoli da 4 posti sono sufficienti, ma non ha previsto uno spazio di accesso per il docente. Il tutor chiede prima quali siano i vincoli effettivi. Se l'allievo indica soltanto il numero di posti, propone una domanda sullo spazio. Se resta bloccato, offre un esempio analogo di disposizione. Solo dopo un tentativo spiega il principio in modo esplicito, invita l'allievo a modificare il piano e chiede perché la nuova soluzione sia migliore.
+
+Un tutor che rifiuta qualsiasi spiegazione può essere inefficace quanto un tutor che fornisce sempre la risposta: la quantità di aiuto va adattata. Il docente stabilisce quando intervenire direttamente e quando lasciare spazio al tentativo. Il metodo HAF è una struttura per organizzare l'interazione, non un algoritmo che garantisce l'apprendimento.
+
+### Una richiesta riutilizzabile
+
+«Ti mostro il mio tentativo. Individua il primo passaggio che necessita di controllo e fammi una domanda concreta. Se non riesco a proseguire, proponi un esempio analogo e chiedimi di applicarlo. Distingui fatti, ipotesi e informazioni mancanti. Non inventare dati. Alla fine fammi spiegare il metodo con parole mie e proponimi un compito diverso, senza risolverlo.»
+
+Dopo la conversazione, chiudi il modello. Scrivi una spiegazione di tre o quattro frasi e verifica se puoi applicarla a un caso nuovo. Se hai bisogno di riaprire la conversazione, annota dove ti sei bloccato: è un'informazione utile per decidere che cosa esercitare. Non utilizzare il metodo come sostituto della supervisione professionale in compiti a rischio.
 
 ## Lettura 5 · Human Autonomy Framework
 
@@ -70,6 +120,27 @@ I livelli proposti sono 0 non dimostrato, 1 in acquisizione con guida, 2 operati
 
 **Fonte:** https://www.unesco.org/en/articles/ai-competency-framework-students
 
+### Rubrica formativa: cercare comportamenti, non etichette
+
+| Competenza | Evidenza osservabile |
+|---|---|
+| Comprensione | Spiega il problema e distingue i vincoli |
+| Ragionamento logico | Collega dati, ipotesi e conclusioni |
+| Pensiero critico | Controlla fonti e controesempi |
+| Metacognizione | Riconosce un limite e modifica il metodo |
+| Risoluzione dei problemi | Formula e adatta un piano praticabile |
+| Giudizio autonomo | Motiva una scelta e le conseguenze |
+| Creatività | Genera e confronta alternative utili |
+| Trasferimento | Applica un principio a un caso nuovo |
+
+Il livello 0 si usa solo se una prova pertinente è stata svolta e la competenza non è emersa. Il livello 1 richiede guida; il livello 2 dimostra autonomia in una situazione nota; il livello 3 richiede applicazione motivata in una situazione nuova; il livello 4 richiede adattamento, controllo delle proprie premesse e revisione del metodo. Queste descrizioni devono essere adattate alla disciplina prima di un uso sperimentale.
+
+### Due valutatori, due prospettive
+
+Una prima valutazione potrebbe attribuire livello 2 a un piano perché risolve il caso noto. Una seconda potrebbe attribuire livello 3 perché osserva un adattamento. Prima di mediare i numeri, chiediamo a entrambi quale parte del compito costituisca una situazione nuova e quale evidenza sostenga il giudizio. Il confronto chiarisce la rubrica. Non sommare livelli ordinali in un punteggio di intelligenza.
+
+**Scheda di riflessione:** competenza, prova svolta, evidenza concreta, livello provvisorio o NV, prossimo comportamento da esercitare. Il partecipante può compilarla per sé, ma deve distinguere autovalutazione da valutazione indipendente.
+
 ## Lettura 6 · E se domani l’IA sparisse?
 
 Il laboratorio pubblico AI Blackout distingue quattro stazioni: prima elaborazione senza IA, apprendimento con una guida, nuova prova autonoma, verifica differita. È un esercizio formativo con casi sintetici; non è lo studio controllato MANZO AI. Le prove riservate alla ricerca e le chiavi dei valutatori non sono incluse nel corso.
@@ -81,6 +152,18 @@ Un miglioramento tra due esercizi può dipendere dalla pratica, dalla difficolt�
 **Esercizio.** Completa le quattro stazioni e annota un principio che sai trasferire, un limite e un’azione da ripetere tra sette giorni. Non inserire dati personali o aziendali. Conserva il tuo lavoro localmente se desideri confrontarlo in seguito.
 
 **Fonte metodologica:** https://doi.org/10.1136/bmj.i5239
+
+### Come condurre il laboratorio senza confondere didattica e ricerca
+
+La biblioteca dispone di 40 posti e riceve 60 iscrizioni. Non sappiamo quanti partecipanti si presenteranno, se esistano alternative accessibili o quali risorse siano disponibili. Non si può semplicemente annunciare un nuovo spazio senza averlo verificato. Una soluzione ragionata può prevedere il controllo delle informazioni, la valutazione di due fasce orarie o di una lista d'attesa e una comunicazione trasparente. Il piano non deve essere unico: conta la coerenza con i vincoli.
+
+Nella seconda stazione la guida predefinita aiuta a individuare dati e alternative. Nella terza il caso della mostra modifica i vincoli: non è sufficiente copiare la soluzione della biblioteca. Alla fine annota quali passaggi hai conservato e quali hai cambiato. L'esercizio resta volontario e non richiede un account né l'invio delle risposte a un servizio esterno.
+
+### La verifica differita
+
+Scegli un giorno almeno sette giorni dopo la prima sessione. Prima di rileggere la scheda, affronta un caso nuovo, per esempio un incontro associativo con iscrizioni superiori ai posti disponibili. Registra quali informazioni cerchi, quali alternative confronti e come motivi una decisione. Confronta il ragionamento con il primo lavoro; non confrontare direttamente i punteggi se i compiti non sono equivalenti.
+
+Per una vera ricerca servono criteri stabiliti prima, assegnazione alle condizioni, prove riservate, consenso, gestione dei dati e valutatori adeguatamente preparati. La versione pubblica non raccoglie queste misure e non certifica la ritenzione dopo sette giorni. Il suo scopo è rendere il partecipante consapevole della differenza tra un aiuto momentaneo e una capacità esercitabile in autonomia.
 
 ## Strumenti operativi
 
@@ -95,3 +178,25 @@ Autonomia: capacità di governare strumenti e giudizio. Delega: trasferimento di
 ### Fonti e riferimenti
 
 Le fonti sono collegate alle singole letture. Gli studi citati hanno popolazioni, compiti e misure differenti. Nessuno valida direttamente HAF.
+
+### Scheda di lavoro e controllo delle evidenze
+
+Usa questa sequenza in qualsiasi contesto: problema osservato, obiettivo, dati verificati, dati mancanti, prima ipotesi, alternative, aiuto ricevuto, verifica, decisione, principio appreso, nuovo compito. Distingui sempre la data dell'attività dalla data del tentativo differito. Per ogni affermazione che richiede un riscontro annota il documento o la fonte e il passaggio pertinente.
+
+Prima di considerare conclusa l'attività, controlla: la soluzione rispetta i vincoli? Le alternative sono praticabili? Ho spiegato le ragioni? Saprei ripetere il metodo con dati diversi? Ho dichiarato quali informazioni non conosco? Se una risposta è negativa, scegli un'attività precisa da ripetere.
+
+Il tutoraggio non deve imporre una particolare modalità di comunicazione: il partecipante può spiegare oralmente o per iscritto, usare supporti accessibili e disporre di tempi adeguati. In una valutazione controllata, eventuali adattamenti devono essere documentati senza penalizzare il partecipante per il ricorso a strumenti compensativi. Il docente deve evitare di trasformare un singolo esito in una graduatoria di persone.
+
+### Bibliografia primaria commentata
+
+- Noy e Zhang (2023), produttività nella scrittura professionale: https://doi.org/10.1126/science.adh2586
+- Risko e Gilbert (2016), rassegna sulla delega cognitiva: https://doi.org/10.1016/j.tics.2016.07.002
+- Lee et al. (2025), autovalutazioni del pensiero critico: https://doi.org/10.1145/3706598.3713778
+- Bastani et al. (2025), esperimento di matematica con diverse modalità di assistenza: https://doi.org/10.1073/pnas.2422633122
+- Kestin et al. (2025), tutoraggio in un contesto universitario: https://doi.org/10.1038/s41598-025-97652-6
+- UNESCO (2024), quadro di competenze IA per studenti, riferimento antropocentrico: https://www.unesco.org/en/articles/ai-competency-framework-students
+- Eldridge et al. (2016), linee guida per studi pilota e di fattibilità, riferimento metodologico adattato: https://doi.org/10.1136/bmj.i5239
+
+### Nota metodologica
+
+Le letture e i casi non dimostrano l'efficacia di HAF. La progettazione del corso integra evidenze scientifiche e scelte didattiche. Le conclusioni degli studi non sono automaticamente trasferibili a tutte le professioni, fasce d'età o strumenti. Le soluzioni degli esercizi sono esempi ragionati; la verifica formativa non determina il valore intellettuale o l'idoneità lavorativa della persona.
