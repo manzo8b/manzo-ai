@@ -1,0 +1,31 @@
+name: Enterprise Nervous System — review preview
+on:
+  pull_request:
+    paths:
+      - 'editorial/learning/enterprise-nervous-system/**'
+      - 'theme/preview-enterprise-nervous-system.py'
+      - 'theme/enterprise-preview.css'
+      - 'theme/enterprise-preview-smoke.py'
+      - '.github/workflows/enterprise-preview-qa.yml'
+permissions:
+  contents: read
+jobs:
+  preview-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install markdown==3.10 playwright
+      - run: python -m playwright install --with-deps chromium
+      - name: Reuse native Academy assets
+        run: |
+          mkdir -p .review-assets
+          cp editorial/learning/prompt-vs-skill/course.css .review-assets/prompt-vs-skill.css
+          cp theme/final-two-courses.css .review-assets/
+      - name: Build non-indexed Italian review only
+        run: python theme/preview-enterprise-nervous-system.py --preview-out .enterprise-preview --academy-assets .review-assets
+      - name: Browser smoke
+        run: python theme/enterprise-preview-smoke.py .enterprise-preview
