@@ -21,7 +21,7 @@ with sync_playwright() as pw:
         page.locator("#checkcross").click()
         for width in (390,768,1440):
             page.set_viewport_size({"width":width,"height":900})
-            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),f"U{n}: overflow {width}"
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"), (f"U{n}: overflow {width}",page.evaluate("Array.from(document.querySelectorAll('body *')).filter(e => e.getBoundingClientRect().right > innerWidth+1 && e.offsetWidth > 0).slice(0,20).map(e => [e.tagName,e.className?.baseVal ?? e.className,Math.round(e.getBoundingClientRect().right)])"))
         with page.expect_download() as downloaded:
             page.locator("#export").click()
         obj=json.loads(Path(downloaded.value.path()).read_text())

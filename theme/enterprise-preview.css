@@ -20,3 +20,15 @@
 .enx-activity .blank{background:#e8eef5;border-radius:4px}.enx-activity .cell input.good{background:#e6f4ee}.enx-activity .cell input.bad{background:#fff0ee}
 .enx-activity .note{font-size:.875rem;color:var(--muted)}.enx-activity .feedback{color:#245b96}.enx-activity .goodtext{color:#246448}.enx-activity .badtext{color:#9e362c}
 @media(max-width:700px){.enx-activity .tiles,.enx-activity .diagram-grid{grid-template-columns:1fr}}
+
+/* Preview-specific responsive containment: keep wide content scrollable, not clipped. */
+[data-enterprise-preview] *,[data-enterprise-preview] *::before,[data-enterprise-preview] *::after{box-sizing:border-box}
+[data-enterprise-preview] .ps-shell,[data-enterprise-preview] .ps-reading,[data-enterprise-preview] .ps-reading-copy,[data-enterprise-preview] .ft-markdown,[data-enterprise-preview] .enx-activity section,[data-enterprise-preview] .enx-activity fieldset{min-width:0;max-width:100%}
+[data-enterprise-preview] .ps-topbar-row,[data-enterprise-preview] .ps-topbar nav{flex-wrap:wrap;min-width:0;gap:8px}
+[data-enterprise-preview] .ps-topbar nav a{white-space:normal;overflow-wrap:anywhere}
+[data-enterprise-preview] .ps-reading-title,[data-enterprise-preview] .ps-toc-card{min-width:0;overflow-wrap:anywhere}
+[data-enterprise-preview] table,[data-enterprise-preview] pre{display:block;width:100%;max-width:100%;overflow-x:auto}
+[data-enterprise-preview] img,[data-enterprise-preview] svg{max-width:100%}
+[data-enterprise-preview] .enx-activity button{max-width:100%;white-space:normal}
+[data-enterprise-preview] .enx-activity .cross{width:100%;max-width:100%;min-width:0}
+@media(max-width:700px){[data-enterprise-preview] .ps-toc{grid-template-columns:minmax(0,1fr)}[data-enterprise-preview] .ps-topbar-row{align-items:flex-start}[data-enterprise-preview] .ps-reading summary{flex-wrap:wrap;white-space:normal}}
