@@ -1,0 +1,3 @@
+# Il sistema nervoso dell'impresa — RC1 editoriale
+
+Stato: DRAFT / NON PUBBLICABILE. Quattro unità italiane, 24 letture, 20 ore. Questa branch conserva i sorgenti editoriali; non modifica catalogo, pipeline o sito pubblico. La localizzazione integrale EN/ES, la parità funzionale di laboratori, quiz, diagrammi, cruciverba e dossier, la revisione delle fonti e il collaudo nativo sono gate obbligatori. Rispettare theme/ACADEMY_CARD_STANDARD.md e theme/ACADEMY_I18N_STANDARD.md. Nessun fallback in italiano sotto EN/ES. Preservare le sei card curate della Home. Non effettuare merge finché i gate non sono superati.
