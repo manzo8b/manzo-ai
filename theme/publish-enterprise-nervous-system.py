@@ -33,6 +33,8 @@ def metadata(html,lang,unit,candidate):
     html=html.replace("</nav></div></header>",f'<a class="enx-academy" href="/manzo-ai/{ACADEMY[lang]}/">{ACADEMY_LABEL[lang]}</a></nav></div></header>',1)
     if not candidate:
         html=html.replace('content="noindex,nofollow"','content="index,follow"',1)
+        # Search discovery walks canonical directory URLs, not index.html aliases.
+        html=re.sub(r'href="((?:\.\.?/|unita\d{2}/)[^"]*?)index\.html"',r'href="\1"',html)
         html=html.replace(p.UI[lang]["notice"],{"it":"Livello avanzato professionale · dati simulati","en":"Advanced professional level · simulated data","es":"Nivel profesional avanzado · datos simulados"}[lang])
         html=html.replace("MANZO AI · RC1 · "+p.UI[lang]["footer"],"MANZO AI · v1.0").replace("MANZO AI · RC1</div>","MANZO AI · v1.0</div>")
         notes={"it":"Edizione didattica v1.0. Laboratori simulati, nessuna certificazione. Revisione legale integrale, revisione linguistica indipendente e collaudo umano con tecnologie assistive non eseguiti.","en":"Educational edition v1.0. Simulated laboratories, no certification. Full legal review, independent language review and human assistive-technology testing have not been performed.","es":"Edición didáctica v1.0. Laboratorios simulados, sin certificación. No se han realizado revisión jurídica integral, revisión lingüística independiente ni pruebas humanas con tecnologías de apoyo."}
