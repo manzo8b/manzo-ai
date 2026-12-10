@@ -12,6 +12,7 @@ on:
       - 'theme/enterprise_release.py'
       - 'theme/publish-enterprise-nervous-system.py'
       - 'theme/check-enterprise-native.py'
+      - 'theme/enterprise-native-browser-smoke.py'
       - 'theme/academy_catalog.py'
       - 'theme/check-enterprise-manuscripts.py'
       - '.github/workflows/enterprise-preview-qa.yml'
@@ -41,5 +42,14 @@ jobs:
         run: python theme/preview-enterprise-nervous-system.py --preview-out .enterprise-preview --academy-assets .review-assets
       - name: Native routes, release gate and shared card
         run: python theme/check-enterprise-native.py .enterprise-native
+      - name: Native card geometry and actual route navigation
+        run: python theme/enterprise-native-browser-smoke.py .enterprise-native .enterprise-card-screens
       - name: Browser smoke
         run: python theme/enterprise-preview-smoke.py .enterprise-preview
+      - name: Archive card screenshots for manual review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: enterprise-card-review
+          path: .enterprise-card-screens/
+          if-no-files-found: warn
