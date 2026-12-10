@@ -2,7 +2,7 @@
 
 **Il sistema nervoso dell'impresa · Unità 1/4 · Advanced Professional · MANZO AI Knowledge & Prompt Lab**
 
-Versione editoriale 0.1 — 9 dicembre 2026. Bozza italiana per revisione, non pubblicata. Durata progettata: 300 minuti (120 letture, 140 laboratorio, 40 valutazione). Prerequisito: familiarità con almeno un processo aziendale. Non occorre programmare.
+Edizione didattica 1.0 — 10 dicembre 2026. Durata progettata: 300 minuti (120 letture, 140 laboratorio, 40 valutazione). Prerequisito: familiarità con almeno un processo aziendale. Non occorre programmare.
 
 ## Il mandato professionale
 
@@ -179,4 +179,4 @@ Le fonti seguenti supportano i fatti specifici attribuiti. Le architetture, sogl
 
 ### Registro delle scelte editoriali
 
-I due allegati originali restano immutati. Si mantiene il caso distributore e la variante ristorazione (comanda → cucina/bar → magazzino → cassa) come percorso di trasferimento. Le cifre Gartner sulla qualità, Panko sugli spreadsheet e SAP sul mercato sono escluse dal testo principale perché campioni, metodologie o formulazioni non sono sufficientemente approfonditi per questo livello. Le fonti secondarie originarie di Hershey e JPMorgan sono sostituite per le affermazioni utilizzate con documenti istituzionali o societari. Verifica legale integrale, accessibilità manuale, test utenti, localizzazioni EN/ES e integrazione nativa restano da svolgere prima del rilascio.
+I due allegati originali restano immutati. Si mantiene il caso distributore e la variante ristorazione (comanda → cucina/bar → magazzino → cassa) come percorso di trasferimento. Le cifre Gartner sulla qualità, Panko sugli spreadsheet e SAP sul mercato sono escluse dal testo principale perché campioni, metodologie o formulazioni non sono sufficientemente approfonditi per questo livello. Le fonti secondarie originarie di Hershey e JPMorgan sono sostituite per le affermazioni utilizzate con documenti istituzionali o societari. Le localizzazioni e l'integrazione nativa sono state collaudate automaticamente; restano da svolgere revisione legale integrale, revisione linguistica indipendente, accessibilità manuale e test utenti.

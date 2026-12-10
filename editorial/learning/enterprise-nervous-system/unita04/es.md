@@ -1,6 +1,6 @@
 # La empresa como ecosistema inteligente
 
-**MANZO AI · Professional Series · Unidad 4/4 · 5 horas · Borrador editorial español v0.1**
+**MANZO AI · Professional Series · Unidad 4/4 · 5 horas · Edición didáctica 1.0**
 
 La unidad retoma el caso del distribuidor de productos de restauración. El pedido O-001 de 40 cajas, la expedición S-001 de 36 cajas a 18 euros acordados y la factura errónea de 800 euros son el punto de partida. Los nuevos lotes, socios, plazos y valores económicos son simulados. Se supone facturación de cantidades entregadas al precio acordado, sin impuestos. Las rectificaciones de expedición ensayadas en la Unidad 2 son ramas alternativas, no entregas reales adicionales.
 
@@ -130,10 +130,10 @@ Por criterio revisor asigna 0, 0,5, 0,75 o 1 del peso: ausente; parcial; complet
 
 - **F1** ASCM, SCOR Digital Standard, Performance: https://scor.ascm.org/performance/introduction — marco sectorial, no benchmark del caso.
 - **F2** GS1, EPCIS/CBV Linked Data Model: https://ref.gs1.org/epcis/ — fuente del estándar; ejemplo del curso no certificado conforme.
-- **F3** Reglamento (CE) 178/2002, artículos 18–19: https://eur-lex.europa.eu/eli/reg/2002/178/oj/eng — texto original; verifica consolidado y normas sectoriales antes de publicar.
+- **F3** Reglamento (CE) 178/2002, artículos 18–19: https://eur-lex.europa.eu/eli/reg/2002/178/oj/eng — texto original; verifica consolidado y normas sectoriales en una revisión especializada posterior.
 - **F4** Reglamento (UE) 2023/2854: https://eur-lex.europa.eu/eli/reg/2023/2854/oj/eng ; Comisión Europea: https://digital-strategy.ec.europa.eu/en/policies/data-act — marco general, no evaluación de aplicabilidad a contrato específico.
 - **F5** NIST, Manufacturing Digital Twin Standards: https://www.nist.gov/publications/manufacturing-digital-twin-standards — referencia técnica, no texto ISO completo.
 - **F6** NIST, Credibility Consideration for Digital Twins in Manufacturing: https://www.nist.gov/publications/credibility-consideration-digital-twins-manufacturing — verificación/validación; modelo what-if del laboratorio no es gemelo digital real.
 - **F7** NIST SP 800-161 Rev. 1 Update 1: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final — riesgo de ciberseguridad TIC, no obligación jurídica general.
 
-Referencias institucionales localizadas en web el 9 de diciembre de 2026; no se ha examinado íntegramente normativa ni estándares ISO de pago. Casos y cifras son hipótesis didácticas con fórmulas explícitas. Revisión bibliográfica puntual, editorial, jurídica y trilingüe todavía necesaria antes de publicar. Borrador editorial; las interfaces interactivas requieren localización aparte.
+Referencias institucionales localizadas en web el 9 de diciembre de 2026; no se ha examinado íntegramente normativa ni estándares ISO de pago. Casos y cifras son hipótesis didácticas con fórmulas explícitas. Revisión bibliográfica puntual, editorial, jurídica y trilingüe todavía necesaria en una revisión especializada posterior.

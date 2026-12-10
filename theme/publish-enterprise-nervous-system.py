@@ -19,7 +19,7 @@ def route(lang,unit=None):
 def metadata(html,lang,unit,candidate):
     title=p.source(unit,lang)[0] if unit else TITLE[lang]
     url=BASE+route(lang,unit)+"/"
-    desc=LEAD[lang] if not unit else title+" · "+LEAD[lang]
+    desc=(LEAD[lang]+" · "+{"it":"Corso avanzato di 20 ore con laboratori e progetto finale.","en":"Advanced 20-hour course with laboratories and a final project.","es":"Curso avanzado de 20 horas con laboratorios y proyecto final."}[lang]) if not unit else title+" · "+LEAD[lang]
     tags=f'<meta name="description" content="{e(desc)}"><meta name="theme-color" content="#ffffff"><link rel="canonical" href="{e(url)}">'
     tags+="".join(f'<link rel="alternate" hreflang="{l}" href="{BASE}{route(l,unit)}/">' for l in ROUTES)
     tags+=f'<link rel="alternate" hreflang="x-default" href="{BASE}{route("it",unit)}/">'
@@ -34,7 +34,9 @@ def metadata(html,lang,unit,candidate):
     if not candidate:
         html=html.replace('content="noindex,nofollow"','content="index,follow"',1)
         html=html.replace(p.UI[lang]["notice"],{"it":"Livello avanzato professionale · dati simulati","en":"Advanced professional level · simulated data","es":"Nivel profesional avanzado · datos simulados"}[lang])
-        html=html.replace(p.UI[lang]["footer"],"MANZO AI")
+        html=html.replace("MANZO AI · RC1 · "+p.UI[lang]["footer"],"MANZO AI · v1.0").replace("MANZO AI · RC1</div>","MANZO AI · v1.0</div>")
+        notes={"it":"Edizione didattica v1.0. Laboratori simulati, nessuna certificazione. Revisione legale integrale, revisione linguistica indipendente e collaudo umano con tecnologie assistive non eseguiti.","en":"Educational edition v1.0. Simulated laboratories, no certification. Full legal review, independent language review and human assistive-technology testing have not been performed.","es":"Edición didáctica v1.0. Laboratorios simulados, sin certificación. No se han realizado revisión jurídica integral, revisión lingüística independiente ni pruebas humanas con tecnologías de apoyo."}
+        html=html.replace("</main>",f'<section class="ps-shell ft-markdown" aria-label="MANZO AI v1.0"><p>{e(notes[lang])}</p></section></main>',1)
     return html
 def publish(site,candidate=False):
     if not candidate and not ready():

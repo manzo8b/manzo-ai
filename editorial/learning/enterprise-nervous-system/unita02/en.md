@@ -2,7 +2,7 @@
 
 **MANZO AI · The enterprise nervous system · Unit 2/4 · Advanced Professional**
 
-Editorial translation 0.1 · 9 December 2026 · 300 minutes: 120 readings, 140 laboratory, 40 assessment. Prerequisite: Unit 1 or equivalent process mapping and data responsibility skills. No programming required. Diagrams, thresholds and the distributor scenario are educational models, not universal prescriptions.
+Educational edition 1.0 · 10 December 2026 · 300 minutes: 120 readings, 140 laboratory, 40 assessment. Prerequisite: Unit 1 or equivalent process mapping and data responsibility skills. No programming required. Diagrams, thresholds and the distributor scenario are educational models, not universal prescriptions.
 
 ## The professional mandate
 
@@ -147,4 +147,4 @@ API: programmable interface. Batch: periodic grouped processing. Event time: tim
 - [S6] [Google Cloud SLO API](https://developers.google.com/resources/api-libraries/documentation/monitoring/v3/python/latest/monitoring_v3.services.serviceLevelObjectives.html), technical documentation; targets and calculations are teaching assumptions.
 - [S7] [OpenTelemetry — observability primer](https://opentelemetry.io/docs/concepts/observability-primer/), project documentation.
 
-References identified by web research on 9 December 2026. Full source-by-source review, accessibility and final source version checks remain before publication. No measured real-company data in this laboratory. Instructors may use the NASA case from Unit 1 to discuss semantic compatibility without treating it as causal evidence for a specific software pattern. Translation draft; interactive interfaces still require separate localisation.
+References identified by web research on 9 December 2026. Full source-by-source review, accessibility and final source version checks remain in a subsequent specialist review. No measured real-company data in this laboratory. Instructors may use the NASA case from Unit 1 to discuss semantic compatibility without treating it as causal evidence for a specific software pattern.

@@ -1,6 +1,6 @@
 # The enterprise as an intelligent ecosystem
 
-**MANZO AI · Professional Series · Unit 4/4 · 5 hours · English editorial draft v0.1**
+**MANZO AI · Professional Series · Unit 4/4 · 5 hours · Educational edition 1.0**
 
 This unit resumes the food-service distributor case. Order O-001 for 40 cases, shipment S-001 of 36 cases at the agreed price of €18 each, and the erroneous €800 invoice form the starting point. New lots, partners, times and financial values are simulated. Billing is assumed to reflect delivered quantities at the agreed price, excluding taxes. Shipment corrections tested in Unit 2 are alternative branches, not additional actual deliveries.
 
@@ -136,4 +136,4 @@ For each criterion the reviewer awards 0, 0.5, 0.75 or 1 of its weight: absent; 
 - **F6** NIST, Credibility Consideration for Digital Twins in Manufacturing: https://www.nist.gov/publications/credibility-consideration-digital-twins-manufacturing — verification/validation; the lab's what-if model is not a real digital twin.
 - **F7** NIST SP 800-161 Rev. 1 Update 1: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final — ICT cybersecurity risk, not a general legal obligation.
 
-Institutional references identified through web research on 9 December 2026; no complete examination of regulations or paid ISO standards was undertaken. Cases and figures are teaching assumptions with explicit formulas. Detailed bibliographic, editorial, legal and trilingual review is still required before publication. This is an editorial translation draft; interactive interfaces require separate localisation.
+Institutional references identified through web research on 9 December 2026; no complete examination of regulations or paid ISO standards was undertaken. Cases and figures are teaching assumptions with explicit formulas. Detailed bibliographic, editorial, legal and trilingual review is still required in a subsequent specialist review.

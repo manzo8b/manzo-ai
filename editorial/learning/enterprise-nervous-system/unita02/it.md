@@ -2,7 +2,7 @@
 
 **MANZO AI · Il sistema nervoso dell'impresa · Unità 2/4 · Advanced Professional**
 
-Bozza editoriale IT v0.1 · 9 dicembre 2026 · 300 minuti: 120 letture, 140 laboratorio, 40 valutazione. Prerequisito: Unità 1 o competenze equivalenti di mappatura dei processi e responsabilità del dato. Nessuna programmazione obbligatoria. I diagrammi, le soglie e il caso del distributore sono modelli didattici, non prescrizioni universali.
+Edizione didattica 1.0 · 10 dicembre 2026 · 300 minuti: 120 letture, 140 laboratorio, 40 valutazione. Prerequisito: Unità 1 o competenze equivalenti di mappatura dei processi e responsabilità del dato. Nessuna programmazione obbligatoria. I diagrammi, le soglie e il caso del distributore sono modelli didattici, non prescrizioni universali.
 
 ## Il mandato professionale
 
@@ -147,4 +147,4 @@ API: interfaccia programmabile. Batch: elaborazione periodica in gruppo. Event t
 - [S6] [Google Cloud SLO API](https://developers.google.com/resources/api-libraries/documentation/monitoring/v3/python/latest/monitoring_v3.services.serviceLevelObjectives.html), documentazione tecnica; obiettivi e calcoli del corso sono ipotesi didattiche.
 - [S7] [OpenTelemetry — observability primer](https://opentelemetry.io/docs/concepts/observability-primer/), documentazione del progetto.
 
-Riferimenti individuati tramite ricerca web del 9 dicembre 2026; revisione puntuale completa, accessibilità e versione finale delle fonti da chiudere prima della pubblicazione. Non ci sono dati misurati di aziende reali in questo laboratorio. Il docente può usare il caso NASA dell'Unità 1 per discutere compatibilità semantica, senza trasformarlo in evidenza causale a favore di un pattern software specifico.
+Riferimenti individuati tramite ricerca web del 9 dicembre 2026; revisione puntuale completa, accessibilità e versione finale delle fonti da chiudere in una successiva revisione specialistica. Non ci sono dati misurati di aziende reali in questo laboratorio. Il docente può usare il caso NASA dell'Unità 1 per discutere compatibilità semantica, senza trasformarlo in evidenza causale a favore di un pattern software specifico.

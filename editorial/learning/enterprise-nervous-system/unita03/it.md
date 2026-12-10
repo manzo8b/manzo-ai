@@ -2,7 +2,7 @@
 
 **MANZO AI · Il sistema nervoso dell'impresa · Unità 3/4 · Advanced Professional**
 
-Bozza editoriale IT v0.1 · 9 dicembre 2026 · 300 minuti: 120 letture, 140 laboratorio, 40 valutazione. Prerequisiti: Unità 1 e 2 o conoscenze equivalenti. Nessuna programmazione obbligatoria. L'IA e i controlli dell'anteprima sono simulati: non si connettono a modelli, ERP o dati esterni.
+Edizione didattica 1.0 · 10 dicembre 2026 · 300 minuti: 120 letture, 140 laboratorio, 40 valutazione. Prerequisiti: Unità 1 e 2 o conoscenze equivalenti. Nessuna programmazione obbligatoria. L'IA e i controlli dell'anteprima sono simulati: non si connettono a modelli, ERP o dati esterni.
 
 ## Il mandato professionale
 
@@ -141,4 +141,4 @@ LLM: modello linguistico di grandi dimensioni. RAG: generazione con recupero di 
 - [S6] [OWASP LLM01:2026, Prompt Injection](https://genai.owasp.org/llm2026/llm012026-prompt-injection/), guida tecnica aggiornata.
 - [S7] [GDPR, Regolamento UE 2016/679](https://eur-lex.europa.eu/eli/reg/2016/679/oj), artt. 5, 6, 25, 28, 32, secondo il caso concreto.
 
-Riferimenti tecnici individuati tramite web il 9 dicembre 2026; revisione legale e bibliografica puntuale prima del rilascio. Tutti gli importi, i punteggi e le soglie esemplificative sono didattici. Le regole simulate non costituiscono misure di sicurezza implementate su un servizio reale. Il progetto finale dell'Unità 4 estenderà il perimetro a fornitori e catena del valore.
+Riferimenti tecnici individuati tramite web il 9 dicembre 2026; revisione legale e bibliografica puntuale in una successiva revisione specialistica. Tutti gli importi, i punteggi e le soglie esemplificative sono didattici. Le regole simulate non costituiscono misure di sicurezza implementate su un servizio reale. Il progetto finale dell'Unità 4 estenderà il perimetro a fornitori e catena del valore.

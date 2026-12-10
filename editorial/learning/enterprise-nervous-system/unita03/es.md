@@ -2,7 +2,7 @@
 
 **MANZO AI · El sistema nervioso de la empresa · Unidad 3/4 · Advanced Professional**
 
-Traducción editorial 0.1 · 9 de diciembre de 2026 · 300 minutos: 120 de lectura, 140 de laboratorio y 40 de evaluación. Requisitos: Unidades 1 y 2 o conocimientos equivalentes. No es obligatorio programar. La IA y los controles de la vista previa son simulados: no conectan con modelos, ERP ni datos externos.
+Edición didáctica 1.0 · 10 de diciembre de 2026 · 300 minutos: 120 de lectura, 140 de laboratorio y 40 de evaluación. Requisitos: Unidades 1 y 2 o conocimientos equivalentes. No es obligatorio programar. La IA y los controles de la vista previa son simulados: no conectan con modelos, ERP ni datos externos.
 
 ## El cometido profesional
 
@@ -141,4 +141,4 @@ LLM: modelo lingüístico de gran tamaño. RAG: generación con recuperación de
 - [S6] [OWASP LLM01:2026, Prompt Injection](https://genai.owasp.org/llm2026/llm012026-prompt-injection/), guía técnica actualizada.
 - [S7] [RGPD, Reglamento (UE) 2016/679](https://eur-lex.europa.eu/eli/reg/2016/679/oj), artículos 5, 6, 25, 28, 32 según caso.
 
-Referencias técnicas localizadas en web el 9 de diciembre de 2026; revisión jurídica y bibliográfica puntual pendiente antes del despliegue. Importes, puntuaciones y umbrales de ejemplo son didácticos. Reglas simuladas no son medidas de seguridad de servicio real. El proyecto final de Unidad 4 amplía a proveedores y cadena de valor. Borrador de traducción; las interfaces interactivas requieren localización aparte.
+Referencias técnicas localizadas en web el 9 de diciembre de 2026; revisión jurídica y bibliográfica puntual pendiente en una revisión especializada posterior. Importes, puntuaciones y umbrales de ejemplo son didácticos. Reglas simuladas no son medidas de seguridad de servicio real. El proyecto final de Unidad 4 amplía a proveedores y cadena de valor.

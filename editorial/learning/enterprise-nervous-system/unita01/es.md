@@ -2,7 +2,7 @@
 
 **El sistema nervioso de la empresa · Unidad 1/4 · Advanced Professional · MANZO AI Knowledge & Prompt Lab**
 
-Traducción editorial 0.1 — 9 de diciembre de 2026. Borrador en español para revisión, no publicado. Duración prevista: 300 minutos (120 de lectura, 140 de laboratorio y 40 de evaluación). Requisito previo: conocer al menos un proceso empresarial. No es necesario programar.
+Edición didáctica 1.0 — 10 de diciembre de 2026. Duración prevista: 300 minutos (120 de lectura, 140 de laboratorio y 40 de evaluación). Requisito previo: conocer al menos un proceso empresarial. No es necesario programar.
 
 ## El cometido profesional
 
@@ -179,4 +179,4 @@ Las fuentes sustentan los hechos específicos atribuidos. Arquitecturas, umbrale
 
 ### Registro de decisiones editoriales
 
-Los dos adjuntos originales permanecen intactos. Se mantienen el caso del distribuidor y la variante de restauración (comanda → cocina/bar → almacén → caja) como transferencia del aprendizaje. Las cifras de Gartner sobre calidad, de Panko sobre hojas de cálculo y de SAP sobre mercado quedan excluidas del texto principal porque muestras, metodologías o formulaciones no están suficientemente estudiadas para este nivel. Las fuentes secundarias originales de Hershey y JPMorgan se sustituyen, para las afirmaciones utilizadas, por documentos institucionales o societarios. La revisión jurídica integral, accesibilidad manual, pruebas con usuarios, localización completa de las interfaces de actividades e integración nativa siguen pendientes antes de publicar. Este es un borrador de traducción, no un curso público revisado.
+Los dos adjuntos originales permanecen intactos. Se mantienen el caso del distribuidor y la variante de restauración (comanda → cocina/bar → almacén → caja) como transferencia del aprendizaje. Las cifras de Gartner sobre calidad, de Panko sobre hojas de cálculo y de SAP sobre mercado quedan excluidas del texto principal porque muestras, metodologías o formulaciones no están suficientemente estudiadas para este nivel. Las fuentes secundarias originales de Hershey y JPMorgan se sustituyen, para las afirmaciones utilizadas, por documentos institucionales o societarios. La localización e integración nativa se han probado automáticamente; quedan pendientes la revisión jurídica integral, revisión lingüística independiente, accesibilidad manual y pruebas con usuarios.

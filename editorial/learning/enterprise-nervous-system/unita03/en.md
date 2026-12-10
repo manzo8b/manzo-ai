@@ -2,7 +2,7 @@
 
 **MANZO AI · The enterprise nervous system · Unit 3/4 · Advanced Professional**
 
-Editorial translation 0.1 · 9 December 2026 · 300 minutes: 120 readings, 140 laboratory, 40 assessment. Prerequisites: Units 1 and 2 or equivalent knowledge. No mandatory programming. AI and controls in the preview are simulated: no connection to models, ERP or external data.
+Educational edition 1.0 · 10 December 2026 · 300 minutes: 120 readings, 140 laboratory, 40 assessment. Prerequisites: Units 1 and 2 or equivalent knowledge. No mandatory programming. AI and controls in the preview are simulated: no connection to models, ERP or external data.
 
 ## The professional mandate
 
@@ -141,4 +141,4 @@ LLM: large language model. RAG: generation augmented by information retrieval. C
 - [S6] [OWASP LLM01:2026, Prompt Injection](https://genai.owasp.org/llm2026/llm012026-prompt-injection/), updated technical guidance.
 - [S7] [GDPR, Regulation (EU) 2016/679](https://eur-lex.europa.eu/eli/reg/2016/679/oj), Articles 5, 6, 25, 28, 32, as applicable.
 
-Technical references identified online on 9 December 2026; source-specific legal and bibliographic review remains before release. All illustrative amounts, scores and thresholds are educational. Simulated rules are not security controls implemented on a real service. Unit 4's final project extends scope to suppliers and value chain. Translation draft; interactive interfaces still require separate localisation.
+Technical references identified online on 9 December 2026; source-specific legal and bibliographic review remains in a subsequent specialist review. All illustrative amounts, scores and thresholds are educational. Simulated rules are not security controls implemented on a real service. Unit 4's final project extends scope to suppliers and value chain.

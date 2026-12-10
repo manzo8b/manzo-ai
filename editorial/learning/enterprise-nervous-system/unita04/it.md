@@ -1,6 +1,6 @@
 # L’impresa come ecosistema intelligente
 
-**MANZO AI · Professional Series · Unità 4/4 · 5 ore · Bozza italiana v0.1**
+**MANZO AI · Professional Series · Unità 4/4 · 5 ore · Edizione didattica 1.0**
 
 Il percorso riprende il distributore di prodotti per la ristorazione delle unità precedenti. L’ordine O-001 di 40 casse, la spedizione S-001 di 36 casse a 18 euro concordati e la fattura erronea da 800 euro sono il caso di partenza. I nuovi lotti, partner, tempi e valori economici sono simulati. Si assume fatturazione delle quantità consegnate al prezzo concordato, al netto delle imposte. Le correzioni di spedizione sperimentate nell'Unità 2 sono rami alternativi, non ulteriori consegne reali.
 
@@ -136,4 +136,4 @@ Per ogni criterio il revisore attribuisce 0, 0,5, 0,75 o 1 del peso: assente; pa
 - **F6** NIST, Credibility Consideration for Digital Twins in Manufacturing: https://www.nist.gov/publications/credibility-consideration-digital-twins-manufacturing — verifica/validazione; il modello what-if del laboratorio non è un digital twin reale.
 - **F7** NIST SP 800-161 Rev. 1 Update 1: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final — rischio cybersicurezza ICT; non obbligo legale generale.
 
-Riferimenti istituzionali individuati mediante ricerca web il 9 dicembre 2026; non è stato svolto un esame integrale dei testi normativi o delle norme ISO a pagamento. Casi e numeri sono ipotesi didattiche, formule esplicitate. Revisione bibliografica puntuale, editoriale, legale e trilingue ancora necessarie prima della pubblicazione.
+Riferimenti istituzionali individuati mediante ricerca web il 9 dicembre 2026; non è stato svolto un esame integrale dei testi normativi o delle norme ISO a pagamento. Casi e numeri sono ipotesi didattiche, formule esplicitate. Revisione bibliografica puntuale, editoriale, legale e trilingue ancora necessarie in una successiva revisione specialistica.

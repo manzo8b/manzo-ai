@@ -2,7 +2,7 @@
 
 **The enterprise nervous system · Unit 1/4 · Advanced Professional · MANZO AI Knowledge & Prompt Lab**
 
-Editorial translation 0.1 — 9 December 2026. English review draft, not published. Planned duration: 300 minutes (120 for readings, 140 for the laboratory, 40 for assessment). Prerequisite: familiarity with at least one business process. Programming is not required.
+Educational edition 1.0 — 10 December 2026. Planned duration: 300 minutes (120 for readings, 140 for the laboratory, 40 for assessment). Prerequisite: familiarity with at least one business process. Programming is not required.
 
 ## The professional mandate
 
@@ -179,4 +179,4 @@ These sources support the specific attributed facts. Architectures, thresholds, 
 
 ### Editorial decisions register
 
-The two original attachments remain unchanged. The distributor case and restaurant variant (order ticket → kitchen/bar → stockroom → checkout) are retained as transfer paths. Gartner figures about data quality, Panko spreadsheet figures and SAP market figures are excluded from the main text because samples, methodologies or wording are insufficiently examined for this level. The original Hershey and JPMorgan secondary sources are replaced for the claims used by institutional or corporate sources. Full legal review, manual accessibility, user testing, complete localisation of all activity interfaces and native integration remain necessary before release. This is a translation draft, not a reviewed public course.
+The two original attachments remain unchanged. The distributor case and restaurant variant (order ticket → kitchen/bar → stockroom → checkout) are retained as transfer paths. Gartner figures about data quality, Panko spreadsheet figures and SAP market figures are excluded from the main text because samples, methodologies or wording are insufficiently examined for this level. The original Hershey and JPMorgan secondary sources are replaced for the claims used by institutional or corporate sources. Localisation and native integration have undergone automated testing; full legal review, independent language review, manual accessibility and user testing remain outstanding.

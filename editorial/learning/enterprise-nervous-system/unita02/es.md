@@ -2,7 +2,7 @@
 
 **MANZO AI · El sistema nervioso de la empresa · Unidad 2/4 · Advanced Professional**
 
-Traducción editorial 0.1 · 9 de diciembre de 2026 · 300 minutos: 120 de lectura, 140 de laboratorio y 40 de evaluación. Requisito: Unidad 1 o competencias equivalentes de mapeo de procesos y responsabilidad del dato. No es obligatorio programar. Diagramas, umbrales y caso del distribuidor son modelos didácticos, no prescripciones universales.
+Edición didáctica 1.0 · 10 de diciembre de 2026 · 300 minutos: 120 de lectura, 140 de laboratorio y 40 de evaluación. Requisito: Unidad 1 o competencias equivalentes de mapeo de procesos y responsabilidad del dato. No es obligatorio programar. Diagramas, umbrales y caso del distribuidor son modelos didácticos, no prescripciones universales.
 
 ## El cometido profesional
 
@@ -73,7 +73,7 @@ Almacén envía «36 cajas expedidas». Administración registra la notificació
 
 **Del lenguaje cotidiano al técnico.** Con entrega al menos una vez, un mensaje puede llegar varias veces. Para neutralizar duplicados, el consumidor conserva clave única del evento, comprueba identidad del contenido y registra procesamiento y efecto de aplicación atómicamente cuando sea posible. La clave técnica no basta para evitar dos facturas del mismo pedido si eventos distintos solicitan idéntica acción: se requiere restricción de unicidad de la operación de negocio, por ejemplo expedición y tipo documental. No afirmes que el broker garantiza exactly once para todos los efectos externos. Define efecto y límite transaccional.
 
-Otro riesgo: almacén guarda la expedición en la base de datos, pero se interrumpe antes de publicar el evento. Transactional outbox registra dato y evento pendiente en la misma transacción local; un proceso separado reenvía eventos confirmados. El reenvío puede duplicarlos, por lo que el consumidor debe estar preparado [S5]. No es una transacción global ni elimina la conciliación. Si el mensaje llega fuera de orden, usa versión específica del dominio: un evento antiguo no debe sobrescribir una proyección más reciente. Una laguna de versión puede requerir replay o recuperación de la fuente, no actualización a ciegas.
+Otro riesgo: almacén guarda la expedición en la base de datos, pero se interrumpe en una revisión especializada posterior el evento. Transactional outbox registra dato y evento pendiente en la misma transacción local; un proceso separado reenvía eventos confirmados. El reenvío puede duplicarlos, por lo que el consumidor debe estar preparado [S5]. No es una transacción global ni elimina la conciliación. Si el mensaje llega fuera de orden, usa versión específica del dominio: un evento antiguo no debe sobrescribir una proyección más reciente. Una laguna de versión puede requerir replay o recuperación de la fuente, no actualización a ciegas.
 
 | Incidente | Control de diseño | Evidencia esperada |
 |---|---|---|
@@ -147,4 +147,4 @@ API: interfaz programable. Batch: procesamiento periódico agrupado. Event time:
 - [S6] [Google Cloud SLO API](https://developers.google.com/resources/api-libraries/documentation/monitoring/v3/python/latest/monitoring_v3.services.serviceLevelObjectives.html), documentación técnica; objetivos y cálculos son hipótesis didácticas.
 - [S7] [OpenTelemetry — observability primer](https://opentelemetry.io/docs/concepts/observability-primer/), documentación del proyecto.
 
-Referencias localizadas por búsqueda web del 9 de diciembre de 2026; revisión completa por fuente, accesibilidad y versión final pendientes antes de publicar. No hay datos medidos de empresas reales en este laboratorio. El docente puede usar el caso NASA de la Unidad 1 para discutir compatibilidad semántica, sin convertirlo en evidencia causal a favor de un patrón de software específico. Borrador de traducción; las interfaces interactivas requieren localización aparte.
+Referencias localizadas por búsqueda web del 9 de diciembre de 2026; revisión completa por fuente, accesibilidad y versión final pendientes en una revisión especializada posterior. No hay datos medidos de empresas reales en este laboratorio. El docente puede usar el caso NASA de la Unidad 1 para discutir compatibilidad semántica, sin convertirlo en evidencia causal a favor de un patrón de software específico.
