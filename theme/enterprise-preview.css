@@ -36,3 +36,8 @@
 [data-enterprise-preview] .enx-languages{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
 [data-enterprise-preview] .enx-languages a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 [data-enterprise-preview] .enx-languages a[aria-current=page]{font-weight:700}
+
+/* Keep individual crossword cells usable at narrow widths; local horizontal scroll is intentional. */
+[data-enterprise-preview] .enx-activity .cross{grid-template-columns:repeat(var(--enx-cross-cols),minmax(28px,36px));padding:4px;scroll-padding:4px}
+[data-enterprise-preview] .enx-activity .cell input[aria-invalid=true]{border:2px solid #9e362c}
+[data-enterprise-preview] .enx-activity .cell input[aria-invalid=false]{border:2px solid #246448}
