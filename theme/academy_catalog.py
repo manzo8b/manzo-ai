@@ -130,8 +130,16 @@ def inventory(locale, *, include_enterprise=None):
         if row["id"]=="enterprise-nervous-system":
             row["code"]="ERP"
             row["facts"]=[tr("20 ore","20 hours","20 horas")[locale]]
+            row["outcome"]=tr("Integrare dati ERP, API e IA operativa con controlli verificabili", "Integrate ERP data, APIs and operational AI with verifiable controls", "Integrar datos ERP, API e IA operativa con controles verificables")[locale]
+            row["description"]=row["outcome"]
+            row["keywords"]=tr("ERP SSOT architettura informativa integrazione dati agenti supply chain RAG", "ERP SSOT information architecture data integration agents supply chain RAG", "ERP SSOT arquitectura informativa integración de datos agentes cadena de suministro RAG")[locale]
     order = {key: i for i, key in enumerate(FOUNDATIONS)}
     rows.sort(key=lambda row: (0, order[row["id"]]) if row["id"] in order else (1, 0))
+    # Keep the five foundation lessons in sequence; surface the new professional course first after them.
+    if include_enterprise:
+        entry=next(r for r in rows if r["id"]=="enterprise-nervous-system")
+        rows.remove(entry)
+        rows.insert(len(FOUNDATIONS),entry)
     if len({r["id"] for r in rows}) != len(rows) or len({r["route"] for r in rows}) != len(rows):
         raise ValueError("Duplicated Academy resource")
     return rows
