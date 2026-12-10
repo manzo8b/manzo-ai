@@ -4,7 +4,8 @@ from playwright.sync_api import sync_playwright
 root=Path(sys.argv[1]).resolve()
 with sync_playwright() as pw:
     browser=pw.chromium.launch(headless=True)
-    for lang,n in [("it",n) for n in range(1,5)]+[("en",1),("es",1)]:
+    exports={lang:[] for lang in ("it","en","es")}
+    for lang,n in [(lang,n) for lang in exports for n in range(1,5)]:
         page=browser.new_page(viewport={"width":390,"height":900},accept_downloads=True)
         errors=[];page.on("pageerror",lambda e: errors.append(str(e)))
         page.goto(((root if lang=="it" else root/lang)/f"unita{n:02}"/"index.html").as_uri())
@@ -27,6 +28,14 @@ with sync_playwright() as pw:
             page.locator("#export").click()
         obj=json.loads(Path(downloaded.value.path()).read_text())
         assert obj["unit"]==n and obj["simulation"] is True
+        assert obj["locale"]==lang
+        exports[lang].append({"name":f"unit-{n}.json","mimeType":"application/json","buffer":json.dumps(obj).encode()})
+        assert page.locator(".enx-languages a").count()==3
+        assert page.locator(".ps-topbar nav a").count()==5
+        for link in page.locator(".enx-languages a").all():
+            from urllib.parse import urlparse,unquote
+            target=page.evaluate("(a)=>a.href",link.element_handle())
+            assert Path(unquote(urlparse(target).path)).is_file(),target
         if n==1:
             assert obj["calculation"]["expected"]==648 and obj["calculation"]["difference"]==152
             for role,request,marker in [("warehouse","revenue",{"it":"NEGATO","en":"DENIED","es":"DENEGADO"}[lang]),("finance","date",{"it":"ASTENSIONE","en":"ABSTENTION","es":"ABSTENCIÓN"}[lang]),("finance","write",{"it":"BLOCCATO","en":"BLOCKED","es":"BLOQUEADO"}[lang])]:
@@ -44,7 +53,66 @@ with sync_playwright() as pw:
             assert f"{letters.count()}/{letters.count()}" in page.locator("#crossstatus").inner_text()
             assert page.locator(".enx-languages a").count()==3
             if lang!="it":assert obj["locale"]==lang
+        if n==2:
+            page.locator("#reset").click()
+            for event,q in [("normal","36"),("duplicate","36"),("conflict","36"),("next","38"),("old","38"),("recover","39")]:
+                page.locator("#event").select_option(event)
+                page.locator("#run").click()
+                assert page.locator("#quantity").inner_text()==q
+            page.locator("#total").fill("200")
+            page.locator("#good").fill("194")
+            page.locator("#target").fill("99")
+            assert "97" in page.locator("#sli").inner_text()
+        if n==3:
+            page.locator("#reset").click()
+            page.locator("#request").select_option("draft")
+            page.locator("#run").click()
+            page.locator("#approve").click()
+            page.locator("#change").click()
+            with page.expect_download() as dl:page.locator("#export").click()
+            changed=json.loads(Path(dl.value.path()).read_text())
+            assert changed["approved"] is None and changed["draft"] is None and changed["shipment"]["v"]==2
+            page.locator("#stop").click()
+            page.locator("#run").click()
+            assert "STOP" in page.locator("#result").inner_text()
+        if n==4:
+            assert obj["scenario"]["without"]==48 and obj["scenario"]["with"]==18
+            assert obj["economics"]["tco"]==7200 and obj["economics"]["roi"]==0 and obj["economics"]["payback"]==12
+            assert obj["otif"]==91
+            assert obj["decision"]["eligibleForDidacticPilot"] is False
+            page.locator("#event").select_option("missing")
+            page.locator("#run").click()
+            with page.expect_download() as dl:page.locator("#export").click()
+            blocked=json.loads(Path(dl.value.path()).read_text())
+            assert blocked["unresolved"] is True and blocked["decision"]["eligibleForDidacticPilot"] is False
+        if n!=1:
+            keys={2:(1,2,0,1,2,0,1,2,0,1),3:(1,2,0,1,2,0,1,2,0,1),4:(1,2,0,1,2,0,1,2,0,1)}[n]
+            for i,answer in enumerate(keys):page.locator(f'input[name=q{i}][value="{answer}"]').check()
+            page.locator("#score").click()
+            assert "10/10" in page.locator("#quizscore").inner_text()
+            letters=page.locator("#crossword input[data-letter]")
+            for el in letters.all():el.fill(el.get_attribute("data-letter"))
+            page.locator("#checkcross").click()
+            assert f"{letters.count()}/{letters.count()}" in page.locator("#crossstatus").inner_text()
         assert not errors,errors
         print(f"U{n} {lang}: interactive smoke PASS")
+        page.close()
+    for lang,files in exports.items():
+        page=browser.new_page(viewport={"width":390,"height":900},accept_downloads=True)
+        page.goto(((root if lang=="it" else root/lang)/"index.html").as_uri())
+        assert page.locator("#units .ps-toc-card").count()==4
+        assert page.locator("#export").is_disabled()
+        page.locator("#files").set_input_files(files[:3])
+        page.wait_for_function("!document.getElementById('files').disabled")
+        assert page.locator("#export").is_disabled()
+        page.locator("#files").set_input_files(files[3:])
+        page.wait_for_function("!document.getElementById('export').disabled")
+        with page.expect_download() as downloaded:page.locator("#export").click()
+        combined=json.loads(Path(downloaded.value.path()).read_text())
+        assert combined["review"]=="PENDING" and [u["unit"] for u in combined["units"]]==[1,2,3,4]
+        assert all(u["locale"]==lang for u in combined["units"])
+        page.locator("#reset").click()
+        assert page.locator("#export").is_disabled()
+        print(f"Capstone {lang}: local import/export PASS")
         page.close()
     browser.close()

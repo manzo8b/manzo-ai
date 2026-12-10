@@ -6,6 +6,9 @@ on:
       - 'theme/preview-enterprise-nervous-system.py'
       - 'theme/enterprise-preview.css'
       - 'theme/enterprise-preview-smoke.py'
+      - 'theme/enterprise_preview_overview.py'
+      - 'theme/enterprise-activity-localizer.mjs'
+      - 'theme/check-enterprise-localization.mjs'
       - 'theme/check-enterprise-manuscripts.py'
       - '.github/workflows/enterprise-preview-qa.yml'
 permissions:
@@ -13,7 +16,7 @@ permissions:
 jobs:
   preview-only:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,6 +26,8 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - name: Verify all twelve manuscripts
         run: python theme/check-enterprise-manuscripts.py
+      - name: Verify generated activity source parity
+        run: node theme/check-enterprise-localization.mjs
       - name: Reuse native Academy assets
         run: |
           mkdir -p .review-assets

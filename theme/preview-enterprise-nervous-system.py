@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Native-shell review build. Italian U1–U4, EN/ES U1 only.
-No production publisher, no Italian fallback and no catalogue registration.
+"""Native-shell review build in IT/EN/ES, all four units and local capstone.
+No production publisher, no language fallback and no catalogue registration.
 """
 from pathlib import Path
 from html import escape
@@ -9,7 +9,7 @@ import markdown
 
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=ROOT/"editorial/learning/enterprise-nervous-system"
-AVAILABLE={"it":(1,2,3,4),"en":(1,),"es":(1,)}
+AVAILABLE={lang:(1,2,3,4) for lang in ("it","en","es")}
 UI={
  "it":{"reading":"Lettura","lab":"Laboratorio","unit":"Unità","course":"Il sistema nervoso dell’impresa","hours":"5 ore","notice":"Anteprima italiana RC1 · non pubblicata · dati simulati","skip":"Vai al contenuto","navigation":"Navigazione unità","languages":"Lingue disponibili","open":"Apri la lettura","done":"Lettura completata","back":"Torna alle letture","start":"Inizia il percorso","readings":"Le sei letture","tools":"Strumenti operativi, glossario e fonti","footer":"Non pubblicata"},
  "en":{"reading":"Reading","lab":"Laboratory","unit":"Unit","course":"The enterprise nervous system","hours":"5 hours","notice":"English review preview RC1 · unpublished · simulated data","skip":"Skip to content","navigation":"Unit navigation","languages":"Available languages","open":"Open reading","done":"Reading completed","back":"Back to readings","start":"Start the course","readings":"The six readings","tools":"Operational toolkit, glossary and sources","footer":"Unpublished"},
@@ -58,6 +58,11 @@ def activities(unit,lang="it"):
             if old in js:js=js.replace(old,new,1)
             elif new not in js:raise ValueError("U1 dossier envelope changed")
         elif "unit:1,simulation:true" not in js or f"locale:'{lang}'" not in js:raise ValueError("U1 localized dossier envelope changed")
+    if lang=="it":
+        marker=f"unit:{unit},simulation:true"
+        if marker not in js:raise ValueError("missing dossier envelope")
+        js=js.replace(marker,marker+",locale:'it'",1)
+    elif f"unit:{unit},simulation:true,locale:'{lang}'" not in js:raise ValueError("missing localized dossier envelope")
     css=raw.split("<style>",1)[1].split("</style>",1)[0]
     cols=re.findall(r'\.cross\s*\{[^}]*grid-template-columns:repeat\((\d+),',css)
     if not cols:raise ValueError(f"U{unit}: crossword geometry missing")
@@ -66,7 +71,7 @@ def render(unit,assets,lang="it"):
     u=UI[lang]
     title,intro,readings,toolkit=source(unit,lang)
     interactive,js,cols=activities(unit,lang)
-    nav="".join(f'<a href="{relative_link(unit,lang,n,lang)}"'+(' aria-current="page"' if n==unit else '')+f'>{u["unit"]} {n:02}</a>' for n in AVAILABLE[lang])
+    nav=f'<a href="../index.html">{ {"it":"Indice","en":"Overview","es":"Índice"}[lang] }</a>'+"".join(f'<a href="{relative_link(unit,lang,n,lang)}"'+(' aria-current="page"' if n==unit else '')+f'>{u["unit"]} {n:02}</a>' for n in AVAILABLE[lang])
     names={"it":"Italiano","en":"English","es":"Español"}
     langs="".join(f'<a href="{relative_link(unit,lang,unit,other)}" hreflang="{other}" lang="{other}"'+(' aria-current="page"' if other==lang else '')+'>'+names[other]+'</a>' for other in AVAILABLE if unit in AVAILABLE[other])
 
@@ -99,7 +104,11 @@ def run(out,assets_src):
             if len(set(ids))!=len(ids):raise ValueError(f"U{n} {lang}: duplicate HTML IDs")
             (d/"index.html").write_text(page,encoding="utf-8")
             print(f"U{n} {lang}: structural preview PASS")
-    print("REVIEW ONLY: U1 IT/EN/ES, U2–4 IT. Catalogue, complete interactive localisation, capstone aggregation and release remain pending.")
+    from enterprise_preview_overview import overview
+    for lang in AVAILABLE:
+        dest=out if lang=="it" else out/lang
+        (dest/"index.html").write_text(overview(lang, [source(n,lang)[0] for n in AVAILABLE[lang]]),encoding="utf-8")
+    print("REVIEW ONLY: all 12 localized units and 3 overview/capstone pages. Catalogue, source/fidelity review, accessibility and release remain pending.")
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--preview-out",type=Path,required=True)
