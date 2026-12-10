@@ -40,7 +40,7 @@ for lang,route in ROUTES.items():
     target=site/lang/"enterprise-card-review.html"
     css=(ROOT/"product/learning-experience/guide.css").read_text()
     catcss=(ROOT/"product/learning-experience/catalog.css").read_text()
-    target.write_text(f'<!doctype html><html lang="{lang}"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><style>{css}\n{catcss}</style><main class="ma-pathways ma-academy-catalog"><div class="ma-course-grid">{cards}</div></main></html>',encoding="utf-8")
+    target.write_text(f'<!doctype html><html lang="{lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><style>{css}\n{catcss}</style><main class="ma-pathways ma-academy-catalog"><div class="ma-course-grid">{cards}</div></main></html>',encoding="utf-8")
     for n in (None,1,2,3,4):
         r=p.route(lang,n);f=site/r/"index.html";doc=Doc(f.read_text());url=p.BASE+r+"/"
         assert doc.get("html")[0]["lang"]==lang
