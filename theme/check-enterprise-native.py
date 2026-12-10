@@ -30,8 +30,9 @@ for lang,route in ROUTES.items():
     assert 'ma-course-card' in card and 'ma-course-art' in card and 'ma-course-info' in card and 'ma-course-link' in card
     assert card.count("<a ")==1 and "/manzo-ai/"+route+"/" in card
     compare=[r for r in rows if r["id"] in ("autonomy","compliance")]
-    cards="".join(catalog.render_card(r,rows,dict(ui[lang],locale=lang)) for r in [*compare,new])
-    # Isolated comparison page; existing cards rendered by same official component, not new public catalogue.
+    cards="".join(catalog.render_card(r,rows,dict(ui[lang],locale=lang)) for r in [*rows[:2],*compare,new])
+    # Preserve the shared renderer's first-two featured geometry; compare only normal-position cards.
+    # Isolated comparison page, not a new public catalogue.
     target=site/lang/"enterprise-card-review.html"
     css=(ROOT/"product/learning-experience/guide.css").read_text()
     catcss=(ROOT/"product/learning-experience/catalog.css").read_text()

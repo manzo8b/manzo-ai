@@ -21,7 +21,8 @@ with TemporaryDirectory() as root:
                 for width in (390,768,1440):
                     page.set_viewport_size({"width":width,"height":900})
                     page.goto(base+lang+"/enterprise-card-review.html")
-                    cards=page.locator(".ma-course-card");assert cards.count()==3
+                    assert page.locator(".ma-course-card").count()==5
+                    cards=page.locator('.ma-course-card[data-ma-resource-id="autonomy"],.ma-course-card[data-ma-resource-id="compliance"],.ma-course-card[data-ma-resource-id="enterprise-nervous-system"]');assert cards.count()==3
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
                     sizes=cards.evaluate_all("(els)=>els.map(e=>{const b=e.getBoundingClientRect(),a=e.querySelector('.ma-course-art').getBoundingClientRect();return {w:b.width,h:b.height,top:b.top,art:a.height}})")
                     for a in sizes:

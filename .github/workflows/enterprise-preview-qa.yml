@@ -52,4 +52,5 @@ jobs:
         with:
           name: enterprise-card-review
           path: .enterprise-card-screens/
+          include-hidden-files: true
           if-no-files-found: warn
