@@ -32,3 +32,7 @@
 [data-enterprise-preview] .enx-activity button{max-width:100%;white-space:normal}
 [data-enterprise-preview] .enx-activity .cross{width:100%;max-width:100%;min-width:0}
 @media(max-width:700px){[data-enterprise-preview] .ps-toc{grid-template-columns:minmax(0,1fr)}[data-enterprise-preview] .ps-topbar-row{align-items:flex-start}[data-enterprise-preview] .ps-reading summary{flex-wrap:wrap;white-space:normal}}
+
+[data-enterprise-preview] .enx-languages{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+[data-enterprise-preview] .enx-languages a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+[data-enterprise-preview] .enx-languages a[aria-current=page]{font-weight:700}

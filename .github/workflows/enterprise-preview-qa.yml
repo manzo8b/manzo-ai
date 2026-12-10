@@ -28,7 +28,7 @@ jobs:
           mkdir -p .review-assets
           cp editorial/learning/prompt-vs-skill/course.css .review-assets/prompt-vs-skill.css
           cp theme/final-two-courses.css .review-assets/
-      - name: Build non-indexed Italian review only
+      - name: Build non-indexed multilingual pilot
         run: python theme/preview-enterprise-nervous-system.py --preview-out .enterprise-preview --academy-assets .review-assets
       - name: Browser smoke
         run: python theme/enterprise-preview-smoke.py .enterprise-preview

@@ -4,10 +4,11 @@ from playwright.sync_api import sync_playwright
 root=Path(sys.argv[1]).resolve()
 with sync_playwright() as pw:
     browser=pw.chromium.launch(headless=True)
-    for n in range(1,5):
+    for lang,n in [("it",n) for n in range(1,5)]+[("en",1),("es",1)]:
         page=browser.new_page(viewport={"width":390,"height":900},accept_downloads=True)
         errors=[];page.on("pageerror",lambda e: errors.append(str(e)))
-        page.goto((root/f"unita{n:02}"/"index.html").as_uri())
+        page.goto(((root if lang=="it" else root/lang)/f"unita{n:02}"/"index.html").as_uri())
+        assert page.locator("html").get_attribute("lang")==lang
         assert page.locator(".ps-reading").count()==6
         assert page.locator("#mappe svg").count()==4
         assert page.locator("#quiz fieldset").count()==10
@@ -26,7 +27,24 @@ with sync_playwright() as pw:
             page.locator("#export").click()
         obj=json.loads(Path(downloaded.value.path()).read_text())
         assert obj["unit"]==n and obj["simulation"] is True
+        if n==1:
+            assert obj["calculation"]["expected"]==648 and obj["calculation"]["difference"]==152
+            for role,request,marker in [("warehouse","revenue",{"it":"NEGATO","en":"DENIED","es":"DENEGADO"}[lang]),("finance","date",{"it":"ASTENSIONE","en":"ABSTENTION","es":"ABSTENCIÓN"}[lang]),("finance","write",{"it":"BLOCCATO","en":"BLOCKED","es":"BLOQUEADO"}[lang])]:
+                page.locator("#role").select_option(role)
+                page.locator("#request").select_option(request)
+                page.locator("#run").click()
+                assert marker in page.locator("#result").inner_text()
+            for i,answer in enumerate((1,1,2,0,2,0,1,2,0,1)):
+                page.locator(f'input[name=q{i}][value="{answer}"]').check()
+            page.locator("#score").click()
+            assert "10/10" in page.locator("#quizscore").inner_text()
+            letters=page.locator("#crossword input[data-letter]")
+            for el in letters.all():el.fill(el.get_attribute("data-letter"))
+            page.locator("#checkcross").click()
+            assert f"{letters.count()}/{letters.count()}" in page.locator("#crossstatus").inner_text()
+            assert page.locator(".enx-languages a").count()==3
+            if lang!="it":assert obj["locale"]==lang
         assert not errors,errors
-        print(f"U{n}: interactive smoke PASS")
+        print(f"U{n} {lang}: interactive smoke PASS")
         page.close()
     browser.close()

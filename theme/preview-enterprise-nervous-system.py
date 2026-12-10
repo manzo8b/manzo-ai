@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
-"""Italian-only native-shell review build. NOT connected to production publisher.
-The original local-only lab, quiz and crossword remain intact. Missing locales
-are a hard release blocker; this tool intentionally does not generate EN/ES
-fallback pages or register an Academy card.
+"""Native-shell review build. Italian U1–U4, EN/ES U1 only.
+No production publisher, no Italian fallback and no catalogue registration.
 """
 from pathlib import Path
 from html import escape
@@ -11,17 +9,29 @@ import markdown
 
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=ROOT/"editorial/learning/enterprise-nervous-system"
-HEAD=re.compile(r"(?m)^## Lettura ([1-6]) · ([^\n]+)\n")
-TOOLS=re.compile(r"(?m)^## Laboratorio[^\n]*\n")
+AVAILABLE={"it":(1,2,3,4),"en":(1,),"es":(1,)}
+UI={
+ "it":{"reading":"Lettura","lab":"Laboratorio","unit":"Unità","course":"Il sistema nervoso dell’impresa","hours":"5 ore","notice":"Anteprima italiana RC1 · non pubblicata · dati simulati","skip":"Vai al contenuto","navigation":"Navigazione unità","languages":"Lingue disponibili","open":"Apri la lettura","done":"Lettura completata","back":"Torna alle letture","start":"Inizia il percorso","readings":"Le sei letture","tools":"Strumenti operativi, glossario e fonti","footer":"Non pubblicata"},
+ "en":{"reading":"Reading","lab":"Laboratory","unit":"Unit","course":"The enterprise nervous system","hours":"5 hours","notice":"English review preview RC1 · unpublished · simulated data","skip":"Skip to content","navigation":"Unit navigation","languages":"Available languages","open":"Open reading","done":"Reading completed","back":"Back to readings","start":"Start the course","readings":"The six readings","tools":"Operational toolkit, glossary and sources","footer":"Unpublished"},
+ "es":{"reading":"Lectura","lab":"Laboratorio","unit":"Unidad","course":"El sistema nervioso de la empresa","hours":"5 horas","notice":"Vista previa en español RC1 · no publicada · datos simulados","skip":"Ir al contenido","navigation":"Navegación de unidades","languages":"Idiomas disponibles","open":"Abrir lectura","done":"Lectura completada","back":"Volver a las lecturas","start":"Iniciar el recorrido","readings":"Las seis lecturas","tools":"Herramientas operativas, glosario y fuentes","footer":"No publicada"},
+}
+def route(unit,lang):
+    return Path(f"unita{unit:02}") if lang=="it" else Path(lang)/f"unita{unit:02}"
+def relative_link(unit,lang,other,otherlang):
+    from posixpath import relpath
+    return relpath(route(other,otherlang).as_posix()+"/index.html",route(unit,lang).as_posix())
+
 def md(s):
     # Link bare URLs in the supplied editorial Markdown.
     s=re.sub(r'(?<![<(])https://[^\s<>]+',lambda m:"<"+m.group()+">",s)
     return markdown.markdown(s,extensions=["tables","fenced_code","sane_lists"])
 def e(s): return escape(str(s),quote=True)
-def source(unit):
+def source(unit,lang="it"):
     folder=SOURCE/f"unita{unit:02}"
-    text=(folder/"it.md").read_text(encoding="utf-8")
-    headings=list(HEAD.finditer(text)); tool=TOOLS.search(text)
+    text=(folder/(lang+".md")).read_text(encoding="utf-8")
+    head=re.compile(r"(?m)^## "+UI[lang]["reading"]+r" ([1-6]) · ([^\n]+)\n")
+    tools=re.compile(r"(?m)^## "+UI[lang]["lab"]+r"[^\n]*\n")
+    headings=list(head.finditer(text)); tool=tools.search(text)
     if [int(m.group(1)) for m in headings]!=list(range(1,7)) or not tool or tool.start()<=headings[-1].end():
         raise ValueError(f"U{unit}: editorial sections missing")
     intro=text.split("\n",1)[1][:headings[0].start()-text.index("\n")-1].strip()
@@ -29,8 +39,8 @@ def source(unit):
     readings=[(m.group(2),text[m.end():(headings[i+1].start() if i<5 else tool.start())].strip()) for i,m in enumerate(headings)]
     if any(len(body)<900 for _,body in readings): raise ValueError("truncated reading")
     return title,intro,readings,text[tool.start():]
-def activities(unit):
-    raw=(SOURCE/f"unita{unit:02}"/"it-preview-source.html").read_text(encoding="utf-8")
+def activities(unit,lang="it"):
+    raw=(SOURCE/f"unita{unit:02}"/(lang+"-preview-source.html")).read_text(encoding="utf-8")
     # These are known, repository-controlled static prototypes, not external input.
     start=raw.index('<section id="mappe">')
     finish=raw.index('</main>',start)
@@ -44,25 +54,31 @@ def activities(unit):
     if unit==1:
         old="let data={version:'0.1',scenario:'simulato'"
         new="let data={unit:1,simulation:true,version:'0.1',scenario:'simulato'"
-        if old in js:js=js.replace(old,new,1)
-        elif new not in js:raise ValueError("U1 dossier envelope changed")
+        if lang=="it":
+            if old in js:js=js.replace(old,new,1)
+            elif new not in js:raise ValueError("U1 dossier envelope changed")
+        elif "unit:1,simulation:true" not in js or f"locale:'{lang}'" not in js:raise ValueError("U1 localized dossier envelope changed")
     css=raw.split("<style>",1)[1].split("</style>",1)[0]
     cols=re.findall(r'\.cross\s*\{[^}]*grid-template-columns:repeat\((\d+),',css)
     if not cols:raise ValueError(f"U{unit}: crossword geometry missing")
     return markup,js,int(cols[-1])
-def render(unit,assets):
-    title,intro,readings,toolkit=source(unit)
-    interactive,js,cols=activities(unit)
-    nav="".join(f'<a href="../unita{n:02}/"'+(' aria-current="page"' if n==unit else '')+f'>Unità {n:02}</a>' for n in range(1,5))
-    toc="".join(f'<a class="ps-toc-card" href="#reading-{n}" data-enx-open="reading-{n}"><span class="ps-toc-count">Lettura {n}</span><strong>{e(title)}</strong><small>Apri la lettura ↗</small></a>' for n,(title,_) in enumerate(readings,1))
-    panels="".join(f'<section class="ps-reading" id="reading-{n}"><details {"open" if n==1 else ""}><summary><span class="ps-reading-index">Lettura <em>{n} / 6</em></span><span class="ps-reading-title">{e(title)}</span><span class="ps-reading-toggle" aria-hidden="true">+</span></summary><div class="ps-reading-copy">{md(body)}<label class="ps-completion"><input type="checkbox" class="enx-read"> Lettura completata</label><a class="ps-back" href="#letture">Torna alle letture ↑</a></div></details></section>' for n,(title,body) in enumerate(readings,1))
-    return f'''<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>{e(title)} · MANZO AI · RC1</title>
+def render(unit,assets,lang="it"):
+    u=UI[lang]
+    title,intro,readings,toolkit=source(unit,lang)
+    interactive,js,cols=activities(unit,lang)
+    nav="".join(f'<a href="{relative_link(unit,lang,n,lang)}"'+(' aria-current="page"' if n==unit else '')+f'>{u["unit"]} {n:02}</a>' for n in AVAILABLE[lang])
+    names={"it":"Italiano","en":"English","es":"Español"}
+    langs="".join(f'<a href="{relative_link(unit,lang,unit,other)}" hreflang="{other}" lang="{other}"'+(' aria-current="page"' if other==lang else '')+'>'+names[other]+'</a>' for other in AVAILABLE if unit in AVAILABLE[other])
+
+    toc="".join(f'<a class="ps-toc-card" href="#reading-{n}" data-enx-open="reading-{n}"><span class="ps-toc-count">{u["reading"]} {n}</span><strong>{e(title)}</strong><small>{u["open"]} ↗</small></a>' for n,(title,_) in enumerate(readings,1))
+    panels="".join(f'<section class="ps-reading" id="reading-{n}"><details {"open" if n==1 else ""}><summary><span class="ps-reading-index">{u["reading"]} <em>{n} / 6</em></span><span class="ps-reading-title">{e(title)}</span><span class="ps-reading-toggle" aria-hidden="true">+</span></summary><div class="ps-reading-copy">{md(body)}<label class="ps-completion"><input type="checkbox" class="enx-read"> {u["done"]}</label><a class="ps-back" href="#letture">{u["back"]} ↑</a></div></details></section>' for n,(title,body) in enumerate(readings,1))
+    return f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>{e(title)} · MANZO AI · RC1</title>
 <link rel="stylesheet" href="{assets}/prompt-vs-skill.css"><link rel="stylesheet" href="{assets}/final-two-courses.css"><link rel="stylesheet" href="{assets}/enterprise-preview.css"></head>
-<body data-ma-prompt-skill="course-v1" data-enterprise-preview="it"><a class="ps-skip" href="#main">Vai al contenuto</a><header class="ps-topbar"><div class="ps-shell ps-topbar-row"><span class="ps-brand">MANZO<span>AI</span></span><nav aria-label="Navigazione unità">{nav}</nav></div></header>
-<main id="main"><section class="ps-hero ft-hero"><div class="ps-shell"><p class="ps-eyebrow">MANZO AI / PROFESSIONAL SERIES</p><p class="ps-context">Il sistema nervoso dell'impresa · Unità {unit}/4 · 5 ore</p><h1>{e(title)}</h1><p class="ps-subtitle">Anteprima italiana RC1 · non pubblicata · dati simulati</p><a class="ps-main-cta" href="#letture">Inizia il percorso ↘</a></div></section>
-<section class="ps-shell ft-overview"><div class="ft-markdown">{md(intro)}</div></section><section id="letture" class="ps-shell ps-guide"><h2>Le sei letture</h2><div class="ps-toc">{toc}</div><p id="enx-progress" role="status" aria-live="polite">0 / 6</p></section><div class="ps-shell ps-readings">{panels}</div>
-<div class="ps-shell enx-activity" style="--enx-cross-cols:{cols}">{interactive}</div><section class="ps-shell ft-tools"><details><summary>Strumenti operativi, glossario e fonti</summary><div class="ft-markdown">{md(toolkit)}</div></details></section></main>
-<footer class="ps-footer"><div class="ps-shell">MANZO AI · RC1 · Non pubblicata</div></footer><script>(()=>{{{js}}})();document.querySelectorAll('[data-enx-open]').forEach(a=>a.addEventListener('click',()=>{{document.getElementById(a.dataset.enxOpen).querySelector('details').open=true;}}));document.querySelectorAll('.enx-read').forEach(x=>x.addEventListener('change',()=>{{document.getElementById('enx-progress').textContent=document.querySelectorAll('.enx-read:checked').length+' / 6';}}));</script></body></html>'''
+<body data-ma-prompt-skill="course-v1" data-enterprise-preview="{lang}"><a class="ps-skip" href="#main">{u["skip"]}</a><header class="ps-topbar"><div class="ps-shell ps-topbar-row"><span class="ps-brand">MANZO<span>AI</span></span><nav aria-label="{u["navigation"]}">{nav}</nav></div></header>
+<main id="main"><section class="ps-hero ft-hero"><div class="ps-shell"><p class="ps-eyebrow">MANZO AI / PROFESSIONAL SERIES</p><p class="ps-context">{u["course"]} · {u["unit"]} {unit}/4 · {u["hours"]}</p><h1>{e(title)}</h1><p class="ps-subtitle">{u["notice"]}</p><nav class="enx-languages" aria-label="{u["languages"]}">{langs}</nav><a class="ps-main-cta" href="#letture">{u["start"]} ↘</a></div></section>
+<section class="ps-shell ft-overview"><div class="ft-markdown">{md(intro)}</div></section><section id="letture" class="ps-shell ps-guide"><h2>{u["readings"]}</h2><div class="ps-toc">{toc}</div><p id="enx-progress" role="status" aria-live="polite">0 / 6</p></section><div class="ps-shell ps-readings">{panels}</div>
+<div class="ps-shell enx-activity" style="--enx-cross-cols:{cols}">{interactive}</div><section class="ps-shell ft-tools"><details><summary>{u["tools"]}</summary><div class="ft-markdown">{md(toolkit)}</div></details></section></main>
+<footer class="ps-footer"><div class="ps-shell">MANZO AI · RC1 · {u["footer"]}</div></footer><script>(()=>{{{js}}})();document.querySelectorAll('[data-enx-open]').forEach(a=>a.addEventListener('click',()=>{{document.getElementById(a.dataset.enxOpen).querySelector('details').open=true;}}));document.querySelectorAll('.enx-read').forEach(x=>x.addEventListener('change',()=>{{document.getElementById('enx-progress').textContent=document.querySelectorAll('.enx-read:checked').length+' / 6';}}));</script></body></html>'''
 def run(out,assets_src):
     out=out.resolve()
     # Do not silently write into the production site.
@@ -72,17 +88,18 @@ def run(out,assets_src):
         if not (assets_src/name).is_file():raise ValueError("missing native Academy style: "+name)
         shutil.copy2(assets_src/name,assets/name)
     shutil.copy2(ROOT/"theme/enterprise-preview.css",assets/"enterprise-preview.css")
-    for n in range(1,5):
-        d=out/f"unita{n:02}";d.mkdir(parents=True,exist_ok=True)
-        page=render(n,"../assets")
-        assert page.count('class="ps-reading"')==6
-        assert page.count('<svg')==4
-        assert 'noindex,nofollow' in page
-        ids=re.findall(r'\sid="([^"]+)"',page)
-        if len(set(ids))!=len(ids):raise ValueError(f"U{n}: duplicate HTML IDs")
-        (d/"index.html").write_text(page,encoding="utf-8")
-        print(f"U{n}: structural preview PASS")
-    print("ITALIAN PREVIEW ONLY. Native browser QA, complete EN/ES, catalogue, capstone aggregation and release remain pending.")
+    for lang,units in AVAILABLE.items():
+        for n in units:
+            d=out/route(n,lang);d.mkdir(parents=True,exist_ok=True)
+            page=render(n,("../assets" if lang=="it" else "../../assets"),lang)
+            assert page.count('class="ps-reading"')==6
+            assert page.count('<svg')==4
+            assert 'noindex,nofollow' in page
+            ids=re.findall(r'\sid="([^"]+)"',page)
+            if len(set(ids))!=len(ids):raise ValueError(f"U{n} {lang}: duplicate HTML IDs")
+            (d/"index.html").write_text(page,encoding="utf-8")
+            print(f"U{n} {lang}: structural preview PASS")
+    print("REVIEW ONLY: U1 IT/EN/ES, U2–4 IT. Catalogue, complete interactive localisation, capstone aggregation and release remain pending.")
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--preview-out",type=Path,required=True)
