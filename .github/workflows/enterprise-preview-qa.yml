@@ -9,6 +9,10 @@ on:
       - 'theme/enterprise_preview_overview.py'
       - 'theme/enterprise-activity-localizer.mjs'
       - 'theme/check-enterprise-localization.mjs'
+      - 'theme/enterprise_release.py'
+      - 'theme/publish-enterprise-nervous-system.py'
+      - 'theme/check-enterprise-native.py'
+      - 'theme/academy_catalog.py'
       - 'theme/check-enterprise-manuscripts.py'
       - '.github/workflows/enterprise-preview-qa.yml'
 permissions:
@@ -35,5 +39,7 @@ jobs:
           cp theme/final-two-courses.css .review-assets/
       - name: Build non-indexed multilingual pilot
         run: python theme/preview-enterprise-nervous-system.py --preview-out .enterprise-preview --academy-assets .review-assets
+      - name: Native routes, release gate and shared card
+        run: python theme/check-enterprise-native.py .enterprise-native
       - name: Browser smoke
         run: python theme/enterprise-preview-smoke.py .enterprise-preview

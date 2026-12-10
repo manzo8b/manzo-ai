@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "status": "PENDING",
+  "gates": {
+    "source_and_legal": {
+      "status": "PENDING",
+      "reviewer": "",
+      "evidence": ""
+    },
+    "translation_fidelity": {
+      "status": "PENDING",
+      "reviewer": "",
+      "evidence": ""
+    },
+    "manual_visual_accessibility": {
+      "status": "PENDING",
+      "reviewer": "",
+      "evidence": ""
+    },
+    "full_site_release": {
+      "status": "PENDING",
+      "reviewer": "",
+      "evidence": ""
+    },
+    "owner_approval": {
+      "status": "PENDING",
+      "reviewer": "",
+      "evidence": ""
+    }
+  }
+}
