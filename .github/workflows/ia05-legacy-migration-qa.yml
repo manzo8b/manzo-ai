@@ -1,0 +1,18 @@
+name: IA05 legacy migration QA
+on:
+  pull_request:
+    paths:
+      - 'migration/**'
+      - '.github/workflows/ia05-legacy-migration-qa.yml'
+  push:
+    branches: ['architecture/ia05-legacy-migration']
+permissions:
+  contents: read
+jobs:
+  migration-contract:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s migration -p 'test_manzo_search_retirement.py' -v

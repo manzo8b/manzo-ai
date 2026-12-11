@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 from urllib.parse import unquote, urlsplit
 from generate_redirects import document, load_rows, needs_local_data_access, verify
+from manzo_search_retirement import preflight as manzo_preflight, retire as manzo_retire
 
 DATA_ROUTES = (
     'instructor/sessioni/', 'instructor/importa/', 'instructor/revisione/',
@@ -51,6 +52,7 @@ def main():
             failures = [url for url, ok in pool.map(verify, rows) if not ok]
         if failures:
             raise SystemExit('Targets not ready: ' + json.dumps(failures))
+    manzo_state = manzo_preflight(site, rows, args.verify_targets) if args.repository == 'manzo-ai' else None
     redirected, retained = [], []
     for row in rows:
         relative = unquote(urlsplit(row['old_url']).path.lstrip('/').partition('/')[2])
@@ -75,6 +77,8 @@ def main():
     result = {'repository': args.repository, 'html_redirects': len(redirected),
         'retained_local_app_routes': retained, 'http_301': False,
         'target_verification': args.verify_targets, 'assets_preserved': True}
+    if manzo_state is not None:
+        result['search_retirement'] = manzo_retire(site, *manzo_state)
     (site / 'migration-status.json').write_text(json.dumps(result, indent=2) + '\n')
     print(json.dumps(result))
 
