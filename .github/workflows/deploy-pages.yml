@@ -839,7 +839,9 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Apply verified address compatibility
-        run: python3 migration/apply_legacy_overlay.py --site _site --repository manzo-ai --verify-targets
+        run: |
+          python3 -m unittest discover -s migration -p 'test_manzo_search_retirement.py' -v
+          python3 migration/apply_legacy_overlay.py --site _site --repository manzo-ai --verify-targets
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
